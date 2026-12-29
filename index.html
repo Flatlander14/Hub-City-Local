@@ -1,0 +1,2770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Hub City Local — Lubbock, TX Discovery & City Hub</title>
+  <meta name="theme-color" content="#B91C1C" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Hub City Local" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+          },
+          colors: {
+            sand: '#FAF8F5',
+            surface: '#FFFFFF',
+            ink: '#18181B',
+            muted: '#6B655E',
+            hairline: '#EAE4DC',
+            raider: '#B91C1C',
+            raiderDark: '#991B1B',
+            sunset: '#C2410C',
+            mesa: '#D97706',
+          },
+          boxShadow: {
+            card: '0 2px 12px rgba(24, 24, 27, 0.05)',
+            elevated: '0 10px 30px rgba(24, 24, 27, 0.09)',
+            phone: '0 24px 70px rgba(24, 24, 27, 0.16), 0 0 0 1px rgba(24, 24, 27, 0.08)',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    * { -webkit-tap-highlight-color: transparent; }
+    html, body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #EFECE6;
+      color: #18181B;
+      margin: 0;
+      padding: 0;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+
+    /* Hero & Editorial Gradient Banners */
+    .hero-lubbock {
+      background:
+        radial-gradient(120% 90% at 88% 12%, rgba(251, 146, 60, 0.55) 0%, rgba(251, 146, 60, 0) 60%),
+        radial-gradient(90% 100% at 10% 95%, rgba(185, 28, 28, 0.85) 0%, rgba(127, 29, 29, 0.92) 55%),
+        linear-gradient(135deg, #271513 0%, #7C1D18 48%, #B45309 100%);
+    }
+    .banner-opening {
+      background: linear-gradient(135deg, #431407 0%, #9A3412 58%, #EA580C 100%);
+    }
+    .banner-event {
+      background: linear-gradient(135deg, #1E1B4B 0%, #4C1D95 58%, #BE185D 100%);
+    }
+    .banner-family {
+      background: linear-gradient(135deg, #064E3B 0%, #0F766E 60%, #0D9488 100%);
+    }
+    .banner-outdoors {
+      background: linear-gradient(135deg, #365314 0%, #4D7C0F 60%, #CA8A04 100%);
+    }
+    .banner-community {
+      background: linear-gradient(135deg, #1C1917 0%, #78350F 58%, #D97706 100%);
+    }
+
+    /* Native App Sheet & Fade */
+    @keyframes slideUpSheet {
+      from { transform: translateY(100%); opacity: 0.6; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes toastDrop {
+      from { transform: translate(-50%, -18px); opacity: 0; }
+      to { transform: translate(-50%, 0); opacity: 1; }
+    }
+    .animate-sheet { animation: slideUpSheet 0.28s cubic-bezier(0.22, 1, 0.36, 1); }
+    .animate-view { animation: fadeIn 0.22s ease-out; }
+    .animate-toast { animation: toastDrop 0.26s cubic-bezier(0.22, 1, 0.36, 1); }
+
+    /* Custom Toggle Switch (iOS Style) */
+    .ios-switch {
+      position: relative;
+      display: inline-flex;
+      width: 48px;
+      height: 28px;
+      border-radius: 9999px;
+      background-color: #D6D0C8;
+      transition: background-color 0.2s ease;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .ios-switch[aria-checked="true"] {
+      background-color: #B91C1C;
+    }
+    .ios-switch-thumb {
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 22px;
+      height: 22px;
+      border-radius: 9999px;
+      background: #FFFFFF;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.18);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .ios-switch[aria-checked="true"] .ios-switch-thumb {
+      transform: translateX(20px);
+    }
+
+    /* Desktop preview frame sizing */
+    .app-shell-mobile {
+      width: 100%;
+      max-width: 430px;
+      min-height: 100vh;
+      margin: 0 auto;
+      background: #FAF8F5;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+    @media (min-width: 768px) {
+      .desktop-framed {
+        padding: 20px 16px 32px;
+      }
+      .desktop-framed .app-shell-mobile {
+        min-height: 820px;
+        height: min(880px, calc(100vh - 96px));
+        border-radius: 40px;
+        box-shadow: 0 24px 70px rgba(24, 24, 27, 0.16), 0 0 0 8px #18181B, 0 0 0 10px rgba(255,255,255,0.4);
+        overflow: hidden;
+      }
+      .desktop-full .app-shell-mobile {
+        max-width: 960px;
+        min-height: calc(100vh - 64px);
+        border-radius: 24px;
+        box-shadow: 0 18px 48px rgba(24, 24, 27, 0.10), 0 0 0 1px #EAE4DC;
+        overflow: hidden;
+      }
+    }
+  </style>
+</head>
+<body class="bg-[#EFECE6] text-ink antialiased">
+
+  <!-- Desktop-only Subtle Preview Toolbar -->
+  <div class="hidden md:flex items-center justify-between max-w-5xl mx-auto px-5 pt-4 pb-1">
+    <div class="flex items-center gap-2.5">
+      <div class="w-7 h-7 rounded-lg bg-raider text-white flex items-center justify-center font-extrabold text-xs tracking-tight shadow-sm">HL</div>
+      <div>
+        <span class="text-sm font-bold text-ink tracking-tight">Hub City Local</span>
+        <span class="ml-2 text-xs text-muted">Lubbock, TX Prototype · Ready for Expo / Capacitor</span>
+      </div>
+    </div>
+    <div class="flex items-center gap-2">
+      <button id="btnViewMobile" type="button" class="px-3 py-1.5 rounded-full text-xs font-semibold transition-all bg-ink text-white shadow-sm flex items-center gap-1.5">
+        <i data-lucide="smartphone" class="w-3.5 h-3.5"></i> Phone
+      </button>
+      <button id="btnViewFull" type="button" class="px-3 py-1.5 rounded-full text-xs font-semibold transition-all bg-white text-muted hover:text-ink border border-hairline flex items-center gap-1.5">
+        <i data-lucide="tablet-smartphone" class="w-3.5 h-3.5"></i> Expanded
+      </button>
+      <button id="btnDesktopSubmit" type="button" class="ml-1 px-3 py-1.5 rounded-full text-xs font-semibold bg-raider text-white hover:bg-raiderDark transition-all flex items-center gap-1 shadow-sm">
+        <i data-lucide="plus" class="w-3.5 h-3.5"></i> Submit Listing
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Wrapper -->
+  <div id="previewWrapper" class="desktop-framed">
+    <div id="appShell" class="app-shell-mobile">
+
+      <!-- Simulated Push Notification Banner (when triggered) -->
+      <div id="pushBanner" class="hidden absolute top-3 left-3 right-3 z-50 bg-ink/95 backdrop-blur-md text-white rounded-2xl p-3.5 shadow-elevated border border-white/10 animate-toast">
+        <div class="flex items-start gap-3">
+          <div class="w-9 h-9 rounded-xl bg-raider flex items-center justify-center flex-shrink-0">
+            <i data-lucide="bell-ring" class="w-4 h-4 text-white"></i>
+          </div>
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center justify-between gap-2">
+              <p class="text-[11px] font-bold uppercase tracking-wider text-amber-300">Hub City Local · Now</p>
+              <button id="btnDismissPush" type="button" class="text-white/60 hover:text-white text-xs font-medium">Dismiss</button>
+            </div>
+            <p id="pushBannerTitle" class="text-xs font-semibold mt-0.5 leading-snug"></p>
+            <p id="pushBannerBody" class="text-[11px] text-white/75 mt-0.5 leading-snug"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Toast Feedback -->
+      <div id="toast" class="hidden fixed md:absolute top-16 left-1/2 -translate-x-1/2 z-50 bg-ink text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-elevated flex items-center gap-2 whitespace-nowrap animate-toast">
+        <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
+        <span id="toastText">Saved</span>
+      </div>
+
+      <!-- Top App Bar (iOS/Android Style) -->
+      <header class="sticky top-0 z-30 bg-sand/90 backdrop-blur-md border-b border-hairline px-4 pt-3 pb-2.5 flex items-center justify-between flex-shrink-0">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-8 h-8 rounded-xl bg-raider text-white flex items-center justify-center shadow-sm flex-shrink-0">
+            <svg viewBox="0 0 24 24" class="w-4.5 h-4.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 1 1 13 0c0 5.4-6.5 11-6.5 11Z"/>
+              <circle cx="12" cy="10" r="2.3" fill="currentColor" stroke="none"/>
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <h1 id="headerTitle" class="text-[16px] font-extrabold tracking-tight text-ink leading-none truncate">Hub City Local</h1>
+            <p id="headerSubtitle" class="text-[11px] font-medium text-muted mt-0.5 flex items-center gap-1 truncate">
+              <span>Lubbock, TX</span>
+              <span class="w-1 h-1 rounded-full bg-amber-500 inline-block"></span>
+              <span id="headerContextLabel">Tue, Dec 29 · 2026</span>
+            </p>
+          </div>
+        </div>
+        <button id="btnOpenSubmit" type="button" aria-label="Submit Opening, Event, or Business" class="h-9 px-3 rounded-full bg-ink text-white text-xs font-semibold hover:bg-raider transition-colors flex items-center gap-1.5 shadow-sm flex-shrink-0">
+          <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+          <span>Submit</span>
+        </button>
+      </header>
+
+      <!-- Scrollable View Container -->
+      <main id="mainScroll" class="flex-1 overflow-y-auto no-scrollbar pb-24">
+        <!-- Views injected dynamically -->
+        <div id="viewContainer" class="animate-view"></div>
+      </main>
+
+      <!-- Fixed 4-Tab Bottom Navigation Bar -->
+      <nav aria-label="Primary Navigation" class="sticky md:absolute bottom-0 left-0 right-0 z-30 bg-white/95 backdrop-blur-lg border-t border-hairline px-2 pt-2 pb-[max(0.6rem,env(safe-area-inset-bottom))] flex items-center justify-around flex-shrink-0">
+        <button type="button" data-tab="home" class="nav-tab flex flex-col items-center justify-center gap-0.5 w-1/4 py-1 rounded-xl transition-colors">
+          <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"/>
+            <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>
+          </svg>
+          <span class="text-[10.5px] font-semibold tracking-tight">Discover</span>
+        </button>
+        <button type="button" data-tab="explore" class="nav-tab flex flex-col items-center justify-center gap-0.5 w-1/4 py-1 rounded-xl transition-colors">
+          <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M8 2v4"/>
+            <path d="M16 2v4"/>
+            <rect width="18" height="18" x="3" y="4" rx="2"/>
+            <path d="M3 10h18"/>
+            <path d="M8 14h.01"/>
+            <path d="M12 14h.01"/>
+            <path d="M16 14h.01"/>
+            <path d="M8 18h.01"/>
+            <path d="M12 18h.01"/>
+            <path d="M16 18h.01"/>
+          </svg>
+          <span class="text-[10.5px] font-semibold tracking-tight">Openings</span>
+        </button>
+        <button type="button" data-tab="services" class="nav-tab flex flex-col items-center justify-center gap-0.5 w-1/4 py-1 rounded-xl transition-colors">
+          <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+          </svg>
+          <span class="text-[10.5px] font-semibold tracking-tight">Services</span>
+        </button>
+        <button type="button" data-tab="saved" class="nav-tab relative flex flex-col items-center justify-center gap-0.5 w-1/4 py-1 rounded-xl transition-colors">
+          <div class="relative">
+            <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/>
+            </svg>
+            <span id="savedBadge" class="hidden absolute -top-1.5 -right-2.5 min-w-[16px] h-4 px-1 rounded-full bg-raider text-white text-[9.5px] font-bold flex items-center justify-center tabular-nums">0</span>
+          </div>
+          <span class="text-[10.5px] font-semibold tracking-tight">Saved</span>
+        </button>
+      </nav>
+
+      <!-- Bottom-Sheet Modal: Request Quote -->
+      <div id="quoteModal" class="hidden fixed md:absolute inset-0 z-50 bg-ink/45 backdrop-blur-[2px] flex items-end justify-center">
+        <div class="w-full max-w-[430px] md:max-w-lg bg-white rounded-t-3xl p-5 pb-7 shadow-elevated animate-sheet max-h-[88vh] overflow-y-auto">
+          <div class="w-10 h-1 rounded-full bg-hairline mx-auto mb-4"></div>
+          <div class="flex items-start justify-between gap-3 mb-3">
+            <div>
+              <span class="inline-flex items-center gap-1 text-[10.5px] font-bold uppercase tracking-wider text-raider bg-red-50 px-2 py-0.5 rounded-full">Simulated Local Request</span>
+              <h2 class="text-lg font-extrabold text-ink mt-1 leading-tight">Request a Quote</h2>
+              <p id="quoteProviderName" class="text-xs text-muted mt-0.5"></p>
+            </div>
+            <button type="button" id="btnCloseQuote" class="w-8 h-8 rounded-full bg-sand flex items-center justify-center text-muted hover:text-ink">
+              <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+          </div>
+          <form id="quoteForm" class="space-y-3">
+            <input type="hidden" id="quoteProviderId" />
+            <div>
+              <label class="block text-[11px] font-semibold text-ink mb-1">Your Name</label>
+              <input id="quoteName" type="text" required placeholder="e.g., Jordan Ramirez" class="w-full h-10 px-3 rounded-xl border border-hairline bg-sand/60 text-sm focus:outline-none focus:ring-2 focus:ring-raider/30 focus:border-raider" />
+            </div>
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label class="block text-[11px] font-semibold text-ink mb-1">Phone or Email</label>
+                <input id="quoteContact" type="text" required placeholder="(806) 555-0148" class="w-full h-10 px-3 rounded-xl border border-hairline bg-sand/60 text-sm focus:outline-none focus:ring-2 focus:ring-raider/30 focus:border-raider" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-ink mb-1">Urgency</label>
+                <select id="quoteUrgency" class="w-full h-10 px-2.5 rounded-xl border border-hairline bg-sand/60 text-sm focus:outline-none focus:ring-2 focus:ring-raider/30 focus:border-raider">
+                  <option value="Flexible (This Week)">This Week</option>
+                  <option value="Urgent (24–48 hrs)">Urgent (24–48 hrs)</option>
+                  <option value="Emergency Dispatch">Emergency Today</option>
+                </select>
+              </div>
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-ink mb-1">Job Details / Location in Lubbock</label>
+              <textarea id="quoteDetails" rows="3" required placeholder="Describe your site, equipment, or inspection need (e.g., commercial kitchen hood near 82nd & Quaker)..." class="w-full p-3 rounded-xl border border-hairline bg-sand/60 text-sm focus:outline-none focus:ring-2 focus:ring-raider/30 focus:border-raider resize-none"></textarea>
+            </div>
+            <p class="text-[11px] text-muted bg-sand rounded-xl px-3 py-2 flex items-start gap-2">
+              <i data-lucide="info" class="w-3.5 h-3.5 mt-0.5 flex-shrink-0 text-amber-600"></i>
+              <span>Demo only — submitting saves this quote locally in your browser without sending external messages.</span>
+            </p>
+            <button type="submit" class="w-full h-11 rounded-xl bg-raider hover:bg-raiderDark text-white font-semibold text-sm shadow-sm transition-colors flex items-center justify-center gap-2">
+              <i data-lucide="send" class="w-4 h-4"></i> Send Simulated Quote Request
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Bottom-Sheet Modal: Submit Opening / Event / Business -->
+      <div id="submitModal" class="hidden fixed md:absolute inset-0 z-50 bg-ink/45 backdrop-blur-[2px] flex items-end justify-center">
+        <div class="w-full max-w-[430px] md:max-w-lg bg-white rounded-t-3xl p-5 pb-7 shadow-elevated animate-sheet max-h-[90vh] overflow-y-auto">
+          <div class="w-10 h-1 rounded-full bg-hairline mx-auto mb-4"></div>
+          <div class="flex items-start justify-between gap-3 mb-3">
+            <div>
+              <h2 class="text-lg font-extrabold text-ink leading-tight">+ Submit to Hub City Local</h2>
+              <p class="text-xs text-muted mt-0.5">Add a Lubbock opening, event, or local service directly to this live feed.</p>
+            </div>
+            <button type="button" id="btnCloseSubmit" class="w-8 h-8 rounded-full bg-sand flex items-center justify-center text-muted hover:text-ink">
+              <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+          </div>
+          <form id="submitForm" class="space-y-3">
+            <!-- Listing Type Segmented Control -->
+            <div>
+              <label class="block text-[11px] font-semibold text-ink mb-1.5">What are you listing?</label>
+              <div class="grid grid-cols-3 gap-1.5 p-1 bg-sand rounded-xl border border-hairline">
+                <button type="button" data-submittype="opening" class="submit-type-btn py-2 rounded-lg text-xs font-semibold bg-white text-ink shadow-sm transition-all">New Opening</button>
+                <button type="button" data-submittype="event" class="submit-type-btn py-2 rounded-lg text-xs font-semibold text-muted transition-all">Event</button>
+                <button type="button" data-submittype="service" class="submit-type-btn py-2 rounded-lg text-xs font-semibold text-muted transition-all">Service</button>
+              </div>
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-ink mb-1">Name / Headline</label>
+              <input id="submitTitle" type="text" required placeholder="e.g., Sunset Tacos Grand Opening" class="w-full h-10 px-3 rounded-xl border border-hairline bg-sand/60 text-sm focus:outline-none focus:ring-2 focus:ring-raider/30 focus:border-raider" />
+            </div>
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label class="block text-[11px] font-semibold text-ink mb-1">Category</label>
+                <select id="submitCategory" class="w-full h-10 px-2.5 rounded-xl border border-hairline bg-sand/60 text-sm focus:outline-none focus:ring-2 focus:ring-raider/30 focus:border-raider">
+                  <option value="Food & Drink">Food & Drink</option>
+                  <option value="Live Music">Live Music</option>
+                  <option value="Family">Family</option>
+                  <option value="Nightlife">Nightlife</option>
+                  <option value="Outdoors">Outdoors</option>
+                  <option value="Community">Community</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-ink mb-1">Neighborhood</label>
+                <select id="submitArea" class="w-full h-10 px-2.5 rounded-xl border border-hairline bg-sand/60 text-sm focus:outline-none focus:ring-2 focus:ring-raider/30 focus:border-raider">
+                  <option value="Downtown">Downtown</option>
+                  <option value="Depot District">Depot District</option>
+                  <option value="South Lubbock">South Lubbock</option>
+                  <option value="Tech Terrace">Tech Terrace</option>
+                  <option value="Canyon West">Canyon West</option>
+                </select>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label class="block text-[11px] font-semibold text-ink mb-1">Date / Status</label>
+                <input id="submitDate" type="text" required placeholder="e.g., Sat, Jan 9 · 5 PM" class="w-full h-10 px-3 rounded-xl border border-hairline bg-sand/60 text-sm focus:outline-none focus:ring-2 focus:ring-raider/30 focus:border-raider" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-ink mb-1">Address / Contact</label>
+                <input id="submitLocation" type="text" required placeholder="e.g., 1402 Broadway St" class="w-full h-10 px-3 rounded-xl border border-hairline bg-sand/60 text-sm focus:outline-none focus:ring-2 focus:ring-raider/30 focus:border-raider" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-ink mb-1">Short Description</label>
+              <textarea id="submitDesc" rows="2" required placeholder="Share what makes this worth checking out in Lubbock..." class="w-full p-3 rounded-xl border border-hairline bg-sand/60 text-sm focus:outline-none focus:ring-2 focus:ring-raider/30 focus:border-raider resize-none"></textarea>
+            </div>
+            <button type="submit" class="w-full h-11 rounded-xl bg-ink hover:bg-raider text-white font-semibold text-sm shadow-sm transition-colors flex items-center justify-center gap-2">
+              <i data-lucide="plus-circle" class="w-4 h-4"></i> Publish to Local Prototype Feed
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Detail Modal (for tapping a card for quick details) -->
+      <div id="detailModal" class="hidden fixed md:absolute inset-0 z-50 bg-ink/45 backdrop-blur-[2px] flex items-end justify-center">
+        <div class="w-full max-w-[430px] md:max-w-lg bg-white rounded-t-3xl p-5 pb-7 shadow-elevated animate-sheet max-h-[85vh] overflow-y-auto">
+          <div class="w-10 h-1 rounded-full bg-hairline mx-auto mb-4"></div>
+          <div id="detailContent"></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // GROUNDED LUBBOCK, TX DATA (Real entities verified from search;
+    // any illustrative/placeholder items are explicitly tagged)
+    // =========================================================================
+    const BASE_OPENINGS = [
+      {
+        id: 'op-portillos',
+        type: 'opening',
+        title: "Portillo's",
+        status: 'Now Open',
+        dateLabel: 'Opened Jan 2026',
+        category: 'Food & Drink',
+        area: 'Canyon West',
+        address: '5031 Milwaukee Ave, Lubbock, TX',
+        summary: 'Chicago-style Italian beef sandwiches, hot dogs, and chocolate cake shakes on Milwaukee Avenue.',
+        sourceNote: 'Real Lubbock opening (Jan 2026)',
+        banner: 'banner-opening',
+        badgeColor: 'bg-emerald-50 text-emerald-800 border-emerald-200',
+        sample: false,
+      },
+      {
+        id: 'op-broadway-market',
+        type: 'opening',
+        title: 'Broadway Market',
+        status: 'Coming Soon',
+        dateLabel: 'Construction 2026',
+        category: 'Food & Drink',
+        area: 'Downtown',
+        address: '1318 Broadway St, Lubbock, TX',
+        summary: 'Planned Downtown food hall featuring 11 craft kitchens, 2 bars, a rooftop bar, coffee shop, and indoor/outdoor patio across from Civic Park.',
+        sourceNote: 'Verified Lubbock project',
+        banner: 'banner-community',
+        badgeColor: 'bg-amber-50 text-amber-800 border-amber-200',
+        sample: false,
+      },
+      {
+        id: 'op-schulmans',
+        type: 'opening',
+        title: "Schulman's Movie Bowl Grille",
+        status: 'Coming Soon',
+        dateLabel: 'Opening 2026 (TBA)',
+        category: 'Family',
+        area: 'South Lubbock',
+        address: 'Covenant Park (82nd & Marsha Sharp)',
+        summary: 'First West Texas location — 80,000 sq ft entertainment destination with movie theaters, bowling, indoor pickleball courts, arcade, restaurant, and two-story brewery.',
+        sourceNote: 'Verified Covenant Park development',
+        banner: 'banner-family',
+        badgeColor: 'bg-amber-50 text-amber-800 border-amber-200',
+        sample: false,
+      },
+      {
+        id: 'op-ocho80',
+        type: 'opening',
+        title: 'Ocho 80 Mexican Restaurant',
+        status: 'Opening Soon',
+        dateLabel: 'Early 2026 (Tentative)',
+        category: 'Food & Drink',
+        area: 'South Lubbock',
+        address: '7505 82nd St (Covenant Park)',
+        summary: 'New Mexican restaurant joining the growing 72-acre Covenant Park mixed-use corridor near Summer Moon and Salata.',
+        sourceNote: 'Verified Lubbock in the Loop listing',
+        banner: 'banner-opening',
+        badgeColor: 'bg-orange-50 text-orange-800 border-orange-200',
+        sample: false,
+      },
+      {
+        id: 'op-laynes',
+        type: 'opening',
+        title: "Layne's Chicken Fingers",
+        status: 'Coming Soon',
+        dateLabel: 'Opens TBD',
+        category: 'Food & Drink',
+        area: 'Canyon West',
+        address: '7411 Milwaukee Ave, Lubbock, TX',
+        summary: 'Texas-born chicken tender favorite moving into a 3,580 sq ft space along the Milwaukee Ave retail corridor.',
+        sourceNote: 'Verified Texas permit tracking',
+        banner: 'banner-opening',
+        badgeColor: 'bg-amber-50 text-amber-800 border-amber-200',
+        sample: false,
+      },
+      {
+        id: 'op-dovetail',
+        type: 'opening',
+        title: 'The Dovetail Lounge',
+        status: 'Preview · 2027',
+        dateLabel: 'Opening 2027',
+        category: 'Nightlife',
+        area: 'Downtown',
+        address: '902 Avenue J, Lubbock, TX',
+        summary: 'Upcoming Downtown concept blending artisan coffee, simple fare, and intimate West Texas live music.',
+        sourceNote: 'Verified Lubbock in the Loop listing',
+        banner: 'banner-event',
+        badgeColor: 'bg-purple-50 text-purple-800 border-purple-200',
+        sample: false,
+      },
+      {
+        id: 'op-nashwell',
+        type: 'opening',
+        title: 'Nashwell Cafe (Broadway)',
+        status: 'Now Open',
+        dateLabel: 'Second Location',
+        category: 'Food & Drink',
+        area: 'Downtown',
+        address: 'Wells Fargo Bldg, Broadway St',
+        summary: 'Australian-owned cafe expansion serving signature lattes, pastries, and rotating artwork from Lubbock artists.',
+        sourceNote: 'Verified Visit Lubbock favorite',
+        banner: 'banner-community',
+        badgeColor: 'bg-emerald-50 text-emerald-800 border-emerald-200',
+        sample: false,
+      },
+    ];
+
+    // Clean hosted-JSON-ready feed structure (swap with fetch('events.json') or Supabase later)
+    const EVENTS_FEED_META = {
+      lastSynced: 'Dec 29, 2026',
+      sources: [
+        { name: 'City of Lubbock', url: 'https://www.mylubbock.us/Calendar/home' },
+        { name: 'Cultural District', url: 'https://lubbockculturaldistrict.org/event-type-2/event/' },
+        { name: 'Visit Lubbock', url: 'https://www.visitlubbock.org/events' },
+      ],
+    };
+
+    let LIVE_EVENTS = null;
+    const INITIAL_EVENTS = [
+      {
+            "id": "col-storytime-mahon-1229",
+            "type": "event",
+            "title": "Preschool Storytime at Mahon",
+            "date": "2026-12-29",
+            "time": "10:30 AM – 11:00 AM",
+            "dateLabel": "Tue, Dec 29, 2026 · 10:30 AM – 11:00 AM",
+            "venue": "Mahon Library (Main)",
+            "address": "1306 9th Street, Lubbock, TX 79401",
+            "neighborhood": "Downtown",
+            "area": "Downtown",
+            "category": "Family",
+            "source": "City of Lubbock",
+            "sourceUrl": "https://www.mylubbock.us/Calendar/home",
+            "summary": "Free morning preschool storytime hosted by Lubbock Public Library at the main downtown branch.",
+            "banner": "banner-family",
+            "price": "Free"
+      },
+      {
+            "id": "lcd-toddler-tues-1229",
+            "type": "event",
+            "title": "Toddler Tuesdays | Craft & Storytime",
+            "date": "2026-12-29",
+            "time": "10:30 AM",
+            "dateLabel": "Tue, Dec 29, 2026 · 10:30 AM",
+            "venue": "National Ranching Heritage Center",
+            "address": "3121 4th Street, Lubbock, TX",
+            "neighborhood": "Tech Terrace",
+            "area": "Tech Terrace",
+            "category": "Family",
+            "source": "Cultural District",
+            "sourceUrl": "https://lubbockculturaldistrict.org/event-type-2/event/",
+            "summary": "Weekly hands-on craft and storytime program for toddlers at the National Ranching Heritage Center.",
+            "banner": "banner-family",
+            "price": "Check venue"
+      },
+      {
+            "id": "col-seated-volleyball-1229",
+            "type": "event",
+            "title": "Seated Volleyball - LAAC",
+            "date": "2026-12-29",
+            "time": "10:30 AM – 11:30 AM",
+            "dateLabel": "Tue, Dec 29, 2026 · 10:30 AM – 11:30 AM",
+            "venue": "Lubbock Adult Activity Center",
+            "address": "2001 19th Street, Lubbock, TX 79401",
+            "neighborhood": "Tech Terrace",
+            "area": "Tech Terrace",
+            "category": "Community",
+            "source": "City of Lubbock",
+            "sourceUrl": "https://www.mylubbock.us/Calendar/home",
+            "summary": "City of Lubbock Parks & Recreation morning activity session at the Lubbock Adult Activity Center.",
+            "banner": "banner-community",
+            "price": "Check venue"
+      },
+      {
+            "id": "col-knit-groves-1229",
+            "type": "event",
+            "title": "Knit & Crochet With Us",
+            "date": "2026-12-29",
+            "time": "1:00 PM – 3:00 PM",
+            "dateLabel": "Tue, Dec 29, 2026 · 1:00 PM – 3:00 PM",
+            "venue": "Groves Branch Library",
+            "address": "5520 19th Street, Lubbock, TX 79407",
+            "neighborhood": "Canyon West",
+            "area": "Canyon West",
+            "category": "Community",
+            "source": "City of Lubbock",
+            "sourceUrl": "https://www.mylubbock.us/Calendar/home",
+            "summary": "Afternoon social knitting and crochet meetup at the Groves Branch Library.",
+            "banner": "banner-community",
+            "price": "Free"
+      },
+      {
+            "id": "col-cornhole-laac-1229",
+            "type": "event",
+            "title": "Cornhole - LAAC",
+            "date": "2026-12-29",
+            "time": "1:00 PM – 2:00 PM",
+            "dateLabel": "Tue, Dec 29, 2026 · 1:00 PM – 2:00 PM",
+            "venue": "Lubbock Adult Activity Center",
+            "address": "2001 19th Street, Lubbock, TX 79401",
+            "neighborhood": "Tech Terrace",
+            "area": "Tech Terrace",
+            "category": "Outdoors",
+            "source": "City of Lubbock",
+            "sourceUrl": "https://www.mylubbock.us/Calendar/home",
+            "summary": "Afternoon Parks & Recreation cornhole play at the Lubbock Adult Activity Center.",
+            "banner": "banner-outdoors",
+            "price": "Check venue"
+      },
+      {
+            "id": "vl-caprock-classic-1230",
+            "type": "event",
+            "title": "Caprock Classic",
+            "date": "2026-12-30",
+            "time": "9:00 AM – 8:00 PM",
+            "dateLabel": "Dec 28 – 30, 2026 · 9:00 AM – 8:00 PM",
+            "venue": "Lubbock Caprock AMBUCS",
+            "address": "4910 29th Drive, Lubbock, TX 79410",
+            "neighborhood": "Canyon West",
+            "area": "Canyon West",
+            "category": "Community",
+            "source": "Visit Lubbock",
+            "sourceUrl": "https://www.visitlubbock.org/events",
+            "summary": "Annual Caprock Classic basketball tournament hosted by Lubbock Caprock AMBUCS across Lubbock gyms.",
+            "banner": "banner-community",
+            "price": "Ticketed"
+      },
+      {
+            "id": "col-zumba-mae-1230",
+            "type": "event",
+            "title": "Zumba Gold - Mae Simmons",
+            "date": "2026-12-30",
+            "time": "10:00 AM – 10:30 AM",
+            "dateLabel": "Wed, Dec 30, 2026 · 10:00 AM – 10:30 AM",
+            "venue": "Mae Simmons Community & Adult Activity Centers",
+            "address": "2004 Oak Avenue, Lubbock, TX 79404",
+            "neighborhood": "Downtown",
+            "area": "Downtown",
+            "category": "Community",
+            "source": "City of Lubbock",
+            "sourceUrl": "https://www.mylubbock.us/Calendar/home",
+            "summary": "Weekly energetic Wednesday Zumba fitness session designed for ages 50+.",
+            "banner": "banner-outdoors",
+            "price": "Free / Ages 50+"
+      },
+      {
+            "id": "col-storytime-groves-1230",
+            "type": "event",
+            "title": "Preschool Storytime at Groves",
+            "date": "2026-12-30",
+            "time": "10:30 AM – 11:00 AM",
+            "dateLabel": "Wed, Dec 30, 2026 · 10:30 AM – 11:00 AM",
+            "venue": "Groves Branch Library",
+            "address": "5520 19th Street, Lubbock, TX 79407",
+            "neighborhood": "Canyon West",
+            "area": "Canyon West",
+            "category": "Family",
+            "source": "City of Lubbock",
+            "sourceUrl": "https://www.mylubbock.us/Calendar/home",
+            "summary": "Weekly preschool reading and songs session at Groves Branch Library.",
+            "banner": "banner-family",
+            "price": "Free"
+      },
+      {
+            "id": "col-tinytots-godeke-1230",
+            "type": "event",
+            "title": "Tiny Tots Storytime at Godeke",
+            "date": "2026-12-30",
+            "time": "12:30 PM – 1:00 PM",
+            "dateLabel": "Wed, Dec 30, 2026 · 12:30 PM – 1:00 PM",
+            "venue": "Godeke Branch Library",
+            "address": "5034 Frankford Avenue, Lubbock, TX 79424",
+            "neighborhood": "South Lubbock",
+            "area": "South Lubbock",
+            "category": "Family",
+            "source": "City of Lubbock",
+            "sourceUrl": "https://www.mylubbock.us/Calendar/home",
+            "summary": "Early literacy storytime geared toward babies and tiny tots at Godeke Branch Library.",
+            "banner": "banner-family",
+            "price": "Free"
+      },
+      {
+            "id": "col-bingo-mae-1230",
+            "type": "event",
+            "title": "Bingo - Mae Simmons",
+            "date": "2026-12-30",
+            "time": "12:30 PM – 1:30 PM",
+            "dateLabel": "Wed, Dec 30, 2026 · 12:30 PM – 1:30 PM",
+            "venue": "Mae Simmons Community & Adult Activity Centers",
+            "address": "2004 Oak Avenue, Lubbock, TX 79404",
+            "neighborhood": "Downtown",
+            "area": "Downtown",
+            "category": "Community",
+            "source": "City of Lubbock",
+            "sourceUrl": "https://www.mylubbock.us/Calendar/home",
+            "summary": "Weekly community Bingo for ages 50+ — $1 cash to play with prizes for attendees.",
+            "banner": "banner-community",
+            "price": "$1 cash"
+      },
+      {
+            "id": "col-storytime-godeke-1231",
+            "type": "event",
+            "title": "Preschool Storytime at Godeke",
+            "date": "2026-12-31",
+            "time": "10:30 AM – 11:00 AM",
+            "dateLabel": "Thu, Dec 31, 2026 · 10:30 AM – 11:00 AM",
+            "venue": "Godeke Branch Library",
+            "address": "5034 Frankford Avenue, Lubbock, TX 79424",
+            "neighborhood": "South Lubbock",
+            "area": "South Lubbock",
+            "category": "Family",
+            "source": "City of Lubbock",
+            "sourceUrl": "https://www.mylubbock.us/Calendar/home",
+            "summary": "Morning preschool storytime at the Godeke Branch Library in South Lubbock.",
+            "banner": "banner-family",
+            "price": "Free"
+      },
+      {
+            "id": "vl-noon-years-eve-wolfforth-1231",
+            "type": "event",
+            "title": "Noon Year's Eve Celebration",
+            "date": "2026-12-31",
+            "time": "11:00 AM – 12:00 PM",
+            "dateLabel": "Thu, Dec 31, 2026 · 11:00 AM – 12:00 PM",
+            "venue": "City of Wolfforth Library",
+            "address": "508 E Hwy 62, Wolfforth, TX 79382",
+            "neighborhood": "South Lubbock",
+            "area": "South Lubbock",
+            "category": "Family",
+            "source": "Visit Lubbock",
+            "sourceUrl": "https://www.visitlubbock.org/events",
+            "summary": "Family-friendly midday countdown celebration just southwest of Lubbock at the City of Wolfforth Library.",
+            "banner": "banner-family",
+            "price": "Free"
+      },
+      {
+            "id": "col-nye-noon-mahon-1231",
+            "type": "event",
+            "title": "New Year's Eve Noon Party",
+            "date": "2026-12-31",
+            "time": "11:30 AM – 12:15 PM",
+            "dateLabel": "Thu, Dec 31, 2026 · 11:30 AM – 12:15 PM",
+            "venue": "Mahon Library (Main)",
+            "address": "1306 9th Street, Lubbock, TX 79401",
+            "neighborhood": "Downtown",
+            "area": "Downtown",
+            "category": "Family",
+            "source": "City of Lubbock",
+            "sourceUrl": "https://www.mylubbock.us/Calendar/home",
+            "summary": "Kid-friendly New Year’s Eve countdown party leading up to noon at the downtown Mahon Library.",
+            "banner": "banner-family",
+            "price": "Free"
+      },
+      {
+            "id": "vl-italian-nye-1231",
+            "type": "event",
+            "title": "Italian New Year: Early Celebration & Special Menu",
+            "date": "2026-12-31",
+            "time": "12:00 PM – 8:00 PM",
+            "dateLabel": "Thu, Dec 31, 2026 · 12:00 PM – 8:00 PM",
+            "venue": "Adelphos Cellars",
+            "address": "11206 Indiana Ave, Lubbock, TX 79423",
+            "neighborhood": "South Lubbock",
+            "area": "South Lubbock",
+            "category": "Food & Drink",
+            "source": "Visit Lubbock",
+            "sourceUrl": "https://www.visitlubbock.org/events",
+            "summary": "Early Italian New Year’s Eve toast with wine and a special seasonal menu at Adelphos Cellars.",
+            "banner": "banner-opening",
+            "price": "Special menu"
+      },
+      {
+            "id": "vl-jonny-verbeten-1231",
+            "type": "event",
+            "title": "Live Music with Jonny Verbeten",
+            "date": "2026-12-31",
+            "time": "5:30 PM – 8:00 PM",
+            "dateLabel": "Thu, Dec 31, 2026 · 5:30 PM – 8:00 PM",
+            "venue": "Adelphos Cellars",
+            "address": "11206 Indiana Ave, Lubbock, TX 79423",
+            "neighborhood": "South Lubbock",
+            "area": "South Lubbock",
+            "category": "Live Music",
+            "source": "Visit Lubbock",
+            "sourceUrl": "https://www.visitlubbock.org/events",
+            "summary": "Early-evening New Year’s Eve live music set at Adelphos Cellars in South Lubbock.",
+            "banner": "banner-event",
+            "price": "Check venue"
+      },
+      {
+            "id": "vl-nye-science-night-1231",
+            "type": "event",
+            "title": "New Year's Eve Family Science Night",
+            "date": "2026-12-31",
+            "time": "6:00 PM – 9:30 PM",
+            "dateLabel": "Thu, Dec 31, 2026 · 6:00 PM – 9:30 PM",
+            "venue": "Science Spectrum",
+            "address": "2579 South Loop 289, Lubbock, TX 79423",
+            "neighborhood": "South Lubbock",
+            "area": "South Lubbock",
+            "category": "Family",
+            "source": "Visit Lubbock",
+            "sourceUrl": "https://www.visitlubbock.org/events",
+            "summary": "All-ages New Year’s Eve celebration with hands-on exhibits and family science activities at Science Spectrum.",
+            "banner": "banner-family",
+            "price": "Ticketed"
+      },
+      {
+            "id": "lcd-curseday-1231",
+            "type": "event",
+            "title": "Curse-Day | Standup Comedy Open Mic",
+            "date": "2026-12-31",
+            "time": "7:30 PM",
+            "dateLabel": "Thu, Dec 31, 2026 · 7:30 PM",
+            "venue": "Bar PM",
+            "address": "1211 University Ave, Lubbock, TX",
+            "neighborhood": "Tech Terrace",
+            "area": "Tech Terrace",
+            "category": "Nightlife",
+            "source": "Cultural District",
+            "sourceUrl": "https://lubbockculturaldistrict.org/event-type-2/event/",
+            "summary": "Weekly Thursday standup comedy open mic near the Texas Tech campus.",
+            "banner": "banner-event",
+            "price": "Check venue"
+      },
+      {
+            "id": "vl-christmas-villages-2026",
+            "type": "event",
+            "title": "Christmas Villages 2026",
+            "date": "2027-01-02",
+            "time": "Tue–Sat, 10:00 AM – 5:00 PM",
+            "dateLabel": "Through Sat, Jan 2, 2027 · 10 AM – 5 PM",
+            "venue": "American Windmill Museum",
+            "address": "1701 Canyon Lake Drive, Lubbock, TX 79403",
+            "neighborhood": "Downtown",
+            "area": "Downtown",
+            "category": "Family",
+            "source": "Visit Lubbock",
+            "sourceUrl": "https://www.visitlubbock.org/events",
+            "summary": "Final days to tour the seasonal miniature Christmas Villages exhibit inside the American Windmill Museum.",
+            "banner": "banner-family",
+            "price": "Museum admission"
+      },
+      {
+            "id": "lcd-502jam-0103",
+            "type": "event",
+            "title": "502 Jam Open Mic Night",
+            "date": "2027-01-03",
+            "time": "5:02 PM",
+            "dateLabel": "Sun, Jan 3, 2027 · 5:02 PM",
+            "venue": "Two Docs Brewing Company",
+            "address": "502 Texas Avenue, Lubbock, TX",
+            "neighborhood": "Downtown",
+            "area": "Downtown",
+            "category": "Live Music",
+            "source": "Cultural District",
+            "sourceUrl": "https://lubbockculturaldistrict.org/event-type-2/event/",
+            "summary": "Sunday evening open mic jam session at Two Docs Brewing Company.",
+            "banner": "banner-event",
+            "price": "Free / Patio"
+      },
+      {
+            "id": "lcd-jerry-serrano-0104",
+            "type": "event",
+            "title": "Singer/Songwriter Nights with Jerry Serrano",
+            "date": "2027-01-04",
+            "time": "9:00 PM",
+            "dateLabel": "Mon, Jan 4, 2027 · 9:00 PM",
+            "venue": "The Blue Light Live",
+            "address": "1806 Buddy Holly Avenue, Lubbock, TX",
+            "neighborhood": "Depot District",
+            "area": "Depot District",
+            "category": "Live Music",
+            "source": "Cultural District",
+            "sourceUrl": "https://lubbockculturaldistrict.org/event-type-2/event/",
+            "summary": "Monday night originals showcase hosted by Jerry Serrano at The Blue Light Live.",
+            "banner": "banner-event",
+            "price": "No cover"
+      },
+      {
+            "id": "lcd-toddler-tues-0105",
+            "type": "event",
+            "title": "Toddler Tuesdays | Craft & Storytime",
+            "date": "2027-01-05",
+            "time": "10:30 AM",
+            "dateLabel": "Tue, Jan 5, 2027 · 10:30 AM",
+            "venue": "National Ranching Heritage Center",
+            "address": "3121 4th Street, Lubbock, TX",
+            "neighborhood": "Tech Terrace",
+            "area": "Tech Terrace",
+            "category": "Family",
+            "source": "Cultural District",
+            "sourceUrl": "https://lubbockculturaldistrict.org/event-type-2/event/",
+            "summary": "Weekly craft and storytime program for young children at the National Ranching Heritage Center.",
+            "banner": "banner-family",
+            "price": "Check venue"
+      },
+      {
+            "id": "lcd-curseday-0107",
+            "type": "event",
+            "title": "Curse-Day | Standup Comedy Open Mic",
+            "date": "2027-01-07",
+            "time": "7:30 PM",
+            "dateLabel": "Thu, Jan 7, 2027 · 7:30 PM",
+            "venue": "Bar PM",
+            "address": "1211 University Ave, Lubbock, TX",
+            "neighborhood": "Tech Terrace",
+            "area": "Tech Terrace",
+            "category": "Nightlife",
+            "source": "Cultural District",
+            "sourceUrl": "https://lubbockculturaldistrict.org/event-type-2/event/",
+            "summary": "Weekly Thursday standup comedy open mic near Texas Tech University.",
+            "banner": "banner-event",
+            "price": "Check venue"
+      },
+      {
+            "id": "lcd-502jam-0110",
+            "type": "event",
+            "title": "502 Jam Open Mic Night",
+            "date": "2027-01-10",
+            "time": "5:02 PM",
+            "dateLabel": "Sun, Jan 10, 2027 · 5:02 PM",
+            "venue": "Two Docs Brewing Company",
+            "address": "502 Texas Avenue, Lubbock, TX",
+            "neighborhood": "Downtown",
+            "area": "Downtown",
+            "category": "Live Music",
+            "source": "Cultural District",
+            "sourceUrl": "https://lubbockculturaldistrict.org/event-type-2/event/",
+            "summary": "Local musicians take the stage every Sunday at Two Docs Brewing Company.",
+            "banner": "banner-event",
+            "price": "Free / Patio"
+      },
+      {
+            "id": "lcd-jerry-serrano-0111",
+            "type": "event",
+            "title": "Singer/Songwriter Nights with Jerry Serrano",
+            "date": "2027-01-11",
+            "time": "9:00 PM",
+            "dateLabel": "Mon, Jan 11, 2027 · 9:00 PM",
+            "venue": "The Blue Light Live",
+            "address": "1806 Buddy Holly Avenue, Lubbock, TX",
+            "neighborhood": "Depot District",
+            "area": "Depot District",
+            "category": "Live Music",
+            "source": "Cultural District",
+            "sourceUrl": "https://lubbockculturaldistrict.org/event-type-2/event/",
+            "summary": "Weekly Monday singer-songwriter showcase in the Depot District.",
+            "banner": "banner-event",
+            "price": "No cover"
+      },
+      {
+            "id": "lcd-toddler-tues-0112",
+            "type": "event",
+            "title": "Toddler Tuesdays | Craft & Storytime",
+            "date": "2027-01-12",
+            "time": "10:30 AM",
+            "dateLabel": "Tue, Jan 12, 2027 · 10:30 AM",
+            "venue": "National Ranching Heritage Center",
+            "address": "3121 4th Street, Lubbock, TX",
+            "neighborhood": "Tech Terrace",
+            "area": "Tech Terrace",
+            "category": "Family",
+            "source": "Cultural District",
+            "sourceUrl": "https://lubbockculturaldistrict.org/event-type-2/event/",
+            "summary": "Craft and storytime morning for toddlers at the National Ranching Heritage Center.",
+            "banner": "banner-family",
+            "price": "Check venue"
+      },
+      {
+            "id": "lcd-curseday-0114",
+            "type": "event",
+            "title": "Curse-Day | Standup Comedy Open Mic",
+            "date": "2027-01-14",
+            "time": "7:30 PM",
+            "dateLabel": "Thu, Jan 14, 2027 · 7:30 PM",
+            "venue": "Bar PM",
+            "address": "1211 University Ave, Lubbock, TX",
+            "neighborhood": "Tech Terrace",
+            "area": "Tech Terrace",
+            "category": "Nightlife",
+            "source": "Cultural District",
+            "sourceUrl": "https://lubbockculturaldistrict.org/event-type-2/event/",
+            "summary": "Weekly standup comedy open mic night at Bar PM.",
+            "banner": "banner-event",
+            "price": "Check venue"
+      },
+      {
+            "id": "lcd-502jam-0117",
+            "type": "event",
+            "title": "502 Jam Open Mic Night",
+            "date": "2027-01-17",
+            "time": "5:02 PM",
+            "dateLabel": "Sun, Jan 17, 2027 · 5:02 PM",
+            "venue": "Two Docs Brewing Company",
+            "address": "502 Texas Avenue, Lubbock, TX",
+            "neighborhood": "Downtown",
+            "area": "Downtown",
+            "category": "Live Music",
+            "source": "Cultural District",
+            "sourceUrl": "https://lubbockculturaldistrict.org/event-type-2/event/",
+            "summary": "Sunday open mic jam session featuring West Texas local artists.",
+            "banner": "banner-event",
+            "price": "Free / Patio"
+      },
+      {
+            "id": "col-guitar-0118",
+            "type": "event",
+            "title": "FUNDAMENTALS Youth Guitar Lessons",
+            "date": "2027-01-18",
+            "time": "See City Calendar",
+            "dateLabel": "Mon, Jan 18, 2027 (Weekly thru Feb 15)",
+            "venue": "Buddy Holly Center",
+            "address": "1801 Crickets Ave, Lubbock, TX",
+            "neighborhood": "Depot District",
+            "area": "Depot District",
+            "category": "Community",
+            "source": "City of Lubbock",
+            "sourceUrl": "https://www.mylubbock.us/Calendar/home",
+            "summary": "Featured City of Lubbock youth guitar series at the Buddy Holly Center. Additional sessions on Jan 25, Feb 1, Feb 8, and Feb 15, 2027.",
+            "banner": "banner-community",
+            "price": "Featured Program"
+      },
+      {
+            "id": "lcd-jerry-serrano-0118",
+            "type": "event",
+            "title": "Singer/Songwriter Nights with Jerry Serrano",
+            "date": "2027-01-18",
+            "time": "9:00 PM",
+            "dateLabel": "Mon, Jan 18, 2027 · 9:00 PM",
+            "venue": "The Blue Light Live",
+            "address": "1806 Buddy Holly Avenue, Lubbock, TX",
+            "neighborhood": "Depot District",
+            "area": "Depot District",
+            "category": "Live Music",
+            "source": "Cultural District",
+            "sourceUrl": "https://lubbockculturaldistrict.org/event-type-2/event/",
+            "summary": "Originals-only songwriter showcase at The Blue Light Live.",
+            "banner": "banner-event",
+            "price": "No cover"
+      },
+      {
+            "id": "lcd-toddler-tues-0119",
+            "type": "event",
+            "title": "Toddler Tuesdays | Craft & Storytime",
+            "date": "2027-01-19",
+            "time": "10:30 AM",
+            "dateLabel": "Tue, Jan 19, 2027 · 10:30 AM",
+            "venue": "National Ranching Heritage Center",
+            "address": "3121 4th Street, Lubbock, TX",
+            "neighborhood": "Tech Terrace",
+            "area": "Tech Terrace",
+            "category": "Family",
+            "source": "Cultural District",
+            "sourceUrl": "https://lubbockculturaldistrict.org/event-type-2/event/",
+            "summary": "Weekly toddler storytime and craft session at the National Ranching Heritage Center.",
+            "banner": "banner-family",
+            "price": "Check venue"
+      },
+      {
+            "id": "lcd-curseday-0121",
+            "type": "event",
+            "title": "Curse-Day | Standup Comedy Open Mic",
+            "date": "2027-01-21",
+            "time": "7:30 PM",
+            "dateLabel": "Thu, Jan 21, 2027 · 7:30 PM",
+            "venue": "Bar PM",
+            "address": "1211 University Ave, Lubbock, TX",
+            "neighborhood": "Tech Terrace",
+            "area": "Tech Terrace",
+            "category": "Nightlife",
+            "source": "Cultural District",
+            "sourceUrl": "https://lubbockculturaldistrict.org/event-type-2/event/",
+            "summary": "Thursday night standup comedy open mic at Bar PM.",
+            "banner": "banner-event",
+            "price": "Check venue"
+      },
+      {
+            "id": "lcd-astronights-0122",
+            "type": "event",
+            "title": "TTU Astronights",
+            "date": "2027-01-22",
+            "time": "6:00 PM – 8:00 PM",
+            "dateLabel": "Fri, Jan 22, 2027 · 6:00 PM – 8:00 PM",
+            "venue": "The Museum at Texas Tech University",
+            "address": "3301 4th Street, Lubbock, TX",
+            "neighborhood": "Tech Terrace",
+            "area": "Tech Terrace",
+            "category": "Family",
+            "source": "Cultural District",
+            "sourceUrl": "https://lubbockculturaldistrict.org/event-type-2/event/",
+            "summary": "Evening space science and planetarium program at The Museum at Texas Tech University.",
+            "banner": "banner-event",
+            "price": "Check venue"
+      },
+      {
+            "id": "lcd-502jam-0124",
+            "type": "event",
+            "title": "502 Jam Open Mic Night",
+            "date": "2027-01-24",
+            "time": "5:02 PM",
+            "dateLabel": "Sun, Jan 24, 2027 · 5:02 PM",
+            "venue": "Two Docs Brewing Company",
+            "address": "502 Texas Avenue, Lubbock, TX",
+            "neighborhood": "Downtown",
+            "area": "Downtown",
+            "category": "Live Music",
+            "source": "Cultural District",
+            "sourceUrl": "https://lubbockculturaldistrict.org/event-type-2/event/",
+            "summary": "Weekly Sunday open mic jam session in Downtown Lubbock.",
+            "banner": "banner-event",
+            "price": "Free / Patio"
+      },
+      {
+            "id": "lcd-may-pang-0126",
+            "type": "event",
+            "title": "The Lost Weekend: Photography of May Pang (Day 1)",
+            "date": "2027-01-26",
+            "time": "10:00 AM – 7:00 PM",
+            "dateLabel": "Tue, Jan 26, 2027 · 10:00 AM – 7:00 PM",
+            "venue": "Buddy Holly Center",
+            "address": "1801 Crickets Ave, Lubbock, TX",
+            "neighborhood": "Depot District",
+            "area": "Depot District",
+            "category": "Community",
+            "source": "Cultural District",
+            "sourceUrl": "https://lubbockculturaldistrict.org/event-type-2/event/",
+            "summary": "Special two-day exhibition showcasing May Pang’s candid photographs of John Lennon (1973–1975).",
+            "banner": "banner-community",
+            "price": "Free Admission"
+      },
+      {
+            "id": "lcd-may-pang-0127",
+            "type": "event",
+            "title": "The Lost Weekend: Photography of May Pang (Day 2)",
+            "date": "2027-01-27",
+            "time": "10:00 AM – 5:00 PM",
+            "dateLabel": "Wed, Jan 27, 2027 · 10:00 AM – 5:00 PM",
+            "venue": "Buddy Holly Center",
+            "address": "1801 Crickets Ave, Lubbock, TX",
+            "neighborhood": "Depot District",
+            "area": "Depot District",
+            "category": "Community",
+            "source": "Cultural District",
+            "sourceUrl": "https://lubbockculturaldistrict.org/event-type-2/event/",
+            "summary": "Day two of the special photography exhibition at the Buddy Holly Center Fine Arts Gallery.",
+            "banner": "banner-community",
+            "price": "Free Admission"
+      },
+      {
+            "id": "lcd-come-from-far-away-0129",
+            "type": "event",
+            "title": "Roundtable Theatre Troupe: Come From Far Away",
+            "date": "2027-01-29",
+            "time": "12:00 PM",
+            "dateLabel": "Jan 29 – 31, 2027 · 12:00 PM",
+            "venue": "LHUCA Firehouse Theatre",
+            "address": "511 Avenue K, Lubbock, TX",
+            "neighborhood": "Downtown",
+            "area": "Downtown",
+            "category": "Community",
+            "source": "Cultural District",
+            "sourceUrl": "https://lubbockculturaldistrict.org/event-type-2/event/",
+            "summary": "Three-day theatrical run presented by Roundtable Theatre Troupe inside LHUCA Firehouse Theatre.",
+            "banner": "banner-event",
+            "price": "Check venue"
+      },
+      {
+            "id": "lcd-502jam-0131",
+            "type": "event",
+            "title": "502 Jam Open Mic Night",
+            "date": "2027-01-31",
+            "time": "5:02 PM",
+            "dateLabel": "Sun, Jan 31, 2027 · 5:02 PM",
+            "venue": "Two Docs Brewing Company",
+            "address": "502 Texas Avenue, Lubbock, TX",
+            "neighborhood": "Downtown",
+            "area": "Downtown",
+            "category": "Live Music",
+            "source": "Cultural District",
+            "sourceUrl": "https://lubbockculturaldistrict.org/event-type-2/event/",
+            "summary": "End-of-January Sunday open mic night at Two Docs Brewing Company.",
+            "banner": "banner-event",
+            "price": "Free / Patio"
+      },
+      {
+            "id": "lcd-jerry-serrano-0201",
+            "type": "event",
+            "title": "Singer/Songwriter Nights with Jerry Serrano",
+            "date": "2027-02-01",
+            "time": "9:00 PM",
+            "dateLabel": "Mon, Feb 1, 2027 · 9:00 PM",
+            "venue": "The Blue Light Live",
+            "address": "1806 Buddy Holly Avenue, Lubbock, TX",
+            "neighborhood": "Depot District",
+            "area": "Depot District",
+            "category": "Live Music",
+            "source": "Cultural District",
+            "sourceUrl": "https://lubbockculturaldistrict.org/event-type-2/event/",
+            "summary": "Weekly Monday night original songwriting showcase at The Blue Light Live.",
+            "banner": "banner-event",
+            "price": "No cover"
+      },
+      {
+            "id": "lcd-lubbock-lights-0225",
+            "type": "event",
+            "title": "Lubbock Lights: The Lubbock Songbook",
+            "date": "2027-02-25",
+            "time": "7:00 PM",
+            "dateLabel": "Thu, Feb 25, 2027 · 7:00 PM",
+            "venue": "Allen Theatre (TTU Student Union)",
+            "address": "Texas Tech Campus, Lubbock, TX",
+            "neighborhood": "Tech Terrace",
+            "area": "Tech Terrace",
+            "category": "Live Music",
+            "source": "Cultural District",
+            "sourceUrl": "https://lubbockculturaldistrict.org/event-type-2/event/",
+            "summary": "Evening concert celebrating Lubbock’s rich musical heritage at the Allen Theatre on the Texas Tech campus.",
+            "banner": "banner-event",
+            "price": "Check venue"
+      },
+      {
+            "id": "vl-lights-at-lhuca",
+            "type": "event",
+            "title": "Lights at LHUCA",
+            "date": "Multiple Dates",
+            "time": "Evening · Multiple Dates",
+            "dateLabel": "Multiple Dates · Seasonal",
+            "venue": "LHUCA",
+            "address": "511 Avenue K, Lubbock, TX 79401",
+            "neighborhood": "Downtown",
+            "area": "Downtown",
+            "category": "Outdoors",
+            "source": "Visit Lubbock",
+            "sourceUrl": "https://www.visitlubbock.org/events",
+            "summary": "Outdoor seasonal light display hosted on the LHUCA campus in Downtown Lubbock.",
+            "banner": "banner-outdoors",
+            "price": "See Visit Lubbock"
+      },
+      {
+            "id": "vl-trivia-dave-busters",
+            "type": "event",
+            "title": "Trivia Night | Dave & Buster's",
+            "date": "Multiple Dates",
+            "time": "Tuesdays · 6:30 PM",
+            "dateLabel": "Tuesdays · 6:30 PM (Recurring)",
+            "venue": "Dave & Buster's Lubbock",
+            "address": "2620 W Loop 289 Acc Rd, Lubbock, TX 79407",
+            "neighborhood": "Canyon West",
+            "area": "Canyon West",
+            "category": "Nightlife",
+            "source": "Visit Lubbock",
+            "sourceUrl": "https://www.visitlubbock.org/events",
+            "summary": "Weekly Tuesday trivia night hosted by Leaderboard Games at Dave & Buster’s.",
+            "banner": "banner-event",
+            "price": "Free to play"
+      },
+      {
+            "id": "vl-singo-brass-tap",
+            "type": "event",
+            "title": "Singo Game Nights at The Brass Tap",
+            "date": "Multiple Dates",
+            "time": "Recurring · Check Schedule",
+            "dateLabel": "Multiple Dates · Recurring",
+            "venue": "The Brass Tap",
+            "address": "11108 Slide Rd #600, Lubbock, TX 79424",
+            "neighborhood": "South Lubbock",
+            "area": "South Lubbock",
+            "category": "Nightlife",
+            "source": "Visit Lubbock",
+            "sourceUrl": "https://www.visitlubbock.org/events",
+            "summary": "Music bingo nights presented by Challenge Entertainment at The Brass Tap in South Lubbock.",
+            "banner": "banner-event",
+            "price": "Check venue"
+      },
+      {
+            "id": "vl-youth-artist-guild",
+            "type": "event",
+            "title": "Youth Artist Guild Lubbock 2026–2027 Season",
+            "date": "2026-09-23",
+            "time": "All Day · Thru May 31, 2027",
+            "dateLabel": "Season thru May 31, 2027",
+            "venue": "Youth Artist Guild Lubbock",
+            "address": "4228 Boston Avenue, Lubbock, TX 79413",
+            "neighborhood": "Tech Terrace",
+            "area": "Tech Terrace",
+            "category": "Family",
+            "source": "Visit Lubbock",
+            "sourceUrl": "https://www.visitlubbock.org/events",
+            "summary": "Ongoing 2026–2027 youth arts season hosted at 4228 Boston Avenue.",
+            "banner": "banner-family",
+            "price": "Program"
+      }
+];
+    const BASE_EVENTS = INITIAL_EVENTS;
+
+    const BASE_SERVICES = [
+      {
+        id: 'sv-impact-fire',
+        type: 'service',
+        name: 'Impact Fire Services',
+        trade: 'Fire Extinguisher Inspection',
+        phone: '(806) 771-2841',
+        address: '8315 MLK Jr Blvd, Ste 2',
+        area: 'South Lubbock',
+        rating: '5.0',
+        reviews: '2',
+        hours: '24/7 Emergency Service',
+        badges: ['Underserved Trade', '24/7 Emergency', 'Verified'],
+        description: 'Fire extinguisher inspection, recharging, alarm systems, monitoring, and sprinkler service for Lubbock facilities.',
+        sample: false,
+      },
+      {
+        id: 'sv-pirtek',
+        type: 'service',
+        name: 'PIRTEK Lubbock',
+        trade: 'Mobile Hydraulic Repair',
+        phone: '(806) 778-5232',
+        address: '6710 Yonkers Ave, Ste 100',
+        area: 'Canyon West',
+        rating: '4.4',
+        reviews: '5',
+        hours: '24/7 Mobile · 1-Hr ETA',
+        badges: ['Underserved Trade', '24/7 Mobile', 'Verified'],
+        description: 'On-site hydraulic and industrial hose fabrication & emergency replacement for ag, fleet, and construction equipment.',
+        sample: false,
+      },
+      {
+        id: 'sv-liberty-welding',
+        type: 'service',
+        name: 'Liberty Welding',
+        trade: 'Mobile Welding',
+        phone: '(806) 747-9450',
+        address: '1205 N Avenue T',
+        area: 'Downtown',
+        rating: '5.0',
+        reviews: '11',
+        hours: 'Mon–Fri 8 AM – 5 PM',
+        badges: ['Underserved Trade', 'AWS Certified', 'Est. 1981'],
+        description: 'Portable & in-shop welding, custom steel, stainless/aluminum, and heavy equipment repair ($100/hr shop, $135/hr portable).',
+        sample: false,
+      },
+      {
+        id: 'sv-aloha-hood',
+        type: 'service',
+        name: 'Aloha Kitchen Exhaust Service',
+        trade: 'Commercial Hood Cleaning',
+        phone: '(806) 632-0024',
+        address: 'Serving Lubbock County',
+        area: 'South Lubbock',
+        rating: '5.0',
+        reviews: 'Local',
+        hours: 'Free Inspections Available',
+        badges: ['Underserved Trade', 'Certified'],
+        description: 'Commercial kitchen hood, grease duct, and exhaust fan cleaning using foaming technology for bare-metal compliance.',
+        sample: false,
+      },
+      {
+        id: 'sv-marmic-fire',
+        type: 'service',
+        name: 'Marmic Fire & Safety (Balco)',
+        trade: 'Fire Extinguisher Inspection',
+        phone: '(806) 748-0121',
+        address: '2403 114th St, Lubbock, TX',
+        area: 'South Lubbock',
+        rating: '4.6',
+        reviews: '14',
+        hours: 'Mon–Thu 8–5 · Fri 8–4',
+        badges: ['Underserved Trade', 'Commercial & Ag'],
+        description: 'Extinguisher inspections, sprinkler flow testing, suppression systems, and commercial kitchen exhaust hood maintenance.',
+        sample: false,
+      },
+      {
+        id: 'sv-lbk-hood',
+        type: 'service',
+        name: 'Lubbock Hood Cleaners',
+        trade: 'Commercial Hood Cleaning',
+        phone: '(806) 639-4427',
+        address: 'Lubbock Metro & Food Trucks',
+        area: 'Depot District',
+        rating: '4.8',
+        reviews: 'Local',
+        hours: 'Flexible Off-Hours',
+        badges: ['Underserved Trade', 'NFPA-96'],
+        description: 'Photo-documented restaurant and food truck hood cleaning with grease containment system maintenance.',
+        sample: false,
+      },
+      {
+        id: 'sv-lbk-fire-ext',
+        type: 'service',
+        name: 'Lubbock Fire Extinguisher Service',
+        trade: 'Fire Extinguisher Inspection',
+        phone: '(806) 795-1983',
+        address: '5230 Marsha Sharp Fwy W',
+        area: 'Canyon West',
+        rating: '3.9',
+        reviews: '7',
+        hours: 'Mon–Thu 8–5 · Fri 8–12',
+        badges: ['Local Shop', 'Compliance'],
+        description: 'Routine extinguisher compliance tags, sales, and recharging along the Marsha Sharp Freeway corridor.',
+        sample: false,
+      },
+      {
+        id: 'sv-home-auto-sample',
+        type: 'service',
+        name: 'Hub City Home & Auto (Sample)',
+        trade: 'Home & Auto',
+        phone: '(806) 555-0199',
+        address: 'Loop 289 & Indiana Ave',
+        area: 'South Lubbock',
+        rating: '4.7',
+        reviews: 'Sample',
+        hours: 'Mon–Sat 7 AM – 7 PM',
+        badges: ['Sample Data', 'Quick Quote'],
+        description: 'Illustrative directory slot representing everyday residential HVAC, plumbing, electrical, and mobile auto service providers.',
+        sample: true,
+      },
+    ];
+
+    // Clean hosted-JSON-ready civic feed (swap with community.json or Supabase)
+    const COMMUNITY_FEED_META = {
+      lastSynced: 'Dec 29, 2026',
+      sources: [
+        { name: 'City of Lubbock News Flash', url: 'https://www.mylubbock.us/CivicAlerts.aspx?CID=1' },
+        { name: 'Agenda Center', url: 'https://www.mylubbock.us/agendacenter' },
+        { name: '2022 Street Bond', url: 'https://www.lubbock2022streetbond.com/project/7' },
+      ],
+    };
+
+    let LIVE_COMMUNITY = null;
+    const INITIAL_COMMUNITY = [
+      {
+            "id": "cw-datacenter-moratorium-0112",
+            "type": "community",
+            "badge": "Council",
+            "title": "City Council Vote: 90-Day Data Center Pause",
+            "date": "2027-01-12",
+            "dateLabel": "Tue, Jan 12, 2027 · 2nd Reading",
+            "status": "Upcoming Vote",
+            "area": "Downtown",
+            "neighborhood": "Downtown",
+            "location": "Citizens Tower, 1314 Avenue K",
+            "summary": "Following a 4–2 first-reading vote on Dec 10, 2026, Lubbock City Council holds its second and final vote on a proposed 90-day moratorium on large data center applications (requires 6 of 7 members).",
+            "source": "Hub City UnCovered",
+            "sourceUrl": "https://hubcityuncovered.com/ercot-delays-data-center-grid-studies-april-2027-final-plan-2028-puc-meeting-dec-17-what-it-means-lubbock/"
+      },
+      {
+            "id": "cw-pnz-agenda-0107",
+            "type": "community",
+            "badge": "Council",
+            "title": "Planning & Zoning Commission Meeting",
+            "date": "2027-01-07",
+            "dateLabel": "Thu, Jan 7, 2027 · Agenda Posted",
+            "status": "Scheduled",
+            "area": "Downtown",
+            "neighborhood": "Downtown",
+            "location": "Citizens Tower, 1314 Avenue K",
+            "summary": "Official agenda and meeting packet for the January 7, 2027 Planning & Zoning Commission meeting are now published in the City of Lubbock Agenda Center.",
+            "source": "City of Lubbock Agenda Center",
+            "sourceUrl": "https://www.mylubbock.us/AgendaCenter/Planning-and-Zoning-Commission-3/?"
+      },
+      {
+            "id": "cw-datacenter-zoning-0126",
+            "type": "community",
+            "badge": "Council",
+            "title": "Data Center Zoning Rules Consideration",
+            "date": "2027-01-26",
+            "dateLabel": "Tue, Jan 26, 2027",
+            "status": "Postponed Vote",
+            "area": "Downtown",
+            "neighborhood": "Downtown",
+            "location": "Citizens Tower, 1314 Avenue K",
+            "summary": "Lubbock City Council postponed its vote on proposed data center zoning rules to the January 26, 2027 regular meeting.",
+            "source": "Hub City UnCovered",
+            "sourceUrl": "https://hubcityuncovered.com/ercot-delays-data-center-grid-studies-april-2027-final-plan-2028-puc-meeting-dec-17-what-it-means-lubbock/"
+      },
+      {
+            "id": "cw-bond-water-0209",
+            "type": "community",
+            "badge": "Bond / CIP",
+            "title": "Up to $105M Water & Wastewater Revenue Bonds",
+            "date": "2027-02-09",
+            "dateLabel": "Tue, Feb 9, 2027 · 2:00 PM",
+            "status": "Notice of Intent",
+            "area": "Downtown",
+            "neighborhood": "Downtown",
+            "location": "Council Chambers, 1314 Avenue K",
+            "summary": "Council intends to consider ordinances authorizing up to $105M in revenue bonds to construct, renovate, and expand Water & Wastewater System infrastructure.",
+            "source": "City of Lubbock News Flash",
+            "sourceUrl": "https://www.mylubbock.us/CivicAlerts.aspx?CID=1"
+      },
+      {
+            "id": "cw-bond-streets-0209",
+            "type": "community",
+            "badge": "Bond / CIP",
+            "title": "Up to $45M Street Improvement GO Bonds",
+            "date": "2027-02-09",
+            "dateLabel": "Tue, Feb 9, 2027 · 2:00 PM",
+            "status": "Notice of Intent",
+            "area": "Downtown",
+            "neighborhood": "Downtown",
+            "location": "Council Chambers, 1314 Avenue K",
+            "summary": "Public notice for up to $45M in general obligation bonds covering city street improvements, sidewalks, traffic signals, utility relocation, and storm drainage.",
+            "source": "City of Lubbock News Flash",
+            "sourceUrl": "https://www.mylubbock.us/CivicAlerts.aspx?CID=1"
+      },
+      {
+            "id": "cw-bond-solid-waste-0209",
+            "type": "community",
+            "badge": "Bond / CIP",
+            "title": "Up to $10M Solid Waste Certificates of Obligation",
+            "date": "2027-02-09",
+            "dateLabel": "Tue, Feb 9, 2027 · 2:00 PM",
+            "status": "Notice of Intent",
+            "area": "Downtown",
+            "neighborhood": "Downtown",
+            "location": "Council Chambers, 1314 Avenue K",
+            "summary": "Council intends to consider up to $10M in Certificates of Obligation to improve and extend the City’s Solid Waste Disposal System.",
+            "source": "City of Lubbock News Flash",
+            "sourceUrl": "https://www.mylubbock.us/CivicAlerts.aspx?CID=1"
+      },
+      {
+            "id": "cw-downtown-park",
+            "type": "community",
+            "badge": "Parks",
+            "title": "Lubbock Downtown Park (Civic Green Space)",
+            "date": "2027-01-01",
+            "dateLabel": "2026 Groundbreaking · 2027 Opening",
+            "status": "Active Project",
+            "area": "Downtown",
+            "neighborhood": "Downtown",
+            "location": "Downtown Lubbock (DLBK)",
+            "summary": "New landmark green space featuring open lawns, a multi-use live music stage, public art, pet relief area, outdoor game zone, and food truck court.",
+            "source": "Downtown LBK",
+            "sourceUrl": "https://downtownlbk.us/lubbock-downtown-park"
+      },
+      {
+            "id": "cw-upland-4-19",
+            "type": "community",
+            "badge": "Construction",
+            "title": "Upland Ave Reconstruction (4th St to 19th St)",
+            "date": "2027-07-01",
+            "dateLabel": "Active · Est. Completion Jul 2027",
+            "status": "Under Construction",
+            "area": "Canyon West",
+            "neighborhood": "Canyon West",
+            "location": "Upland Ave (4th St – 19th St)",
+            "summary": "Concrete roadway reconstruction adding traffic signals, drainage, utility upgrades, and pedestrian improvements (TDLR filing lists ~$603K est. value).",
+            "source": "TDLR / Zabalist Filing",
+            "sourceUrl": "https://www.zabalist.com/projects/TABS2024025449"
+      },
+      {
+            "id": "cw-upland-19-34",
+            "type": "community",
+            "badge": "Construction",
+            "title": "Upland Ave Widening (19th St to 34th St)",
+            "date": "2027-01-01",
+            "dateLabel": "In Design · 2027 Start",
+            "status": "In Design",
+            "area": "Canyon West",
+            "neighborhood": "Canyon West",
+            "location": "Upland Ave (19th St – 34th St)",
+            "summary": "2022 Street Bond project widening Upland Avenue from a 2-lane undivided roadway to a 3-lane section with a two-way left-turn lane.",
+            "source": "City of Lubbock Street Bond",
+            "sourceUrl": "https://www.lubbock2022streetbond.com/project/7"
+      },
+      {
+            "id": "cw-boards-apps",
+            "type": "community",
+            "badge": "Council",
+            "title": "City Boards & Commissions Applications Open",
+            "date": "Ongoing",
+            "dateLabel": "Open · Ongoing",
+            "status": "Now Accepting",
+            "area": "Downtown",
+            "neighborhood": "Downtown",
+            "location": "Citywide · mylubbock.us/cityboards",
+            "summary": "Lubbock residents can submit or update applications and resumes online to serve on official City boards and advisory commissions.",
+            "source": "City of Lubbock News Flash",
+            "sourceUrl": "https://www.mylubbock.us/CivicAlerts.aspx?CID=1"
+      }
+];
+    const COMMUNITY_BADGES = ['All', 'Council', 'Parks', 'Construction', 'Bond / CIP'];
+
+    const CATEGORIES = ['All', 'Food & Drink', 'Live Music', 'Family', 'Nightlife', 'Outdoors', 'Community'];
+    const AREAS = ['All Areas', 'Downtown', 'Depot District', 'South Lubbock', 'Tech Terrace', 'Canyon West'];
+    const TRADES = [
+      'All Trades',
+      'Fire Extinguisher Inspection',
+      'Mobile Hydraulic Repair',
+      'Mobile Welding',
+      'Commercial Hood Cleaning',
+      'Home & Auto',
+    ];
+
+    // =========================================================================
+    // PERSISTED STATE (wrapped safely in try/catch for sandbox & native parity)
+    // =========================================================================
+    function readStore(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+    function writeStore(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+      } catch (e) {}
+    }
+
+    const state = {
+      activeTab: 'home',
+      exploreMode: 'openings', // 'openings' | 'events' | 'community'
+      selectedCommunityBadge: 'All',
+      selectedCategory: 'All',
+      selectedArea: 'All Areas',
+      exploreQuery: '',
+      serviceTrade: 'All Trades',
+      serviceQuery: '',
+      submitType: 'opening',
+      savedIds: readStore('hcl_saved_ids', ['op-broadway-market', 'vl-nye-science-night-1231', 'sv-liberty-welding']),
+      rsvpIds: readStore('hcl_rsvp_ids', ['vl-nye-science-night-1231']),
+      notifPrefs: readStore('hcl_notif_prefs', { openings: true, events: true, deals: false, civic: true }),
+      customItems: readStore('hcl_custom_items', []),
+      quotes: readStore('hcl_quotes', []),
+    };
+
+    function getAllOpenings() {
+      return [...state.customItems.filter(i => i.type === 'opening'), ...BASE_OPENINGS];
+    }
+    function getAllEvents() {
+      const base = Array.isArray(LIVE_EVENTS) ? LIVE_EVENTS : BASE_EVENTS;
+      return [...state.customItems.filter(i => i.type === 'event'), ...base];
+    }
+    function getAllServices() {
+      return [...state.customItems.filter(i => i.type === 'service'), ...BASE_SERVICES];
+    }
+    function getAllCommunity() {
+      const base = Array.isArray(LIVE_COMMUNITY) ? LIVE_COMMUNITY : INITIAL_COMMUNITY;
+      return [...base];
+    }
+    function getItemById(id) {
+      return [...getAllOpenings(), ...getAllEvents(), ...getAllCommunity(), ...getAllServices()].find(x => x.id === id);
+    }
+
+    // =========================================================================
+    // UI HELPERS
+    // =========================================================================
+    let toastTimer = null;
+    function showToast(message) {
+      const el = document.getElementById('toast');
+      const txt = document.getElementById('toastText');
+      txt.textContent = message;
+      el.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 2400);
+    }
+
+    function showPushPreview(title, body) {
+      const banner = document.getElementById('pushBanner');
+      document.getElementById('pushBannerTitle').textContent = title;
+      document.getElementById('pushBannerBody').textContent = body;
+      banner.classList.remove('hidden');
+      clearTimeout(banner._t);
+      banner._t = setTimeout(() => banner.classList.add('hidden'), 4800);
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function toggleSave(id) {
+      const idx = state.savedIds.indexOf(id);
+      if (idx >= 0) {
+        state.savedIds.splice(idx, 1);
+        showToast('Removed from Saved');
+      } else {
+        state.savedIds.push(id);
+        showToast('Saved to bookmarks');
+      }
+      writeStore('hcl_saved_ids', state.savedIds);
+      render();
+    }
+
+    function toggleRsvp(id) {
+      const idx = state.rsvpIds.indexOf(id);
+      if (idx >= 0) {
+        state.rsvpIds.splice(idx, 1);
+        showToast('Reminder turned off');
+      } else {
+        state.rsvpIds.push(id);
+        showToast("You're going · Reminder set");
+      }
+      writeStore('hcl_rsvp_ids', state.rsvpIds);
+      render();
+    }
+
+    function switchTab(tab) {
+      state.activeTab = tab;
+      document.getElementById('mainScroll').scrollTop = 0;
+      render();
+    }
+
+    function jumpToExplore(mode, category = 'All', area = 'All Areas') {
+      state.activeTab = 'explore';
+      state.exploreMode = mode;
+      state.selectedCategory = category;
+      state.selectedArea = area;
+      document.getElementById('mainScroll').scrollTop = 0;
+      render();
+    }
+
+    function jumpToServiceTrade(trade) {
+      state.activeTab = 'services';
+      state.serviceTrade = trade;
+      document.getElementById('mainScroll').scrollTop = 0;
+      render();
+    }
+
+    // =========================================================================
+    // MODALS
+    // =========================================================================
+    function openQuoteModal(providerId) {
+      const p = getItemById(providerId);
+      if (!p) return;
+      document.getElementById('quoteProviderId').value = p.id;
+      document.getElementById('quoteProviderName').textContent = `${p.name} · ${p.trade}`;
+      document.getElementById('quoteModal').classList.remove('hidden');
+      document.getElementById('quoteName').focus();
+    }
+    function closeQuoteModal() {
+      document.getElementById('quoteModal').classList.add('hidden');
+      document.getElementById('quoteForm').reset();
+    }
+
+    function openSubmitModal(defaultType = 'opening') {
+      setSubmitType(defaultType);
+      document.getElementById('submitModal').classList.remove('hidden');
+      document.getElementById('submitTitle').focus();
+    }
+    function closeSubmitModal() {
+      document.getElementById('submitModal').classList.add('hidden');
+      document.getElementById('submitForm').reset();
+    }
+    function setSubmitType(t) {
+      state.submitType = t;
+      document.querySelectorAll('.submit-type-btn').forEach(btn => {
+        const active = btn.dataset.submittype === t;
+        btn.className = active
+          ? 'submit-type-btn py-2 rounded-lg text-xs font-semibold bg-white text-ink shadow-sm transition-all'
+          : 'submit-type-btn py-2 rounded-lg text-xs font-semibold text-muted hover:text-ink transition-all';
+      });
+    }
+
+    function openDetailModal(id) {
+      const item = getItemById(id);
+      if (!item) return;
+      const isSaved = state.savedIds.includes(item.id);
+      const isRsvp = state.rsvpIds.includes(item.id);
+      const container = document.getElementById('detailContent');
+
+      if (item.type === 'community') {
+        container.innerHTML = `
+          <div class="flex items-start justify-between gap-2 mb-3">
+            <div>
+              <span class="inline-block text-[10.5px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full border ${getCommunityBadgeClass(item.badge)}">${escapeHtml(item.badge)} · ${escapeHtml(item.status)}</span>
+              <h3 class="text-xl font-extrabold text-ink leading-tight mt-2">${escapeHtml(item.title)}</h3>
+              <p class="text-xs font-semibold text-indigo-700 mt-1">${escapeHtml(item.dateLabel)}</p>
+            </div>
+            <button type="button" onclick="closeDetailModal()" class="w-8 h-8 rounded-full bg-sand flex items-center justify-center text-muted flex-shrink-0"><i data-lucide="x" class="w-4 h-4"></i></button>
+          </div>
+          <p class="text-sm text-ink/85 leading-relaxed mb-4">${escapeHtml(item.summary)}</p>
+          <div class="bg-sand rounded-xl p-3 text-xs mb-4 flex items-start gap-2.5">
+            <i data-lucide="map-pin" class="w-4 h-4 text-raider mt-0.5 flex-shrink-0"></i>
+            <div>
+              <p class="font-semibold text-ink">${escapeHtml(item.location)}</p>
+              <p class="text-muted mt-0.5">${escapeHtml(item.area)} · Source: ${escapeHtml(item.source)}</p>
+            </div>
+          </div>
+          <a href="${escapeHtml(item.sourceUrl)}" target="_blank" rel="noopener noreferrer" class="mb-3 w-full h-9 rounded-xl bg-sand border border-hairline text-xs font-semibold text-ink hover:border-raider flex items-center justify-center gap-1.5 transition-colors">
+            <i data-lucide="external-link" class="w-3.5 h-3.5 text-raider"></i> View Official Source (${escapeHtml(item.source)})
+          </a>
+          <div class="flex gap-2.5">
+            <button type="button" onclick="closeDetailModal(); jumpToExplore('community', 'All')" class="flex-1 h-11 rounded-xl bg-ink text-white font-semibold text-sm flex items-center justify-center gap-2">
+              <i data-lucide="landmark" class="w-4 h-4"></i> All City Watch
+            </button>
+            <button type="button" onclick="toggleSave('${item.id}'); openDetailModal('${item.id}')" class="h-11 px-4 rounded-xl border ${isSaved ? 'bg-raider text-white border-raider' : 'bg-white text-ink border-hairline'} font-semibold text-sm flex items-center gap-1.5">
+              <i data-lucide="bookmark" class="w-4 h-4 ${isSaved ? 'fill-current' : ''}"></i> ${isSaved ? 'Saved' : 'Save'}
+            </button>
+          </div>
+        `;
+      } else if (item.type === 'service') {
+        container.innerHTML = `
+          <div class="flex items-start justify-between gap-2 mb-3">
+            <div>
+              <span class="text-[10.5px] font-bold uppercase tracking-wider text-raider">${escapeHtml(item.trade)}</span>
+              <h3 class="text-xl font-extrabold text-ink leading-tight mt-0.5">${escapeHtml(item.name)}</h3>
+              <p class="text-xs text-muted mt-1 flex items-center gap-1.5">
+                <i data-lucide="map-pin" class="w-3.5 h-3.5"></i> ${escapeHtml(item.address)}
+              </p>
+            </div>
+            <button type="button" onclick="closeDetailModal()" class="w-8 h-8 rounded-full bg-sand flex items-center justify-center text-muted"><i data-lucide="x" class="w-4 h-4"></i></button>
+          </div>
+          <div class="flex flex-wrap gap-1.5 mb-3">
+            ${(item.badges || []).map(b => `<span class="text-[10.5px] font-semibold px-2.5 py-1 rounded-full ${b === 'Underserved Trade' ? 'bg-amber-50 text-amber-800 border border-amber-200' : 'bg-sand text-ink border border-hairline'}">${escapeHtml(b)}</span>`).join('')}
+          </div>
+          <p class="text-sm text-ink/85 leading-relaxed mb-4">${escapeHtml(item.description)}</p>
+          <div class="grid grid-cols-2 gap-2.5 mb-4 text-xs">
+            <div class="bg-sand rounded-xl p-3">
+              <span class="text-muted block text-[10.5px] uppercase font-semibold">Hours / ETA</span>
+              <span class="font-semibold text-ink mt-0.5 block">${escapeHtml(item.hours)}</span>
+            </div>
+            <div class="bg-sand rounded-xl p-3">
+              <span class="text-muted block text-[10.5px] uppercase font-semibold">Phone</span>
+              <span class="font-semibold text-ink mt-0.5 block tabular-nums">${escapeHtml(item.phone)}</span>
+            </div>
+          </div>
+          <div class="flex gap-2.5">
+            <button type="button" onclick="closeDetailModal(); openQuoteModal('${item.id}')" class="flex-1 h-11 rounded-xl bg-raider text-white font-semibold text-sm flex items-center justify-center gap-2">
+              <i data-lucide="file-text" class="w-4 h-4"></i> Request Quote
+            </button>
+            <button type="button" onclick="toggleSave('${item.id}'); openDetailModal('${item.id}')" class="h-11 px-4 rounded-xl border ${isSaved ? 'bg-ink text-white border-ink' : 'bg-white text-ink border-hairline'} font-semibold text-sm flex items-center gap-1.5">
+              <i data-lucide="bookmark" class="w-4 h-4 ${isSaved ? 'fill-current' : ''}"></i> ${isSaved ? 'Saved' : 'Save'}
+            </button>
+          </div>
+        `;
+      } else {
+        const isEvent = item.type === 'event';
+        container.innerHTML = `
+          <div class="${item.banner || 'banner-opening'} rounded-2xl p-4 text-white mb-4 relative overflow-hidden">
+            <button type="button" onclick="closeDetailModal()" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-black/25 backdrop-blur-sm flex items-center justify-center text-white"><i data-lucide="x" class="w-4 h-4"></i></button>
+            <span class="inline-block text-[10.5px] font-bold uppercase tracking-wider bg-white/20 backdrop-blur-sm px-2.5 py-0.5 rounded-full">${escapeHtml(isEvent ? item.price : item.status)}</span>
+            <h3 class="text-xl font-extrabold mt-2 pr-8 leading-tight">${escapeHtml(item.title)}</h3>
+            <p class="text-xs text-white/85 mt-1">${escapeHtml(item.dateLabel)} · ${escapeHtml(item.area)}</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 mb-3">
+            <span class="text-[11px] font-semibold bg-sand border border-hairline px-2.5 py-1 rounded-full">${escapeHtml(item.category)}</span>
+            <span class="text-[11px] font-semibold bg-sand border border-hairline px-2.5 py-1 rounded-full">${escapeHtml(item.area)}</span>
+            ${item.source ? `<span class="text-[11px] font-semibold border px-2.5 py-1 rounded-full ${getSourceBadgeClass(item.source)}">${escapeHtml(item.source)}</span>` : ''}
+          </div>
+          <p class="text-sm text-ink/85 leading-relaxed mb-4">${escapeHtml(item.summary)}</p>
+          <div class="bg-sand rounded-xl p-3 text-xs mb-4 flex items-start gap-2.5">
+            <i data-lucide="map-pin" class="w-4 h-4 text-raider mt-0.5 flex-shrink-0"></i>
+            <div>
+              <p class="font-semibold text-ink">${escapeHtml(item.venue || item.title)}</p>
+              <p class="text-muted mt-0.5">${escapeHtml(item.address)}</p>
+            </div>
+          </div>
+            ${isEvent && item.sourceUrl ? `
+              <a href="${escapeHtml(item.sourceUrl)}" target="_blank" rel="noopener noreferrer" class="mb-3 w-full h-9 rounded-xl bg-sand border border-hairline text-xs font-semibold text-ink hover:border-raider flex items-center justify-center gap-1.5 transition-colors">
+                <i data-lucide="external-link" class="w-3.5 h-3.5 text-raider"></i> View Original Listing on ${escapeHtml(item.source || 'Source Calendar')}
+              </a>
+            ` : ''}
+          <div class="flex gap-2.5">
+            ${isEvent ? `
+              <button type="button" onclick="toggleRsvp('${item.id}'); openDetailModal('${item.id}')" class="flex-1 h-11 rounded-xl ${isRsvp ? 'bg-emerald-700 text-white' : 'bg-raider text-white'} font-semibold text-sm flex items-center justify-center gap-2">
+                <i data-lucide="${isRsvp ? 'check' : 'bell-plus'}" class="w-4 h-4"></i> ${isRsvp ? 'Reminder Set' : 'RSVP & Remind Me'}
+              </button>
+            ` : `
+              <button type="button" onclick="closeDetailModal(); switchTab('explore')" class="flex-1 h-11 rounded-xl bg-raider text-white font-semibold text-sm flex items-center justify-center gap-2">
+                <i data-lucide="compass" class="w-4 h-4"></i> Back to Feed
+              </button>
+            `}
+            <button type="button" onclick="toggleSave('${item.id}'); openDetailModal('${item.id}')" class="h-11 px-4 rounded-xl border ${isSaved ? 'bg-ink text-white border-ink' : 'bg-white text-ink border-hairline'} font-semibold text-sm flex items-center gap-1.5">
+              <i data-lucide="bookmark" class="w-4 h-4 ${isSaved ? 'fill-current' : ''}"></i> ${isSaved ? 'Saved' : 'Save'}
+            </button>
+          </div>
+        `;
+      }
+      document.getElementById('detailModal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+    function closeDetailModal() {
+      document.getElementById('detailModal').classList.add('hidden');
+    }
+
+    // =========================================================================
+    // CARD RENDERERS
+    // =========================================================================
+    function renderOpeningCard(item) {
+      const isSaved = state.savedIds.includes(item.id);
+      return `
+        <article class="bg-white rounded-2xl border border-hairline shadow-card overflow-hidden transition-transform active:scale-[0.99]">
+          <div onclick="openDetailModal('${item.id}')" class="cursor-pointer p-4">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="text-[10.5px] font-bold px-2 py-0.5 rounded-full border ${item.badgeColor || 'bg-amber-50 text-amber-800 border-amber-200'}">${escapeHtml(item.status)}</span>
+                <span class="text-[10.5px] font-semibold px-2 py-0.5 rounded-full bg-sand text-muted">${escapeHtml(item.area)}</span>
+                ${item.sample ? `<span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-zinc-100 text-zinc-600">Sample</span>` : ''}
+                ${item.userSubmitted ? `<span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-blue-50 text-blue-700">New</span>` : ''}
+              </div>
+              <button type="button" aria-label="Bookmark" onclick="event.stopPropagation(); toggleSave('${item.id}')" class="w-8 h-8 -mt-1 -mr-1 rounded-full flex items-center justify-center ${isSaved ? 'text-raider bg-red-50' : 'text-muted hover:bg-sand'} transition-colors flex-shrink-0">
+                <i data-lucide="bookmark" class="w-4 h-4 ${isSaved ? 'fill-current' : ''}"></i>
+              </button>
+            </div>
+            <h3 class="text-[15px] font-bold text-ink mt-2 leading-snug">${escapeHtml(item.title)}</h3>
+            <p class="text-xs text-muted mt-1 line-clamp-2 leading-relaxed">${escapeHtml(item.summary)}</p>
+            <div class="mt-3 pt-2.5 border-t border-hairline/80 flex items-center justify-between text-[11.5px]">
+              <span class="font-medium text-ink flex items-center gap-1 truncate">
+                <i data-lucide="map-pin" class="w-3.5 h-3.5 text-raider flex-shrink-0"></i>
+                <span class="truncate">${escapeHtml(item.address)}</span>
+              </span>
+              <span class="text-muted font-medium ml-2 flex-shrink-0">${escapeHtml(item.dateLabel)}</span>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+        function getSourceBadgeClass(source) {
+      if (source === 'City of Lubbock') return 'bg-sky-50 text-sky-800 border-sky-200';
+      if (source === 'Cultural District') return 'bg-purple-50 text-purple-800 border-purple-200';
+      if (source === 'Visit Lubbock') return 'bg-emerald-50 text-emerald-800 border-emerald-200';
+      return 'bg-blue-50 text-blue-700 border-blue-200';
+    }
+
+    function getCommunityBadgeClass(badge) {
+      if (badge === 'Council') return 'bg-indigo-50 text-indigo-800 border-indigo-200';
+      if (badge === 'Parks') return 'bg-emerald-50 text-emerald-800 border-emerald-200';
+      if (badge === 'Construction') return 'bg-orange-50 text-orange-800 border-orange-200';
+      if (badge === 'Bond / CIP') return 'bg-amber-50 text-amber-800 border-amber-200';
+      return 'bg-sand text-ink border-hairline';
+    }
+
+    function renderCommunityCard(item) {
+      const isSaved = state.savedIds.includes(item.id);
+      return `
+        <article class="bg-white rounded-2xl border border-hairline shadow-card p-4 transition-transform active:scale-[0.99]">
+          <div onclick="openDetailModal('${item.id}')" class="cursor-pointer">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="text-[10.5px] font-bold px-2 py-0.5 rounded-full border ${getCommunityBadgeClass(item.badge)}">${escapeHtml(item.badge)}</span>
+                <span class="text-[10.5px] font-semibold px-2 py-0.5 rounded-full bg-sand text-muted">${escapeHtml(item.area)}</span>
+                <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-zinc-100 text-zinc-700">${escapeHtml(item.status)}</span>
+              </div>
+              <button type="button" aria-label="Bookmark" onclick="event.stopPropagation(); toggleSave('${item.id}')" class="w-8 h-8 -mt-1 -mr-1 rounded-full flex items-center justify-center ${isSaved ? 'text-raider bg-red-50' : 'text-muted hover:bg-sand'} transition-colors flex-shrink-0">
+                <i data-lucide="bookmark" class="w-4 h-4 ${isSaved ? 'fill-current' : ''}"></i>
+              </button>
+            </div>
+            <h3 class="text-[15px] font-bold text-ink mt-2 leading-snug">${escapeHtml(item.title)}</h3>
+            <p class="text-xs font-semibold text-indigo-700 mt-1 flex items-center gap-1.5 tabular-nums">
+              <i data-lucide="landmark" class="w-3.5 h-3.5 flex-shrink-0"></i> ${escapeHtml(item.dateLabel)}
+            </p>
+            <p class="text-xs text-muted mt-1.5 leading-relaxed line-clamp-2">${escapeHtml(item.summary)}</p>
+            <div class="mt-3 pt-2.5 border-t border-hairline/80 flex items-center justify-between gap-2 text-[11px]">
+              <span class="text-muted truncate flex items-center gap-1"><i data-lucide="map-pin" class="w-3 h-3 text-raider flex-shrink-0"></i>${escapeHtml(item.location)}</span>
+              <a href="${escapeHtml(item.sourceUrl)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation();" class="font-semibold text-raider hover:underline flex items-center gap-0.5 flex-shrink-0">
+                Source <i data-lucide="arrow-up-right" class="w-3 h-3"></i>
+              </a>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderEventCard(item) {
+      const isSaved = state.savedIds.includes(item.id);
+      const isRsvp = state.rsvpIds.includes(item.id);
+      return `
+        <article class="bg-white rounded-2xl border border-hairline shadow-card overflow-hidden transition-transform active:scale-[0.99]">
+          <div onclick="openDetailModal('${item.id}')" class="cursor-pointer p-4">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="text-[10.5px] font-bold px-2 py-0.5 rounded-full bg-red-50 text-raider border border-red-100">${escapeHtml(item.category)}</span>
+                <span class="text-[10.5px] font-semibold px-2 py-0.5 rounded-full bg-sand text-muted">${escapeHtml(item.neighborhood || item.area)}</span>
+                ${item.source ? `<a href="${escapeHtml(item.sourceUrl || '#')}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation();" class="text-[10px] font-semibold px-2 py-0.5 rounded-full border ${getSourceBadgeClass(item.source)} hover:opacity-80 inline-flex items-center gap-0.5">${escapeHtml(item.source)} <i data-lucide="arrow-up-right" class="w-2.5 h-2.5"></i></a>` : ''}
+                ${item.userSubmitted ? `<span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-blue-50 text-blue-700">New</span>` : ''}
+              </div>
+              <button type="button" aria-label="Bookmark" onclick="event.stopPropagation(); toggleSave('${item.id}')" class="w-8 h-8 -mt-1 -mr-1 rounded-full flex items-center justify-center ${isSaved ? 'text-raider bg-red-50' : 'text-muted hover:bg-sand'} transition-colors flex-shrink-0">
+                <i data-lucide="bookmark" class="w-4 h-4 ${isSaved ? 'fill-current' : ''}"></i>
+              </button>
+            </div>
+            <h3 class="text-[15px] font-bold text-ink mt-2 leading-snug">${escapeHtml(item.title)}</h3>
+            <p class="text-xs font-semibold text-sunset mt-1 flex items-center gap-1.5 tabular-nums">
+              <i data-lucide="clock" class="w-3.5 h-3.5 flex-shrink-0"></i> ${escapeHtml(item.dateLabel)}
+            </p>
+            <p class="text-xs text-muted mt-1 flex items-center gap-1.5">
+              <i data-lucide="map-pin" class="w-3.5 h-3.5 flex-shrink-0"></i> ${escapeHtml(item.venue)} · ${escapeHtml(item.price || 'Check venue')}
+            </p>
+            <div class="mt-3 pt-2.5 border-t border-hairline/80 flex items-center justify-between gap-2">
+              <span class="text-[11px] text-muted truncate">${escapeHtml(item.address)}</span>
+              <button type="button" onclick="event.stopPropagation(); toggleRsvp('${item.id}')" class="h-8 px-3 rounded-full text-[11.5px] font-semibold transition-all flex items-center gap-1.5 flex-shrink-0 ${isRsvp ? 'bg-emerald-700 text-white shadow-sm' : 'bg-ink text-white hover:bg-raider'}">
+                <i data-lucide="${isRsvp ? 'check' : 'bell'}" class="w-3.5 h-3.5"></i>
+                ${isRsvp ? 'Reminded' : 'Remind Me'}
+              </button>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderServiceCard(item) {
+      const isSaved = state.savedIds.includes(item.id);
+      const isUnderserved = (item.badges || []).includes('Underserved Trade');
+      return `
+        <article class="bg-white rounded-2xl border border-hairline shadow-card p-4 transition-transform active:scale-[0.99]">
+          <div onclick="openDetailModal('${item.id}')" class="cursor-pointer">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="text-[10.5px] font-bold px-2 py-0.5 rounded-full ${isUnderserved ? 'bg-amber-50 text-amber-800 border border-amber-200' : 'bg-sand text-ink border border-hairline'}">${escapeHtml(item.trade)}</span>
+                ${(item.badges || []).includes('24/7 Emergency') || (item.badges || []).includes('24/7 Mobile') ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-red-50 text-raider">24/7</span>` : ''}
+                ${item.sample ? `<span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-zinc-100 text-zinc-600">Sample</span>` : ''}
+              </div>
+              <button type="button" aria-label="Bookmark" onclick="event.stopPropagation(); toggleSave('${item.id}')" class="w-8 h-8 -mt-1 -mr-1 rounded-full flex items-center justify-center ${isSaved ? 'text-raider bg-red-50' : 'text-muted hover:bg-sand'} transition-colors flex-shrink-0">
+                <i data-lucide="bookmark" class="w-4 h-4 ${isSaved ? 'fill-current' : ''}"></i>
+              </button>
+            </div>
+            <div class="flex items-baseline justify-between gap-2 mt-2">
+              <h3 class="text-[15px] font-bold text-ink leading-snug">${escapeHtml(item.name)}</h3>
+              <span class="text-xs font-bold text-ink flex items-center gap-0.5 flex-shrink-0 tabular-nums">
+                <span class="text-amber-500">★</span> ${escapeHtml(item.rating)}
+              </span>
+            </div>
+            <p class="text-xs text-muted mt-1 leading-relaxed line-clamp-2">${escapeHtml(item.description)}</p>
+            <div class="mt-2.5 flex flex-wrap gap-1.5 text-[11px] text-muted">
+              <span class="flex items-center gap-1"><i data-lucide="map-pin" class="w-3 h-3 text-raider"></i> ${escapeHtml(item.address)}</span>
+              <span>·</span>
+              <span class="font-medium text-ink/80">${escapeHtml(item.hours)}</span>
+            </div>
+          </div>
+          <div class="mt-3 pt-2.5 border-t border-hairline/80 flex items-center justify-between gap-2">
+            <span class="text-xs font-semibold text-ink tabular-nums">${escapeHtml(item.phone)}</span>
+            <button type="button" onclick="openQuoteModal('${item.id}')" class="h-8 px-3.5 rounded-full bg-raider hover:bg-raiderDark text-white text-[11.5px] font-semibold transition-colors flex items-center gap-1.5 shadow-sm">
+              <i data-lucide="file-text" class="w-3.5 h-3.5"></i> Request Quote
+            </button>
+          </div>
+        </article>
+      `;
+    }
+
+    // =========================================================================
+    // TAB VIEWS
+    // =========================================================================
+    function renderHomeView() {
+      const openings = getAllOpenings();
+      const events = getAllEvents();
+      const services = getAllServices();
+      const featuredOpening = openings.find(o => o.id === 'op-broadway-market') || openings[0];
+      const featuredEvent = events.find(e => e.id === 'vl-nye-science-night-1231') || events[0];
+      const quickEvents = [events.find(e => e.id === 'vl-jonny-verbeten-1231'), events.find(e => e.id === 'lcd-may-pang-0126')].filter(Boolean);
+
+      return `
+        <div class="px-4 pt-4 pb-6 space-y-5">
+          <!-- Hero Spotlight -->
+          <section class="hero-lubbock rounded-3xl p-5 text-white shadow-elevated relative overflow-hidden">
+            <div class="absolute -right-8 -top-8 w-36 h-36 rounded-full bg-white/10 blur-xl pointer-events-none"></div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="inline-flex items-center gap-1.5 text-[10.5px] font-bold uppercase tracking-wider bg-white/15 backdrop-blur-sm px-2.5 py-1 rounded-full">
+                <span class="w-1.5 h-1.5 rounded-full bg-amber-300"></span> This Week in Hub City
+              </span>
+              <span class="text-[11px] font-semibold text-white/80 tabular-nums">${openings.length + events.length} listings</span>
+            </div>
+            <h2 class="text-[22px] font-extrabold tracking-tight leading-[1.16]">New Year's Eve in Lubbock &amp; what's opening next.</h2>
+            <p class="text-[12.5px] text-white/85 mt-2 leading-relaxed max-w-[92%]">Synced from 3 official Lubbock calendars — plus Portillo's, Broadway Market &amp; verified local trades.</p>
+            <div class="mt-4 flex flex-wrap gap-2">
+              <button type="button" onclick="jumpToExplore('events', 'Live Music')" class="h-9 px-3.5 rounded-full bg-white text-ink text-xs font-bold shadow-sm hover:bg-amber-50 transition-colors flex items-center gap-1.5">
+                <i data-lucide="music" class="w-3.5 h-3.5 text-raider"></i> NYE &amp; Events
+              </button>
+              <button type="button" onclick="jumpToExplore('openings', 'All')" class="h-9 px-3.5 rounded-full bg-white/15 backdrop-blur-sm text-white text-xs font-semibold hover:bg-white/25 transition-colors flex items-center gap-1.5">
+                <i data-lucide="store" class="w-3.5 h-3.5"></i> New Openings
+              </button>
+            </div>
+          </section>
+
+          <!-- Quick Filter Chips -->
+          <section class="-mx-4 px-4 overflow-x-auto no-scrollbar flex items-center gap-2">
+            <button type="button" onclick="jumpToExplore('openings', 'Food & Drink')" class="flex-shrink-0 h-8 px-3 rounded-full bg-white border border-hairline text-xs font-semibold text-ink hover:border-raider flex items-center gap-1.5 shadow-sm">
+              <span>🍔</span> Food &amp; Drink
+            </button>
+            <button type="button" onclick="jumpToExplore('events', 'Live Music')" class="flex-shrink-0 h-8 px-3 rounded-full bg-white border border-hairline text-xs font-semibold text-ink hover:border-raider flex items-center gap-1.5 shadow-sm">
+              <span>🎸</span> Live Music
+            </button>
+            <button type="button" onclick="jumpToExplore('events', 'Family')" class="flex-shrink-0 h-8 px-3 rounded-full bg-white border border-hairline text-xs font-semibold text-ink hover:border-raider flex items-center gap-1.5 shadow-sm">
+              <span>👨‍👩‍👧</span> Family
+            </button>
+            <button type="button" onclick="jumpToExplore('events', 'All', 'Depot District')" class="flex-shrink-0 h-8 px-3 rounded-full bg-white border border-hairline text-xs font-semibold text-ink hover:border-raider flex items-center gap-1.5 shadow-sm">
+              <span>📍</span> Depot District
+            </button>
+            <button type="button" onclick="jumpToServiceTrade('Fire Extinguisher Inspection')" class="flex-shrink-0 h-8 px-3 rounded-full bg-amber-50 border border-amber-200 text-xs font-semibold text-amber-900 flex items-center gap-1.5 shadow-sm">
+              <span>🧯</span> High-Demand Trades
+            </button>
+          </section>
+
+          <!-- Quick-Access Categories Grid -->
+          <section>
+            <div class="flex items-center justify-between mb-2.5">
+              <h3 class="text-sm font-extrabold tracking-tight text-ink">Explore Lubbock</h3>
+              <span class="text-[11px] font-medium text-muted">4 hubs</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2.5">
+              <button type="button" onclick="jumpToExplore('openings', 'All')" class="bg-white rounded-2xl p-3.5 border border-hairline shadow-card text-left hover:border-raider/40 transition-all">
+                <div class="w-9 h-9 rounded-xl bg-orange-50 text-sunset flex items-center justify-center mb-2">
+                  <i data-lucide="sparkles" class="w-4.5 h-4.5"></i>
+                </div>
+                <p class="text-[13px] font-bold text-ink">New Openings</p>
+                <p class="text-[11px] text-muted mt-0.5 tabular-nums">${openings.length} tracked spots</p>
+              </button>
+              <button type="button" onclick="jumpToExplore('events', 'All')" class="bg-white rounded-2xl p-3.5 border border-hairline shadow-card text-left hover:border-raider/40 transition-all">
+                <div class="w-9 h-9 rounded-xl bg-red-50 text-raider flex items-center justify-center mb-2">
+                  <i data-lucide="calendar-days" class="w-4.5 h-4.5"></i>
+                </div>
+                <p class="text-[13px] font-bold text-ink">Events &amp; Music</p>
+                <p class="text-[11px] text-muted mt-0.5 tabular-nums">${events.length} upcoming</p>
+              </button>
+              <button type="button" onclick="jumpToServiceTrade('All Trades')" class="bg-white rounded-2xl p-3.5 border border-hairline shadow-card text-left hover:border-raider/40 transition-all">
+                <div class="w-9 h-9 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center mb-2">
+                  <i data-lucide="hard-hat" class="w-4.5 h-4.5"></i>
+                </div>
+                <p class="text-[13px] font-bold text-ink">Local Services</p>
+                <p class="text-[11px] text-muted mt-0.5 tabular-nums">${services.length} verified pros</p>
+              </button>
+              <button type="button" onclick="openSubmitModal('opening')" class="bg-white rounded-2xl p-3.5 border border-hairline shadow-card text-left hover:border-raider/40 transition-all">
+                <div class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center mb-2">
+                  <i data-lucide="plus-circle" class="w-4.5 h-4.5"></i>
+                </div>
+                <p class="text-[13px] font-bold text-ink">Add a Listing</p>
+                <p class="text-[11px] text-muted mt-0.5">Owners &amp; hosts</p>
+              </button>
+            </div>
+          </section>
+
+          <!-- City Watch Spotlight (Upcoming Council Vote) -->
+          <section class="bg-white rounded-2xl border border-indigo-200 bg-gradient-to-br from-indigo-50/75 via-white to-white p-4 shadow-card">
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <span class="inline-flex items-center gap-1.5 text-[10.5px] font-bold uppercase tracking-wider text-indigo-800">
+                <i data-lucide="landmark" class="w-3.5 h-3.5 text-indigo-700"></i> City Watch · Council Vote
+              </span>
+              <span class="text-[10.5px] font-bold text-indigo-700 tabular-nums">Jan 12, 2027</span>
+            </div>
+            <h3 class="text-[14.5px] font-extrabold text-ink leading-snug">90-Day Data Center Pause (Final Reading)</h3>
+            <p class="text-xs text-muted mt-1 leading-relaxed">After a 4–2 first vote on Dec 10, Lubbock City Council votes Jan 12 on pausing large data center applications for 90 days.</p>
+            <div class="mt-3 flex items-center justify-between gap-2">
+              <button type="button" onclick="jumpToExplore('community', 'All')" class="h-8 px-3.5 rounded-full bg-indigo-900 text-white text-[11.5px] font-semibold hover:bg-indigo-800 transition-colors inline-flex items-center gap-1">
+                Explore City Watch <i data-lucide="arrow-right" class="w-3 h-3"></i>
+              </button>
+              <a href="https://hubcityuncovered.com/ercot-delays-data-center-grid-studies-april-2027-final-plan-2028-puc-meeting-dec-17-what-it-means-lubbock/" target="_blank" rel="noopener noreferrer" class="text-[11px] font-semibold text-indigo-700 hover:underline inline-flex items-center gap-0.5">
+                Source <i data-lucide="arrow-up-right" class="w-3 h-3"></i>
+              </a>
+            </div>
+          </section>
+
+          <!-- Featured New Opening -->
+          <section>
+            <div class="flex items-center justify-between mb-2.5">
+              <h3 class="text-sm font-extrabold tracking-tight text-ink">Featured Opening</h3>
+              <button type="button" onclick="jumpToExplore('openings', 'All')" class="text-xs font-semibold text-raider hover:underline">See all</button>
+            </div>
+            ${renderOpeningCard(featuredOpening)}
+          </section>
+
+          <!-- Upcoming Events Preview -->
+          <section>
+            <div class="flex items-center justify-between mb-2.5">
+              <h3 class="text-sm font-extrabold tracking-tight text-ink">Happening Soon</h3>
+              <button type="button" onclick="jumpToExplore('events', 'All')" class="text-xs font-semibold text-raider hover:underline">Full calendar</button>
+            </div>
+            <div class="space-y-3">
+              ${renderEventCard(featuredEvent)}
+              ${quickEvents.map(ev => `
+                <button type="button" onclick="openDetailModal('${ev.id}')" class="w-full bg-white rounded-2xl border border-hairline shadow-card p-3.5 flex items-center gap-3 text-left hover:border-raider/30 transition-all">
+                  <div class="w-12 h-12 rounded-xl bg-sand border border-hairline flex flex-col items-center justify-center flex-shrink-0">
+                    <span class="text-[9.5px] font-bold uppercase text-raider leading-none">${ev.dateLabel.slice(0,3)}</span>
+                    <span class="text-sm font-extrabold text-ink leading-tight tabular-nums">${ev.date && /^\d{4}-\d{2}-\d{2}$/.test(ev.date) ? ev.date.slice(8, 10) : (ev.dateLabel.match(/\d+/)?.[0] || '•')}</span>
+                  </div>
+                  <div class="min-w-0 flex-1">
+                    <p class="text-[13.5px] font-bold text-ink truncate">${escapeHtml(ev.title)}</p>
+                    <p class="text-[11.5px] text-muted truncate">${escapeHtml(ev.venue)} · ${escapeHtml(ev.area)}</p>
+                  </div>
+                  <i data-lucide="chevron-right" class="w-4 h-4 text-muted flex-shrink-0"></i>
+                </button>
+              `).join('')}
+            </div>
+          </section>
+
+          <!-- Underserved Trades Spotlight Strip -->
+          <section class="bg-white rounded-2xl border border-amber-200 bg-gradient-to-br from-amber-50/70 to-white p-4 shadow-card">
+            <div class="flex items-center gap-2 mb-1.5">
+              <i data-lucide="shield-check" class="w-4 h-4 text-amber-700"></i>
+              <span class="text-[10.5px] font-bold uppercase tracking-wider text-amber-800">High-Demand Lubbock Trades</span>
+            </div>
+            <p class="text-[13px] font-bold text-ink">Need fire inspection, mobile welding, hydraulic hose repair, or hood cleaning?</p>
+            <p class="text-xs text-muted mt-1">Skip the dead directory links — request a quote from real West Texas specialists in seconds.</p>
+            <button type="button" onclick="switchTab('services')" class="mt-3 h-9 px-4 rounded-full bg-ink text-white text-xs font-semibold hover:bg-raider transition-colors inline-flex items-center gap-1.5">
+              Browse Local Services <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+            </button>
+          </section>
+        </div>
+      `;
+    }
+
+    function renderExploreView() {
+      const mode = state.exploreMode; // 'openings' | 'events' | 'community'
+      const isOpenings = mode === 'openings';
+      const isEvents = mode === 'events';
+      const isCommunity = mode === 'community';
+
+      const sourceList = isOpenings ? getAllOpenings() : (isEvents ? getAllEvents() : getAllCommunity());
+      const q = state.exploreQuery.trim().toLowerCase();
+
+      const filtered = sourceList.filter(item => {
+        const matchCat = isCommunity
+          ? (state.selectedCommunityBadge === 'All' || item.badge === state.selectedCommunityBadge)
+          : (state.selectedCategory === 'All' || item.category === state.selectedCategory);
+        const matchArea = state.selectedArea === 'All Areas' || (item.neighborhood || item.area) === state.selectedArea;
+        const hay = `${item.title} ${item.summary} ${item.neighborhood || item.area} ${item.address || item.location || ''} ${item.venue || ''} ${item.category || item.badge || ''} ${item.source || ''}`.toLowerCase();
+        const matchQ = !q || hay.includes(q);
+        return matchCat && matchArea && matchQ;
+      });
+
+      const hasFilter = isCommunity
+        ? (state.selectedCommunityBadge !== 'All' || state.selectedArea !== 'All Areas' || state.exploreQuery)
+        : (state.selectedCategory !== 'All' || state.selectedArea !== 'All Areas' || state.exploreQuery);
+
+      return `
+        <div class="px-4 pt-3 pb-6 space-y-3.5">
+          <!-- 3-Way Segmented Switcher -->
+          <div class="grid grid-cols-3 gap-1 p-1 bg-white rounded-2xl border border-hairline shadow-sm">
+            <button type="button" onclick="state.exploreMode='openings'; render();" class="py-2 rounded-xl text-[11px] font-bold transition-all ${isOpenings ? 'bg-ink text-white shadow-sm' : 'text-muted hover:text-ink'}">
+              Openings (${getAllOpenings().length})
+            </button>
+            <button type="button" onclick="state.exploreMode='events'; render();" class="py-2 rounded-xl text-[11px] font-bold transition-all ${isEvents ? 'bg-ink text-white shadow-sm' : 'text-muted hover:text-ink'}">
+              Events (${getAllEvents().length})
+            </button>
+            <button type="button" onclick="state.exploreMode='community'; render();" class="py-2 rounded-xl text-[11px] font-bold transition-all ${isCommunity ? 'bg-indigo-900 text-white shadow-sm' : 'text-muted hover:text-ink'}">
+              Community (${getAllCommunity().length})
+            </button>
+          </div>
+
+          <!-- Search + Area Select -->
+          <div class="flex gap-2">
+            <div class="relative flex-1">
+              <i data-lucide="search" class="w-4 h-4 text-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+              <input id="exploreSearch" type="search" value="${escapeHtml(state.exploreQuery)}" placeholder="Search ${isOpenings ? 'openings' : (isEvents ? 'events, venues' : 'council, parks, bonds')}..." class="w-full h-10 pl-9 pr-3 rounded-xl bg-white border border-hairline text-sm focus:outline-none focus:ring-2 focus:ring-raider/25 focus:border-raider" />
+            </div>
+            <select id="areaFilter" aria-label="Filter by neighborhood" class="h-10 px-2.5 rounded-xl bg-white border border-hairline text-xs font-semibold text-ink focus:outline-none focus:ring-2 focus:ring-raider/25 max-w-[132px]">
+              ${AREAS.map(a => `<option value="${a}" ${state.selectedArea === a ? 'selected' : ''}>${a}</option>`).join('')}
+            </select>
+          </div>
+
+          <!-- Category or Civic Badge Filter Pills -->
+          <div class="-mx-4 px-4 overflow-x-auto no-scrollbar flex items-center gap-1.5">
+            ${(isCommunity ? COMMUNITY_BADGES : CATEGORIES).map(c => {
+              const active = isCommunity ? (state.selectedCommunityBadge === c) : (state.selectedCategory === c);
+              const onclickExpr = isCommunity
+                ? `state.selectedCommunityBadge='${c}'; render();`
+                : `state.selectedCategory='${c}'; render();`;
+              const activeCls = isCommunity ? 'bg-indigo-900 text-white shadow-sm' : 'bg-raider text-white shadow-sm';
+              return `<button type="button" onclick="${onclickExpr}" class="flex-shrink-0 h-8 px-3 rounded-full text-xs font-semibold transition-all ${active ? activeCls : 'bg-white text-muted border border-hairline hover:text-ink'}">${c}</button>`;
+            }).join('')}
+          </div>
+
+          <!-- Results Header -->
+          <div class="flex items-center justify-between text-[11.5px] text-muted px-0.5">
+            <span>Showing <strong class="text-ink tabular-nums">${filtered.length}</strong> ${isOpenings ? 'openings' : (isEvents ? 'events' : 'civic items')}</span>
+            ${hasFilter
+              ? `<button type="button" onclick="state.selectedCategory='All'; state.selectedCommunityBadge='All'; state.selectedArea='All Areas'; state.exploreQuery=''; render();" class="font-semibold text-raider hover:underline">Reset filters</button>`
+              : `<span class="text-[10.5px] flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>${isCommunity ? `City Watch · Synced ${COMMUNITY_FEED_META.lastSynced}` : `${EVENTS_FEED_META.sources.length} calendars · Synced ${EVENTS_FEED_META.lastSynced}`}</span>`
+            }
+          </div>
+
+          <!-- Feed List -->
+          <div class="space-y-3">
+            ${filtered.length > 0
+              ? filtered.map(item => isOpenings ? renderOpeningCard(item) : (isEvents ? renderEventCard(item) : renderCommunityCard(item))).join('')
+              : `
+                <div class="bg-white rounded-2xl border border-hairline p-8 text-center">
+                  <i data-lucide="search-x" class="w-8 h-8 text-muted mx-auto mb-2"></i>
+                  <p class="text-sm font-bold text-ink">No matching listings</p>
+                  <p class="text-xs text-muted mt-1">Try switching neighborhoods or clearing your filter.</p>
+                </div>
+              `
+            }
+          </div>
+        </div>
+      `;
+    }
+
+    function renderServicesView() {
+      const services = getAllServices();
+      const q = state.serviceQuery.trim().toLowerCase();
+      const filtered = services.filter(s => {
+        const matchTrade = state.serviceTrade === 'All Trades' || s.trade === state.serviceTrade;
+        const hay = `${s.name} ${s.trade} ${s.description} ${s.area} ${s.address} ${(s.badges || []).join(' ')}`.toLowerCase();
+        const matchQ = !q || hay.includes(q);
+        return matchTrade && matchQ;
+      });
+
+      return `
+        <div class="px-4 pt-3 pb-6 space-y-3.5">
+          <!-- Header Banner -->
+          <div class="bg-ink text-white rounded-2xl p-4 shadow-card">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[10.5px] font-bold uppercase tracking-wider text-amber-300">Hub City Directory</span>
+              <span class="text-[11px] text-white/75 tabular-nums">${state.quotes.length} quote${state.quotes.length === 1 ? '' : 's'} sent</span>
+            </div>
+            <h2 class="text-[17px] font-extrabold mt-1">Hard-to-Find Local Trades</h2>
+            <p class="text-xs text-white/75 mt-1 leading-relaxed">Spotlighting underserved Lubbock specialties — fire compliance, mobile hydraulics, welding, and hood cleaning — plus everyday pros.</p>
+          </div>
+
+          <!-- Search -->
+          <div class="relative">
+            <i data-lucide="search" class="w-4 h-4 text-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <input id="serviceSearch" type="search" value="${escapeHtml(state.serviceQuery)}" placeholder="Search fire, welding, hydraulic, hood, HVAC..." class="w-full h-10 pl-9 pr-3 rounded-xl bg-white border border-hairline text-sm focus:outline-none focus:ring-2 focus:ring-raider/25 focus:border-raider" />
+          </div>
+
+          <!-- Trade Chips -->
+          <div class="-mx-4 px-4 overflow-x-auto no-scrollbar flex items-center gap-1.5">
+            ${TRADES.map(t => {
+              const active = state.serviceTrade === t;
+              const shortLabel = t === 'Fire Extinguisher Inspection' ? 'Fire Extinguisher'
+                : t === 'Mobile Hydraulic Repair' ? 'Hydraulic Repair'
+                : t === 'Commercial Hood Cleaning' ? 'Hood Cleaning' : t;
+              return `<button type="button" onclick="state.serviceTrade='${t}'; render();" class="flex-shrink-0 h-8 px-3 rounded-full text-xs font-semibold transition-all ${active ? 'bg-raider text-white shadow-sm' : 'bg-white text-muted border border-hairline hover:text-ink'}">${shortLabel}</button>`;
+            }).join('')}
+          </div>
+
+          <!-- Service Cards -->
+          <div class="space-y-3">
+            ${filtered.length > 0
+              ? filtered.map(renderServiceCard).join('')
+              : `
+                <div class="bg-white rounded-2xl border border-hairline p-8 text-center">
+                  <i data-lucide="wrench" class="w-8 h-8 text-muted mx-auto mb-2"></i>
+                  <p class="text-sm font-bold text-ink">No service providers found</p>
+                  <p class="text-xs text-muted mt-1">Clear your search or add a business with the Submit button.</p>
+                </div>
+              `
+            }
+          </div>
+        </div>
+      `;
+    }
+
+    function renderSavedView() {
+      const savedItems = state.savedIds.map(getItemById).filter(Boolean);
+      const rsvpEvents = state.rsvpIds.map(getItemById).filter(x => x && x.type === 'event');
+      const prefs = state.notifPrefs;
+
+      return `
+        <div class="px-4 pt-3 pb-6 space-y-5">
+          <!-- Push Notification Preferences (Native App Store Demo) -->
+          <section class="bg-white rounded-2xl border border-hairline shadow-card p-4">
+            <div class="flex items-center justify-between mb-3">
+              <div>
+                <h2 class="text-sm font-extrabold text-ink flex items-center gap-1.5">
+                  <i data-lucide="bell-ring" class="w-4 h-4 text-raider"></i> Push Alerts &amp; Preferences
+                </h2>
+                <p class="text-[11px] text-muted mt-0.5">Persisted locally · Ready for iOS APNs / Android FCM</p>
+              </div>
+              <button type="button" id="btnTestPush" class="h-7 px-2.5 rounded-full bg-sand border border-hairline text-[10.5px] font-bold text-ink hover:border-raider transition-colors">
+                Test Alert
+              </button>
+            </div>
+            <div class="divide-y divide-hairline">
+              <div class="py-2.5 flex items-center justify-between gap-3">
+                <div>
+                  <p class="text-[13px] font-semibold text-ink">New Openings</p>
+                  <p class="text-[11px] text-muted">Instant pings when spots launch in Lubbock</p>
+                </div>
+                <button type="button" role="switch" aria-checked="${prefs.openings}" data-pref="openings" class="ios-switch pref-toggle">
+                  <span class="ios-switch-thumb"></span>
+                </button>
+              </div>
+              <div class="py-2.5 flex items-center justify-between gap-3">
+                <div>
+                  <p class="text-[13px] font-semibold text-ink">Weekend Events</p>
+                  <p class="text-[11px] text-muted">Thursday afternoon digest for live music &amp; trails</p>
+                </div>
+                <button type="button" role="switch" aria-checked="${prefs.events}" data-pref="events" class="ios-switch pref-toggle">
+                  <span class="ios-switch-thumb"></span>
+                </button>
+              </div>
+              <div class="py-2.5 flex items-center justify-between gap-3">
+                <div>
+                  <p class="text-[13px] font-semibold text-ink">Urgent Deals &amp; Alerts</p>
+                  <p class="text-[11px] text-muted">Flash specials &amp; same-day service openings</p>
+                </div>
+                <button type="button" role="switch" aria-checked="${prefs.deals}" data-pref="deals" class="ios-switch pref-toggle">
+                  <span class="ios-switch-thumb"></span>
+                </button>
+              </div>
+              <div class="py-2.5 flex items-center justify-between gap-3">
+                <div>
+                  <p class="text-[13px] font-semibold text-ink">City Hall &amp; Park Updates</p>
+                  <p class="text-[11px] text-muted">Council votes, bond notices &amp; road projects</p>
+                </div>
+                <button type="button" role="switch" aria-checked="${prefs.civic !== false}" data-pref="civic" class="ios-switch pref-toggle">
+                  <span class="ios-switch-thumb"></span>
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <!-- Feed Status Indicator -->
+          <section class="bg-white rounded-2xl border border-hairline shadow-card p-3.5">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="w-2 h-2 rounded-full bg-emerald-500 flex-shrink-0"></span>
+                <p class="text-xs font-bold text-ink truncate">Events Feed Status</p>
+              </div>
+              <span class="text-[10.5px] font-semibold text-muted tabular-nums flex-shrink-0">Synced ${EVENTS_FEED_META.lastSynced}</span>
+            </div>
+            <p class="text-[11px] text-muted mt-1 leading-snug"><strong class="text-ink tabular-nums">${INITIAL_EVENTS.length}</strong> verified events &amp; <strong class="text-ink tabular-nums">${INITIAL_COMMUNITY.length}</strong> City Watch items across public Lubbock sources:</p>
+            <div class="flex flex-wrap gap-1.5 mt-2">
+              ${EVENTS_FEED_META.sources.map(s => `<a href="${s.url}" target="_blank" rel="noopener noreferrer" class="text-[10.5px] font-semibold px-2 py-0.5 rounded-full border ${getSourceBadgeClass(s.name)} hover:opacity-80 inline-flex items-center gap-0.5">${escapeHtml(s.name)} <i data-lucide="arrow-up-right" class="w-2.5 h-2.5"></i></a>`).join('')}
+            </div>
+          </section>
+
+          <!-- Quotes Sent (if any) -->
+          ${state.quotes.length > 0 ? `
+            <section>
+              <h3 class="text-sm font-extrabold text-ink mb-2.5">Recent Quote Requests (${state.quotes.length})</h3>
+              <div class="space-y-2">
+                ${state.quotes.map(qt => `
+                  <div class="bg-white rounded-2xl border border-hairline shadow-card p-3.5 text-xs">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="font-bold text-ink">${escapeHtml(qt.providerName)}</span>
+                      <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800">Logged Locally</span>
+                    </div>
+                    <p class="text-muted mt-1">${escapeHtml(qt.urgency)} · ${escapeHtml(qt.details)}</p>
+                  </div>
+                `).join('')}
+              </div>
+            </section>
+          ` : ''}
+
+          <!-- Upcoming RSVP'd Events -->
+          ${rsvpEvents.length > 0 ? `
+            <section>
+              <h3 class="text-sm font-extrabold text-ink mb-2.5">RSVP'd Reminders (${rsvpEvents.length})</h3>
+              <div class="space-y-3">
+                ${rsvpEvents.map(renderEventCard).join('')}
+              </div>
+            </section>
+          ` : ''}
+
+          <!-- Bookmarks -->
+          <section>
+            <div class="flex items-center justify-between mb-2.5">
+              <h3 class="text-sm font-extrabold text-ink">Bookmarked (${savedItems.length})</h3>
+              ${savedItems.length > 0 ? `<button type="button" onclick="state.savedIds=[]; writeStore('hcl_saved_ids', []); showToast('Cleared bookmarks'); render();" class="text-[11px] font-semibold text-muted hover:text-raider">Clear all</button>` : ''}
+            </div>
+            ${savedItems.length > 0 ? `
+              <div class="space-y-3">
+                ${savedItems.map(item => {
+                  if (item.type === 'opening') return renderOpeningCard(item);
+                  if (item.type === 'event') return renderEventCard(item);
+                  if (item.type === 'community') return renderCommunityCard(item);
+                  return renderServiceCard(item);
+                }).join('')}
+              </div>
+            ` : `
+              <div class="bg-white rounded-2xl border border-hairline p-8 text-center">
+                <i data-lucide="bookmark" class="w-8 h-8 text-muted mx-auto mb-2"></i>
+                <p class="text-sm font-bold text-ink">No bookmarks yet</p>
+                <p class="text-xs text-muted mt-1">Tap the bookmark icon on any Lubbock opening, event, or trade to save it here.</p>
+                <button type="button" onclick="switchTab('explore')" class="mt-3 h-9 px-4 rounded-full bg-ink text-white text-xs font-semibold">Explore Lubbock</button>
+              </div>
+            `}
+          </section>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // MAIN RENDER
+    // =========================================================================
+    function render() {
+      const container = document.getElementById('viewContainer');
+      const activeSearchId = document.activeElement?.id;
+      const selStart = document.activeElement?.selectionStart;
+
+      // Update header title based on tab
+      const headerMap = {
+        home: ['Hub City Local', 'Lubbock, TX · Tue, Dec 29, 2026'],
+        explore: ['Openings & Events', 'New launches & local happenings'],
+        services: ['Local Services', 'Verified & underserved West TX trades'],
+        saved: ['Saved & Alerts', 'Bookmarks, RSVPs & push settings'],
+      };
+      document.getElementById('headerTitle').textContent = headerMap[state.activeTab][0];
+      document.getElementById('headerContextLabel').textContent = state.activeTab === 'home' ? 'Tue, Dec 29 · 2026' : headerMap[state.activeTab][1];
+
+      // Update tab button styles
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        const isActive = btn.dataset.tab === state.activeTab;
+        btn.classList.toggle('text-raider', isActive);
+        btn.classList.toggle('text-muted', !isActive);
+      });
+
+      // Saved badge count
+      const badge = document.getElementById('savedBadge');
+      const totalSaved = state.savedIds.filter(id => !!getItemById(id)).length;
+      if (totalSaved > 0) {
+        badge.textContent = totalSaved > 9 ? '9+' : String(totalSaved);
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+
+      // Render active view
+      if (state.activeTab === 'home') container.innerHTML = renderHomeView();
+      else if (state.activeTab === 'explore') container.innerHTML = renderExploreView();
+      else if (state.activeTab === 'services') container.innerHTML = renderServicesView();
+      else container.innerHTML = renderSavedView();
+
+      // Re-attach dynamic input listeners
+      const exploreSearch = document.getElementById('exploreSearch');
+      if (exploreSearch) {
+        exploreSearch.addEventListener('input', (e) => {
+          state.exploreQuery = e.target.value;
+          render();
+        });
+      }
+      const areaFilter = document.getElementById('areaFilter');
+      if (areaFilter) {
+        areaFilter.addEventListener('change', (e) => {
+          state.selectedArea = e.target.value;
+          render();
+        });
+      }
+      const serviceSearch = document.getElementById('serviceSearch');
+      if (serviceSearch) {
+        serviceSearch.addEventListener('input', (e) => {
+          state.serviceQuery = e.target.value;
+          render();
+        });
+      }
+      document.querySelectorAll('.pref-toggle').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const key = btn.dataset.pref;
+          state.notifPrefs[key] = !state.notifPrefs[key];
+          writeStore('hcl_notif_prefs', state.notifPrefs);
+          render();
+          const labelMap = { openings: 'New Openings', events: 'Weekend Events', deals: 'Urgent Deals', civic: 'City Hall & Park' };
+          showToast(`${labelMap[key] || key} alerts ${state.notifPrefs[key] ? 'enabled' : 'paused'}`);
+        });
+      });
+      const testPush = document.getElementById('btnTestPush');
+      if (testPush) {
+        testPush.addEventListener('click', () => {
+          showPushPreview(
+            'Broadway Market Update · Downtown',
+            'Rooftop bar & 11 craft kitchens confirmed for the upcoming Downtown Lubbock food hall.'
+          );
+        });
+      }
+
+      lucide.createIcons();
+
+      // Restore search focus smoothly
+      if (activeSearchId) {
+        const el = document.getElementById(activeSearchId);
+        if (el) {
+          el.focus();
+          try { if (typeof selStart === 'number') el.setSelectionRange(selStart, selStart); } catch (e) {}
+        }
+      }
+    }
+
+    // =========================================================================
+    // EVENT BINDINGS
+    // =========================================================================
+    document.querySelectorAll('.nav-tab').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    document.getElementById('btnOpenSubmit').addEventListener('click', () => openSubmitModal('opening'));
+    document.getElementById('btnDesktopSubmit').addEventListener('click', () => openSubmitModal('opening'));
+    document.getElementById('btnCloseSubmit').addEventListener('click', closeSubmitModal);
+    document.getElementById('btnCloseQuote').addEventListener('click', closeQuoteModal);
+    document.getElementById('btnDismissPush').addEventListener('click', () => document.getElementById('pushBanner').classList.add('hidden'));
+
+    // Close modals when tapping backdrop
+    ['quoteModal', 'submitModal', 'detailModal'].forEach(id => {
+      document.getElementById(id).addEventListener('click', (e) => {
+        if (e.target.id === id) {
+          if (id === 'quoteModal') closeQuoteModal();
+          if (id === 'submitModal') closeSubmitModal();
+          if (id === 'detailModal') closeDetailModal();
+        }
+      });
+    });
+
+    document.querySelectorAll('.submit-type-btn').forEach(btn => {
+      btn.addEventListener('click', () => setSubmitType(btn.dataset.submittype));
+    });
+
+    // Desktop Phone / Expanded Toggle
+    const previewWrapper = document.getElementById('previewWrapper');
+    const btnMobile = document.getElementById('btnViewMobile');
+    const btnFull = document.getElementById('btnViewFull');
+    btnMobile.addEventListener('click', () => {
+      previewWrapper.className = 'desktop-framed';
+      btnMobile.className = 'px-3 py-1.5 rounded-full text-xs font-semibold transition-all bg-ink text-white shadow-sm flex items-center gap-1.5';
+      btnFull.className = 'px-3 py-1.5 rounded-full text-xs font-semibold transition-all bg-white text-muted hover:text-ink border border-hairline flex items-center gap-1.5';
+    });
+    btnFull.addEventListener('click', () => {
+      previewWrapper.className = 'desktop-full px-4 py-4';
+      btnFull.className = 'px-3 py-1.5 rounded-full text-xs font-semibold transition-all bg-ink text-white shadow-sm flex items-center gap-1.5';
+      btnMobile.className = 'px-3 py-1.5 rounded-full text-xs font-semibold transition-all bg-white text-muted hover:text-ink border border-hairline flex items-center gap-1.5';
+    });
+
+    // Quote Form Submission
+    document.getElementById('quoteForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const pid = document.getElementById('quoteProviderId').value;
+      const p = getItemById(pid);
+      const record = {
+        id: 'qt-' + Date.now(),
+        providerId: pid,
+        providerName: p ? p.name : 'Local Service Provider',
+        name: document.getElementById('quoteName').value.trim(),
+        contact: document.getElementById('quoteContact').value.trim(),
+        urgency: document.getElementById('quoteUrgency').value,
+        details: document.getElementById('quoteDetails').value.trim(),
+        createdAt: new Date().toLocaleDateString(),
+      };
+      state.quotes.unshift(record);
+      writeStore('hcl_quotes', state.quotes);
+      closeQuoteModal();
+      showToast('Quote request logged locally!');
+      render();
+    });
+
+    // Listing Submit Form
+    document.getElementById('submitForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const title = document.getElementById('submitTitle').value.trim();
+      const category = document.getElementById('submitCategory').value;
+      const area = document.getElementById('submitArea').value;
+      const dateLabel = document.getElementById('submitDate').value.trim();
+      const location = document.getElementById('submitLocation').value.trim();
+      const desc = document.getElementById('submitDesc').value.trim();
+      const id = 'user-' + Date.now();
+
+      let newItem;
+      if (state.submitType === 'service') {
+        newItem = {
+          id,
+          type: 'service',
+          name: title,
+          trade: category === 'Food & Drink' ? 'Local Business' : 'Home & Auto',
+          phone: location,
+          address: area + ', Lubbock, TX',
+          area,
+          rating: 'New',
+          reviews: 'Local',
+          hours: dateLabel,
+          badges: ['Community Submitted', 'Local'],
+          description: desc,
+          userSubmitted: true,
+        };
+      } else if (state.submitType === 'event') {
+        newItem = {
+          id,
+          type: 'event',
+          title,
+          date: dateLabel,
+          time: dateLabel,
+          dateLabel,
+          price: 'Community Event',
+          category,
+          neighborhood: area,
+          area,
+          venue: location,
+          address: location,
+          source: 'Community Submission',
+          sourceUrl: '',
+          summary: desc,
+          banner: 'banner-event',
+          userSubmitted: true,
+        };
+      } else {
+        newItem = {
+          id,
+          type: 'opening',
+          title,
+          status: 'Just Submitted',
+          dateLabel,
+          category,
+          area,
+          address: location,
+          summary: desc,
+          banner: 'banner-opening',
+          badgeColor: 'bg-blue-50 text-blue-800 border-blue-200',
+          userSubmitted: true,
+        };
+      }
+
+      state.customItems.unshift(newItem);
+      writeStore('hcl_custom_items', state.customItems);
+      closeSubmitModal();
+      showToast('Published to Hub City Local!');
+
+      if (state.submitType === 'service') {
+        state.activeTab = 'services';
+        state.serviceTrade = 'All Trades';
+      } else {
+        state.activeTab = 'explore';
+        state.exploreMode = state.submitType === 'event' ? 'events' : 'openings';
+        state.selectedCategory = 'All';
+        state.selectedArea = 'All Areas';
+      }
+      render();
+    });
+
+    // Initial render (instant using embedded fallback data)
+    render();
+
+    // Hydrate from hosted ./data/*.json when available (falls back silently when opened locally)
+    async function hydrateLiveFeeds() {
+      let updated = false;
+      try {
+        const res = await fetch('./data/events.json', { cache: 'no-store' });
+        if (res.ok) {
+          const payload = await res.json();
+          if (payload && Array.isArray(payload.events) && payload.events.length > 0) {
+            LIVE_EVENTS = payload.events;
+            if (payload.lastSynced) EVENTS_FEED_META.lastSynced = payload.lastSynced;
+            if (Array.isArray(payload.sources) && payload.sources.length > 0) EVENTS_FEED_META.sources = payload.sources;
+            updated = true;
+          }
+        }
+      } catch (e) {
+        // Offline or local file:// mode — keep embedded INITIAL_EVENTS
+      }
+      try {
+        const res = await fetch('./data/community.json', { cache: 'no-store' });
+        if (res.ok) {
+          const payload = await res.json();
+          if (payload && Array.isArray(payload.items) && payload.items.length > 0) {
+            LIVE_COMMUNITY = payload.items;
+            if (payload.lastSynced) COMMUNITY_FEED_META.lastSynced = payload.lastSynced;
+            if (Array.isArray(payload.sources) && payload.sources.length > 0) COMMUNITY_FEED_META.sources = payload.sources;
+            updated = true;
+          }
+        }
+      } catch (e) {
+        // Offline or local file:// mode — keep embedded INITIAL_COMMUNITY
+      }
+      if (updated) render();
+    }
+    hydrateLiveFeeds();
+  </script>
+</body>
+</html>
