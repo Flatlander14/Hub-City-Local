@@ -1,0 +1,176 @@
+{
+  "lastSynced": "Dec 29, 2026",
+  "sources": [
+    {
+      "name": "City of Lubbock News Flash",
+      "url": "https://www.mylubbock.us/CivicAlerts.aspx?CID=1"
+    },
+    {
+      "name": "Agenda Center",
+      "url": "https://www.mylubbock.us/agendacenter"
+    },
+    {
+      "name": "2022 Street Bond",
+      "url": 
+"https://www.lubbock2022streetbond.com/project/7"
+    }
+  ],
+  "items": [
+    {
+      "id": "cw-datacenter-moratorium-0112",
+      "type": "community",
+      "badge": "Council",
+      "title": "City Council Vote: 90-Day Data Center Pause",
+      "date": "2027-01-12",
+      "dateLabel": "Tue, Jan 12, 2027 · 2nd Reading",
+      "status": "Upcoming Vote",
+      "area": "Downtown",
+      "neighborhood": "Downtown",
+      "location": "Citizens Tower, 1314 
+Avenue K",
+      "summary": "Following a 4–2 first-reading vote on Dec 10, 2026, Lubbock City Council holds its second and final vote on a proposed 90-day moratorium on large data center applications (requires 6 of 7 members).",
+      "source": "Hub City UnCovered",
+      "sourceUrl": "https://hubcityuncovered.com/ercot-delays-data-center-grid-studies-april-2027-final-plan-2028-puc-meeting-dec-17-what-it-means-lubbock/"
+    },
+    {
+      "id": "cw-pnz-agenda-0107",
+      "type": "community",
+      "badge": "Council",
+      "title": "Planning & Zoning Commission Meeting",
+      "date": "2027-01-07",
+      "dateLabel": "Thu, Jan 7, 2027 · Agenda Posted",
+      "status": "Scheduled",
+      "area": "Downtown",
+      "neighborhood": "Downtown",
+      "location": "Citizens Tower, 1314 Avenue K",
+      "summary": "Official agenda and meeting packet for the January 7, 2027 Planning & Zoning Commission meeting are now published in the City of Lubbock Agenda Center.",
+      "source": "City of Lubbock 
+Agenda Center",
+      "sourceUrl": "https://www.mylubbock.us/AgendaCenter/Planning-and-Zoning-Commission-3/?"
+    },
+    {
+      "id": "cw-datacenter-zoning-0126",
+      "type": "community",
+      "badge": "Council",
+      "title": "Data Center Zoning Rules Consideration",
+      "date": "2027-01-26",
+      "dateLabel": "Tue, Jan 26, 2027",
+      "status": "Postponed Vote",
+      "area": "Downtown",
+      "neighborhood": "Downtown",
+      "location": "Citizens Tower, 1314 Avenue K",
+      "summary": "Lubbock City Council postponed its vote on proposed data center zoning rules to the January 26, 2027 regular meeting.",
+      "source": "Hub City UnCovered",
+      "sourceUrl": "https://hubcityuncovered.com/ercot-delays-data-center-grid-studies-april-2027-final-plan-2028-puc-meeting-dec-17-what-it-means-lubbock/"
+    },
+    {
+      "id": "cw-bond-water-0209",
+      "type": "community",
+      "badge": "Bond / CIP",
+      "title": "Up to $105M Water & Wastewater Revenue Bonds",
+      "date": "2027-02-09",
+      "dateLabel": "Tue, Feb 9, 2027 · 2:00 PM",
+      "status": "Notice of Intent",
+      "area": "Downtown",
+      "neighborhood": "Downtown",
+      "location": "Council Chambers, 1314 Avenue K",
+      "summary": "Council intends to consider ordinances authorizing up to $105M in revenue bonds to construct, renovate, and expand Water & Wastewater System infrastructure.",
+      "source": "City of Lubbock News Flash",
+      "sourceUrl": "https://www.mylubbock.us/CivicAlerts.aspx?CID=1"
+    },
+    {
+      "id": "cw-bond-streets-0209",
+      "type": "community",
+      "badge": "Bond / CIP",
+      "title": "Up to $45M Street Improvement GO Bonds",
+      "date": "2027-02-09",
+      "dateLabel": "Tue, Feb 9, 2027 · 2:00 PM",
+      "status": "Notice of Intent",
+      "area": "Downtown",
+      "neighborhood": "Downtown",
+      "location": "Council Chambers, 1314 Avenue K",
+      "summary": "Public notice for up to $45M in general obligation bonds covering city street improvements, sidewalks, traffic signals, utility relocation, and storm drainage.",
+      "source": "City of Lubbock News Flash",
+      "sourceUrl": "https://www.mylubbock.us/CivicAlerts.aspx?CID=1"
+    },
+    {
+      "id": "cw-bond-solid-waste-0209",
+      "type": "community",
+      "badge": "Bond / CIP",
+      "title": "Up to $10M Solid Waste 
+Certificates of Obligation",
+      "date": "2027-02-09",
+      "dateLabel": "Tue, Feb 9, 2027 · 2:00 PM",
+      "status": "Notice of Intent",
+      "area": "Downtown",
+      "neighborhood": "Downtown",
+      "location": "Council Chambers, 1314 Avenue K",
+      "summary": "Council intends to consider up to $10M in Certificates of Obligation to improve and extend the City’s Solid Waste Disposal System.",
+      "source": "City of Lubbock News Flash",
+      "sourceUrl": "https://www.mylubbock.us/CivicAlerts.aspx?CID
+=1"
+    },
+    {
+      "id": "cw-downtown-park",
+      "type": "community",
+      "badge": "Parks",
+      "title": "Lubbock Downtown Park (Civic Green Space)",
+      "date": "2027-01-01",
+      "dateLabel": "2026 Groundbreaking · 2027 Opening",
+      "status": "Active Project",
+      "area": "Downtown",
+      "neighborhood": "Downtown",
+      "location": "Downtown Lubbock (DLBK)",
+      "summary": "New landmark green space featuring open lawns, 
+a multi-use live music stage, public art, pet relief area, outdoor game zone, and food truck court.",
+      "source": "Downtown LBK",
+      "sourceUrl": "https://downtownlbk.us/lubbock-downtown-park"
+    },
+    {
+      "id": "cw-upland-4-19",
+      "type": "community",
+      "badge": "Construction",
+      "title": "Upland Ave Reconstruction (4th St to 19th St)",
+      "date": "2027-07-01",
+      "dateLabel": "Active · Est. Completion Jul 2027",
+      "status": "Under Construction",
+      "area": "Canyon West",
+      "neighborhood": "Canyon West",
+      "location": "Upland Ave (4th St – 19th St)",
+      "summary": "Concrete roadway reconstruction adding traffic signals, drainage, utility upgrades, and pedestrian improvements (TDLR filing lists ~$603K est. value).",
+      "source": "TDLR / Zabalist Filing",
+      "sourceUrl": "https://www.zabalist.com/projects/TABS2024025449"
+    },
+    {
+      "id": "cw-upland-19-34",
+      "type": "community",
+      "badge": "Construction",
+      "title": "Upland Ave Widening (19th St to 34th St)",
+      "date": "2027-01-01",
+      "dateLabel": "In Design · 2027 Start",
+      "status": "In Design",
+      "area": "Canyon West",
+      "neighborhood": "Canyon West",
+      "location": "Upland Ave (19th St – 34th St)",
+      "summary": "2022 Street Bond project widening Upland Avenue from a 2-lane undivided roadway to a 3-lane section with a two-way left-turn lane.",
+      "source": "City of Lubbock Street 
+Bond",
+      "sourceUrl": "https://www.lubbock2022streetbond.com/project/7"
+    },
+    {
+      "id": "cw-boards-apps",
+      "type": "community",
+      "badge": "Council",
+      "title": "City Boards & Commissions Applications Open",
+      "date": "Ongoing",
+      "dateLabel": "Open · Ongoing",
+      "status": "Now Accepting",
+      "area": "Downtown",
+      "neighborhood": "Downtown",
+      "location": "Citywide · mylubbock.us/cityboards",
+      "summary": "Lubbock residents can submit or update applications and resumes online to serve on official City boards and advisory commissions.",
+      "source": "City of Lubbock News Flash",
+      "sourceUrl": "https://www.mylubbock.us/CivicAlerts.aspx?CID=1"
+    }
+  ]
+}
