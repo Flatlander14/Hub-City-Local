@@ -1,19 +1,25 @@
 {
-  "name": "Hub City Local \u2014 Lubbock, TX",
+  "name": "Hub City Local",
   "short_name": "Hub City",
   "description": "Mobile-first Lubbock, TX discovery hub for New Openings, Events, City Watch, and Local Services.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#FAF8F5",
-  "theme_color": "#B91C1C",
+  "theme_color": "#A22F57",
   "orientation": "portrait",
   "icons": [
     {
-      "src": "data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 192 192%22><rect width=%22192%22 height=%22192%22 rx=%2240%22 fill=%22%23B91C1C%22/><text x=%2296%22 y=%22118%22 font-family=%22Inter,Arial,sans-serif%22 font-size=%2276%22 font-weight=%22800%22 text-anchor=%22middle%22 fill=%22white%22>HL</text></svg>",
+      "src": "./icon-192.png",
       "sizes": "192x192",
-      "type": "image/svg+xml",
-      "purpose": "any"
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
     }
   ]
 }
