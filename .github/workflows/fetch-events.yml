@@ -1,8 +1,8 @@
-name: Refresh Hub City Local Feeds
+name: refresh-hub-city-local-feeds
 
 on:
   schedule:
-    - cron: '0 12 * * *' # Runs daily at 12:00 UTC (6:00 AM CST / 7:00 AM CDT)
+    - cron: '0 12 * * *'
   workflow_dispatch:
 
 permissions:
@@ -12,23 +12,23 @@ jobs:
   refresh-feeds:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
+      - name: checkout-repository
         uses: actions/checkout@v4
 
-      - name: Set up Python
+      - name: setup-python
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
 
-      - name: Refresh Lubbock event & City Watch JSON feeds
+      - name: refresh-lubbock-json-feeds
         run: python3 scripts/fetch_feeds.py
 
-      - name: Commit updated JSON if changed
+      - name: commit-updated-json
         run: |
           if [ -n "$(git status --porcelain data/)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add data/events.json data/community.json
+            git add data/events.json data/community.json data/openings.json
             git commit -m "chore: refresh Lubbock feeds ($(date -u +%Y-%m-%d))"
             git push
           else
