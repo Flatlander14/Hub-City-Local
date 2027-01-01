@@ -493,6 +493,536 @@
         "Shopping",
         "Hidden Gems"
       ]
+    },
+    {
+      "id": "txp-3e25089020",
+      "type": "opening",
+      "title": "The Sherwin Williams Company #7449",
+      "status": "New Permit",
+      "dateLabel": "Active Permit",
+      "category": "Shopping",
+      "neighborhood": "Canyon West",
+      "area": "Canyon West",
+      "address": "3839 50TH ST, Lubbock, TX",
+      "summary": "Active Texas Comptroller sales tax permit listed for 3839 50TH ST, Lubbock, TX.",
+      "source": "TX Comptroller Permits",
+      "sourceUrl": "https://data.texas.gov/Government-and-Taxes/Active-Sales-Tax-Permit-Holders/jrea-zgmq",
+      "updated": "2027-01-01",
+      "vibes": [
+        "Just Opened"
+      ]
+    },
+    {
+      "id": "txp-7e4656b76f",
+      "type": "opening",
+      "title": "Midwest Reproduction Co Inc",
+      "status": "New Permit",
+      "dateLabel": "Active Permit",
+      "category": "Shopping",
+      "neighborhood": "Tech Terrace",
+      "area": "Tech Terrace",
+      "address": "1111 19TH ST, Lubbock, TX",
+      "summary": "Active Texas Comptroller sales tax permit listed for 1111 19TH ST, Lubbock, TX.",
+      "source": "TX Comptroller Permits",
+      "sourceUrl": "https://data.texas.gov/Government-and-Taxes/Active-Sales-Tax-Permit-Holders/jrea-zgmq",
+      "updated": "2027-01-01",
+      "vibes": [
+        "Just Opened"
+      ]
+    },
+    {
+      "id": "txp-a53c1bc384",
+      "type": "opening",
+      "title": "Western Building Specialties Inc",
+      "status": "New Permit",
+      "dateLabel": "Active Permit",
+      "category": "Shopping",
+      "neighborhood": "Canyon West",
+      "area": "Canyon West",
+      "address": "410 34TH ST, Lubbock, TX",
+      "summary": "Active Texas Comptroller sales tax permit listed for 410 34TH ST, Lubbock, TX.",
+      "source": "TX Comptroller Permits",
+      "sourceUrl": "https://data.texas.gov/Government-and-Taxes/Active-Sales-Tax-Permit-Holders/jrea-zgmq",
+      "updated": "2027-01-01",
+      "vibes": [
+        "Just Opened"
+      ]
+    },
+    {
+      "id": "txp-8b2d15eb5e",
+      "type": "opening",
+      "title": "Plains Cooperative Oil Mill",
+      "status": "New Permit",
+      "dateLabel": "Active Permit",
+      "category": "Shopping",
+      "neighborhood": "South Lubbock",
+      "area": "South Lubbock",
+      "address": "2901 AVENUE A, Lubbock, TX",
+      "summary": "Active Texas Comptroller sales tax permit listed for 2901 AVENUE A, Lubbock, TX.",
+      "source": "TX Comptroller Permits",
+      "sourceUrl": "https://data.texas.gov/Government-and-Taxes/Active-Sales-Tax-Permit-Holders/jrea-zgmq",
+      "updated": "2027-01-01",
+      "vibes": [
+        "Just Opened"
+      ]
+    },
+    {
+      "id": "txp-6deebb60d6",
+      "type": "opening",
+      "title": "Snook And Aderton, Inc.",
+      "status": "New Permit",
+      "dateLabel": "Active Permit",
+      "category": "Shopping",
+      "neighborhood": "South Lubbock",
+      "area": "South Lubbock",
+      "address": "1702 AVENUE F, Lubbock, TX",
+      "summary": "Active Texas Comptroller sales tax permit listed for 1702 AVENUE F, Lubbock, TX.",
+      "source": "TX Comptroller Permits",
+      "sourceUrl": "https://data.texas.gov/Government-and-Taxes/Active-Sales-Tax-Permit-Holders/jrea-zgmq",
+      "updated": "2027-01-01",
+      "vibes": [
+        "Just Opened"
+      ]
+    },
+    {
+      "id": "txp-87e7aa58ea",
+      "type": "opening",
+      "title": "Lubbock Country Club",
+      "status": "New Permit",
+      "dateLabel": "Active Permit",
+      "category": "Shopping",
+      "neighborhood": "South Lubbock",
+      "area": "South Lubbock",
+      "address": "HWY 87, Lubbock, TX",
+      "summary": "Active Texas Comptroller sales tax permit listed for HWY 87, Lubbock, TX.",
+      "source": "TX Comptroller Permits",
+      "sourceUrl": "https://data.texas.gov/Government-and-Taxes/Active-Sales-Tax-Permit-Holders/jrea-zgmq",
+      "updated": "2027-01-01",
+      "vibes": [
+        "Just Opened"
+      ]
+    },
+    {
+      "id": "txp-b8cddf4140",
+      "type": "opening",
+      "title": "Consolidated Pipe & Tube Co",
+      "status": "New Permit",
+      "dateLabel": "Active Permit",
+      "category": "Shopping",
+      "neighborhood": "Tech Terrace",
+      "area": "Tech Terrace",
+      "address": "QUAKER ST & CLOVIS RD, Lubbock, TX",
+      "summary": "Active Texas Comptroller sales tax permit listed for QUAKER ST & CLOVIS RD, Lubbock, TX.",
+      "source": "TX Comptroller Permits",
+      "sourceUrl": "https://data.texas.gov/Government-and-Taxes/Active-Sales-Tax-Permit-Holders/jrea-zgmq",
+      "updated": "2027-01-01",
+      "vibes": [
+        "Just Opened"
+      ]
+    },
+    {
+      "id": "txp-510c0bc435",
+      "type": "opening",
+      "title": "Lubbock Power & Light & Water",
+      "status": "New Permit",
+      "dateLabel": "Active Permit",
+      "category": "Shopping",
+      "neighborhood": "Downtown",
+      "area": "Downtown",
+      "address": "916 TEXAS AVE, Lubbock, TX",
+      "summary": "Active Texas Comptroller sales tax permit listed for 916 TEXAS AVE, Lubbock, TX.",
+      "source": "TX Comptroller Permits",
+      "sourceUrl": "https://data.texas.gov/Government-and-Taxes/Active-Sales-Tax-Permit-Holders/jrea-zgmq",
+      "updated": "2027-01-01",
+      "vibes": [
+        "Just Opened"
+      ]
+    },
+    {
+      "id": "txp-2df708891a",
+      "type": "opening",
+      "title": "Custom Maids",
+      "status": "New Permit",
+      "dateLabel": "Active Permit",
+      "category": "Shopping",
+      "neighborhood": "South Lubbock",
+      "area": "South Lubbock",
+      "address": "5126 69TH ST STE 102, Lubbock, TX",
+      "summary": "Active Texas Comptroller sales tax permit listed for 5126 69TH ST STE 102, Lubbock, TX.",
+      "source": "TX Comptroller Permits",
+      "sourceUrl": "https://data.texas.gov/Government-and-Taxes/Active-Sales-Tax-Permit-Holders/jrea-zgmq",
+      "updated": "2027-01-01",
+      "vibes": [
+        "Just Opened"
+      ]
+    },
+    {
+      "id": "txp-7012a75393",
+      "type": "opening",
+      "title": "The Lubbock Womens Club",
+      "status": "New Permit",
+      "dateLabel": "Active Permit",
+      "category": "Shopping",
+      "neighborhood": "Downtown",
+      "area": "Downtown",
+      "address": "2020 BROADWAY ST, Lubbock, TX",
+      "summary": "Active Texas Comptroller sales tax permit listed for 2020 BROADWAY ST, Lubbock, TX.",
+      "source": "TX Comptroller Permits",
+      "sourceUrl": "https://data.texas.gov/Government-and-Taxes/Active-Sales-Tax-Permit-Holders/jrea-zgmq",
+      "updated": "2027-01-01",
+      "vibes": [
+        "Just Opened"
+      ]
+    },
+    {
+      "id": "txp-5060b4068f",
+      "type": "opening",
+      "title": "General Steel Warehouse Inc",
+      "status": "New Permit",
+      "dateLabel": "Active Permit",
+      "category": "Shopping",
+      "neighborhood": "South Lubbock",
+      "area": "South Lubbock",
+      "address": "CLOVIS ROAD & INDIANA AVENUE, Lubbock, TX",
+      "summary": "Active Texas Comptroller sales tax permit listed for CLOVIS ROAD & INDIANA AVENUE, Lubbock, TX.",
+      "source": "TX Comptroller Permits",
+      "sourceUrl": "https://data.texas.gov/Government-and-Taxes/Active-Sales-Tax-Permit-Holders/jrea-zgmq",
+      "updated": "2027-01-01",
+      "vibes": [
+        "Just Opened"
+      ]
+    },
+    {
+      "id": "txp-ee65562779",
+      "type": "opening",
+      "title": "All Saints Parents Group",
+      "status": "New Permit",
+      "dateLabel": "Active Permit",
+      "category": "Shopping",
+      "neighborhood": "South Lubbock",
+      "area": "South Lubbock",
+      "address": "3222 103RD ST, Lubbock, TX",
+      "summary": "Active Texas Comptroller sales tax permit listed for 3222 103RD ST, Lubbock, TX.",
+      "source": "TX Comptroller Permits",
+      "sourceUrl": "https://data.texas.gov/Government-and-Taxes/Active-Sales-Tax-Permit-Holders/jrea-zgmq",
+      "updated": "2027-01-01",
+      "vibes": [
+        "Just Opened"
+      ]
+    },
+    {
+      "id": "txp-2cceaba4a8",
+      "type": "opening",
+      "title": "South Plains Electric Cooperative Inc",
+      "status": "New Permit",
+      "dateLabel": "Active Permit",
+      "category": "Shopping",
+      "neighborhood": "South Lubbock",
+      "area": "South Lubbock",
+      "address": "110 N IH 27, Lubbock, TX",
+      "summary": "Active Texas Comptroller sales tax permit listed for 110 N IH 27, Lubbock, TX.",
+      "source": "TX Comptroller Permits",
+      "sourceUrl": "https://data.texas.gov/Government-and-Taxes/Active-Sales-Tax-Permit-Holders/jrea-zgmq",
+      "updated": "2027-01-01",
+      "vibes": [
+        "Just Opened"
+      ]
+    },
+    {
+      "id": "txp-5ce21ceae6",
+      "type": "opening",
+      "title": "City Of Lubbock",
+      "status": "New Permit",
+      "dateLabel": "Active Permit",
+      "category": "Shopping",
+      "neighborhood": "South Lubbock",
+      "area": "South Lubbock",
+      "address": "1625 13TH ST, Lubbock, TX",
+      "summary": "Active Texas Comptroller sales tax permit listed for 1625 13TH ST, Lubbock, TX.",
+      "source": "TX Comptroller Permits",
+      "sourceUrl": "https://data.texas.gov/Government-and-Taxes/Active-Sales-Tax-Permit-Holders/jrea-zgmq",
+      "updated": "2027-01-01",
+      "vibes": [
+        "Just Opened"
+      ]
+    },
+    {
+      "id": "txp-ad9154eab8",
+      "type": "opening",
+      "title": "Benton Oil Co",
+      "status": "New Permit",
+      "dateLabel": "Active Permit",
+      "category": "Shopping",
+      "neighborhood": "South Lubbock",
+      "area": "South Lubbock",
+      "address": "3102 CLOVIS RD, Lubbock, TX",
+      "summary": "Active Texas Comptroller sales tax permit listed for 3102 CLOVIS RD, Lubbock, TX.",
+      "source": "TX Comptroller Permits",
+      "sourceUrl": "https://data.texas.gov/Government-and-Taxes/Active-Sales-Tax-Permit-Holders/jrea-zgmq",
+      "updated": "2027-01-01",
+      "vibes": [
+        "Just Opened"
+      ]
+    },
+    {
+      "id": "txp-5cc585b228",
+      "type": "opening",
+      "title": "Rip Griffin Truck Service Center",
+      "status": "New Permit",
+      "dateLabel": "Active Permit",
+      "category": "Shopping",
+      "neighborhood": "South Lubbock",
+      "area": "South Lubbock",
+      "address": "4609 AVENUE A, Lubbock, TX",
+      "summary": "Active Texas Comptroller sales tax permit listed for 4609 AVENUE A, Lubbock, TX.",
+      "source": "TX Comptroller Permits",
+      "sourceUrl": "https://data.texas.gov/Government-and-Taxes/Active-Sales-Tax-Permit-Holders/jrea-zgmq",
+      "updated": "2027-01-01",
+      "vibes": [
+        "Just Opened"
+      ]
+    },
+    {
+      "id": "txp-9c41f9edd8",
+      "type": "opening",
+      "title": "The Paddle Tramps",
+      "status": "New Permit",
+      "dateLabel": "Active Permit",
+      "category": "Shopping",
+      "neighborhood": "Tech Terrace",
+      "area": "Tech Terrace",
+      "address": "1317 UNIVERSITY AVE, Lubbock, TX",
+      "summary": "Active Texas Comptroller sales tax permit listed for 1317 UNIVERSITY AVE, Lubbock, TX.",
+      "source": "TX Comptroller Permits",
+      "sourceUrl": "https://data.texas.gov/Government-and-Taxes/Active-Sales-Tax-Permit-Holders/jrea-zgmq",
+      "updated": "2027-01-01",
+      "vibes": [
+        "Just Opened"
+      ]
+    },
+    {
+      "id": "txp-1cfcb07908",
+      "type": "opening",
+      "title": "Design Today Inc",
+      "status": "New Permit",
+      "dateLabel": "Active Permit",
+      "category": "Shopping",
+      "neighborhood": "Canyon West",
+      "area": "Canyon West",
+      "address": "2313 34TH ST, Lubbock, TX",
+      "summary": "Active Texas Comptroller sales tax permit listed for 2313 34TH ST, Lubbock, TX.",
+      "source": "TX Comptroller Permits",
+      "sourceUrl": "https://data.texas.gov/Government-and-Taxes/Active-Sales-Tax-Permit-Holders/jrea-zgmq",
+      "updated": "2027-01-01",
+      "vibes": [
+        "Just Opened"
+      ]
+    },
+    {
+      "id": "txp-3f1c65e453",
+      "type": "opening",
+      "title": "Retail Merchants Association Of Lubbock",
+      "status": "New Permit",
+      "dateLabel": "Active Permit",
+      "category": "Shopping",
+      "neighborhood": "South Lubbock",
+      "area": "South Lubbock",
+      "address": "902 AVENUE J, Lubbock, TX",
+      "summary": "Active Texas Comptroller sales tax permit listed for 902 AVENUE J, Lubbock, TX.",
+      "source": "TX Comptroller Permits",
+      "sourceUrl": "https://data.texas.gov/Government-and-Taxes/Active-Sales-Tax-Permit-Holders/jrea-zgmq",
+      "updated": "2027-01-01",
+      "vibes": [
+        "Just Opened"
+      ]
+    },
+    {
+      "id": "txp-f72ead5e7e",
+      "type": "opening",
+      "title": "Lubbock Christian University Business Office",
+      "status": "New Permit",
+      "dateLabel": "Active Permit",
+      "category": "Shopping",
+      "neighborhood": "Tech Terrace",
+      "area": "Tech Terrace",
+      "address": "5601 W 19TH ST, Lubbock, TX",
+      "summary": "Active Texas Comptroller sales tax permit listed for 5601 W 19TH ST, Lubbock, TX.",
+      "source": "TX Comptroller Permits",
+      "sourceUrl": "https://data.texas.gov/Government-and-Taxes/Active-Sales-Tax-Permit-Holders/jrea-zgmq",
+      "updated": "2027-01-01",
+      "vibes": [
+        "Just Opened"
+      ]
+    },
+    {
+      "id": "txp-05e6766432",
+      "type": "opening",
+      "title": "Frontier Aerial Llc",
+      "status": "New Permit",
+      "dateLabel": "Permit 2026-12-31",
+      "category": "Shopping",
+      "neighborhood": "South Lubbock",
+      "area": "South Lubbock",
+      "address": "6216 66TH ST APT 504, Lubbock, TX",
+      "summary": "Active Texas Comptroller sales tax permit listed for 6216 66TH ST APT 504, Lubbock, TX.",
+      "source": "TX Comptroller Permits",
+      "sourceUrl": "https://data.texas.gov/Government-and-Taxes/Active-Sales-Tax-Permit-Holders/jrea-zgmq",
+      "updated": "2027-01-01",
+      "vibes": [
+        "Just Opened"
+      ]
+    },
+    {
+      "id": "txp-a9d34c7bd5",
+      "type": "opening",
+      "title": "Rem Collectibles",
+      "status": "New Permit",
+      "dateLabel": "Permit 2026-12-31",
+      "category": "Shopping",
+      "neighborhood": "South Lubbock",
+      "area": "South Lubbock",
+      "address": "6812 88TH ST, Lubbock, TX",
+      "summary": "Active Texas Comptroller sales tax permit listed for 6812 88TH ST, Lubbock, TX.",
+      "source": "TX Comptroller Permits",
+      "sourceUrl": "https://data.texas.gov/Government-and-Taxes/Active-Sales-Tax-Permit-Holders/jrea-zgmq",
+      "updated": "2027-01-01",
+      "vibes": [
+        "Just Opened"
+      ]
+    },
+    {
+      "id": "txp-c075974c07",
+      "type": "opening",
+      "title": "Kirk Off-Road Supply",
+      "status": "New Permit",
+      "dateLabel": "Permit 2026-12-31",
+      "category": "Shopping",
+      "neighborhood": "Canyon West",
+      "area": "Canyon West",
+      "address": "5430 50TH ST APT 26, Lubbock, TX",
+      "summary": "Active Texas Comptroller sales tax permit listed for 5430 50TH ST APT 26, Lubbock, TX.",
+      "source": "TX Comptroller Permits",
+      "sourceUrl": "https://data.texas.gov/Government-and-Taxes/Active-Sales-Tax-Permit-Holders/jrea-zgmq",
+      "updated": "2027-01-01",
+      "vibes": [
+        "Just Opened"
+      ]
+    },
+    {
+      "id": "txp-5e4b2ec9e8",
+      "type": "opening",
+      "title": "South Plains Pepper Co",
+      "status": "New Permit",
+      "dateLabel": "Permit 2026-12-30",
+      "category": "Shopping",
+      "neighborhood": "South Lubbock",
+      "area": "South Lubbock",
+      "address": "15307 COUNTY ROAD 2160, Lubbock, TX",
+      "summary": "Active Texas Comptroller sales tax permit listed for 15307 COUNTY ROAD 2160, Lubbock, TX.",
+      "source": "TX Comptroller Permits",
+      "sourceUrl": "https://data.texas.gov/Government-and-Taxes/Active-Sales-Tax-Permit-Holders/jrea-zgmq",
+      "updated": "2027-01-01",
+      "vibes": [
+        "Just Opened"
+      ]
+    },
+    {
+      "id": "txp-930799d10d",
+      "type": "opening",
+      "title": "Flyer Eyewear",
+      "status": "New Permit",
+      "dateLabel": "Permit 2026-12-30",
+      "category": "Shopping",
+      "neighborhood": "South Lubbock",
+      "area": "South Lubbock",
+      "address": "5719 GENOA AVE UNIT B, Lubbock, TX",
+      "summary": "Active Texas Comptroller sales tax permit listed for 5719 GENOA AVE UNIT B, Lubbock, TX.",
+      "source": "TX Comptroller Permits",
+      "sourceUrl": "https://data.texas.gov/Government-and-Taxes/Active-Sales-Tax-Permit-Holders/jrea-zgmq",
+      "updated": "2027-01-01",
+      "vibes": [
+        "Just Opened"
+      ]
+    },
+    {
+      "id": "litl-e9dfe60b5d",
+      "type": "opening",
+      "title": "H-E-B",
+      "status": "Coming Soon",
+      "dateLabel": "Coming Soon",
+      "category": "Food & Drink",
+      "neighborhood": "South Lubbock",
+      "area": "South Lubbock",
+      "address": ", Lubbock, TX",
+      "summary": "Listed on Lubbock in the Loop (Coming Soon). Tap Source for details.",
+      "source": "Lubbock in the Loop",
+      "sourceUrl": "https://lubbockintheloop.com/lubbock-coming-soon/",
+      "updated": "2027-01-01",
+      "vibes": []
+    },
+    {
+      "id": "litl-b5ba5a8e55",
+      "type": "opening",
+      "title": "J&B Coffee",
+      "status": "Coming Soon",
+      "dateLabel": "Coming Soon",
+      "category": "Food & Drink",
+      "neighborhood": "South Lubbock",
+      "area": "South Lubbock",
+      "address": ", Lubbock, TX",
+      "summary": "Listed on Lubbock in the Loop (Coming Soon). Tap Source for details.",
+      "source": "Lubbock in the Loop",
+      "sourceUrl": "https://lubbockintheloop.com/lubbock-coming-soon/",
+      "updated": "2027-01-01",
+      "vibes": []
+    },
+    {
+      "id": "litl-31b73a6be0",
+      "type": "opening",
+      "title": "Teapioca Lounge",
+      "status": "Coming Soon",
+      "dateLabel": "Coming Soon",
+      "category": "Food & Drink",
+      "neighborhood": "South Lubbock",
+      "area": "South Lubbock",
+      "address": ", Lubbock, TX",
+      "summary": "Listed on Lubbock in the Loop (Coming Soon). Tap Source for details.",
+      "source": "Lubbock in the Loop",
+      "sourceUrl": "https://lubbockintheloop.com/lubbock-coming-soon/",
+      "updated": "2027-01-01",
+      "vibes": []
+    },
+    {
+      "id": "litl-51a57622f5",
+      "type": "opening",
+      "title": "Dakota London",
+      "status": "Coming Soon",
+      "dateLabel": "Coming Soon",
+      "category": "Food & Drink",
+      "neighborhood": "South Lubbock",
+      "area": "South Lubbock",
+      "address": ", Lubbock, TX",
+      "summary": "Listed on Lubbock in the Loop (Coming Soon). Tap Source for details.",
+      "source": "Lubbock in the Loop",
+      "sourceUrl": "https://lubbockintheloop.com/lubbock-coming-soon/",
+      "updated": "2027-01-01",
+      "vibes": []
+    },
+    {
+      "id": "litl-7e8cf2ae0b",
+      "type": "opening",
+      "title": "Troubadour",
+      "status": "Coming Soon",
+      "dateLabel": "Coming Soon",
+      "category": "Food & Drink",
+      "neighborhood": "South Lubbock",
+      "area": "South Lubbock",
+      "address": ", Lubbock, TX",
+      "summary": "Listed on Lubbock in the Loop (Coming Soon). Tap Source for details.",
+      "source": "Lubbock in the Loop",
+      "sourceUrl": "https://lubbockintheloop.com/lubbock-coming-soon/",
+      "updated": "2027-01-01",
+      "vibes": []
     }
   ]
 }
