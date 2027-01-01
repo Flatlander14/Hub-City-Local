@@ -1,0 +1,498 @@
+{
+  "lastSynced": "Jan 1, 2027",
+  "sources": [
+    {
+      "name": "TX Comptroller Permits",
+      "url": "https://data.texas.gov/Government-and-Taxes/Active-Sales-Tax-Permit-Holders/jrea-zgmq"
+    },
+    {
+      "name": "Lubbock in the Loop",
+      "url": "https://lubbockintheloop.com/lubbock-coming-soon/"
+    },
+    {
+      "name": "BondPassed (TDLR)",
+      "url": "https://bondpassed.com/texas/lubbock/restaurants/"
+    }
+  ],
+  "openings": [
+    {
+      "id": "op-frames-n-tech",
+      "type": "opening",
+      "title": "Frames N Tech Eyewear",
+      "status": "Soft Open",
+      "dateLabel": "Grand Opening Jan 11, 2027",
+      "category": "Shopping",
+      "neighborhood": "Canyon West",
+      "area": "Canyon West",
+      "address": "3602 Slide Rd B23, Lubbock, TX",
+      "summary": "Now soft open; optical boutique offering designer frames and smart eyewear ahead of its Jan 11 grand opening.",
+      "source": "Lubbock in the Loop",
+      "sourceUrl": "https://lubbockintheloop.com/lubbock-coming-soon/",
+      "updated": "2027-01-01",
+      "vibes": [
+        "Just Opened",
+        "Shopping"
+      ]
+    },
+    {
+      "id": "op-hijos-del-maiz",
+      "type": "opening",
+      "title": "Hijos del Maíz",
+      "status": "Now Open",
+      "dateLabel": "Now Open",
+      "category": "Food & Drink",
+      "neighborhood": "South Lubbock",
+      "area": "South Lubbock",
+      "address": "7505 82nd St, Lubbock, TX",
+      "summary": "Food & drink spot now open in the 82nd St corridor.",
+      "source": "Lubbock in the Loop",
+      "sourceUrl": "https://lubbockintheloop.com/lubbock-coming-soon/",
+      "updated": "2027-01-01",
+      "vibes": [
+        "Just Opened"
+      ]
+    },
+    {
+      "id": "op-sticky-chikky",
+      "type": "opening",
+      "title": "Sticky Chikky",
+      "status": "Coming Soon",
+      "dateLabel": "Est. Jan 16, 2027",
+      "category": "Food & Drink",
+      "neighborhood": "South Lubbock",
+      "area": "South Lubbock",
+      "address": "11302 Slide Rd, Lubbock, TX",
+      "summary": "New South Slide chicken spot targeting a Jan 16, 2027 opening.",
+      "source": "Lubbock in the Loop",
+      "sourceUrl": "https://lubbockintheloop.com/lubbock-coming-soon/",
+      "updated": "2027-01-01",
+      "vibes": [
+        "Just Opened"
+      ]
+    },
+    {
+      "id": "op-lk-and-co",
+      "type": "opening",
+      "title": "LK & Co.",
+      "status": "Coming Soon",
+      "dateLabel": "Est. Jan 2027",
+      "category": "Shopping",
+      "neighborhood": "South Lubbock",
+      "area": "South Lubbock",
+      "address": "17314 FM 1730, Lubbock, TX",
+      "summary": "Local boutique for home goods, gifts, women’s, and baby items opening Jan 2027.",
+      "source": "Lubbock in the Loop",
+      "sourceUrl": "https://lubbockintheloop.com/lubbock-coming-soon/",
+      "updated": "2027-01-01",
+      "vibes": [
+        "Shopping",
+        "Just Opened"
+      ]
+    },
+    {
+      "id": "op-lumi-lumi",
+      "type": "opening",
+      "title": "Lumi Lumi",
+      "status": "New Permit",
+      "dateLabel": "Work Thru Jan 15, 2027",
+      "category": "Food & Drink",
+      "neighborhood": "Canyon West",
+      "area": "Canyon West",
+      "address": "5015 Milwaukee Ave, Ste 200, Lubbock, TX",
+      "summary": "Commercial buildout permit ($300K est., 2,349 sq ft) filed Oct 15, 2026.",
+      "source": "BondPassed (TDLR Filing)",
+      "sourceUrl": "https://bondpassed.com/texas/lubbock/restaurants/",
+      "updated": "2027-01-01",
+      "vibes": [
+        "Just Opened"
+      ]
+    },
+    {
+      "id": "op-teapioca-quaker",
+      "type": "opening",
+      "title": "Teapioca Lounge (2nd Location)",
+      "status": "New Permit",
+      "dateLabel": "Permit Filed Dec 18, 2026",
+      "category": "Food & Drink",
+      "neighborhood": "Tech Terrace",
+      "area": "Tech Terrace",
+      "address": "1910 Quaker Ave, Ste 107, Lubbock, TX",
+      "summary": "Buildout permit ($500K est., 2,125 sq ft) for a second Lubbock location; work scheduled Feb–Aug 2027.",
+      "source": "BondPassed (TDLR Filing)",
+      "sourceUrl": "https://bondpassed.com/texas/lubbock/restaurants/",
+      "updated": "2027-01-01",
+      "vibes": [
+        "Just Opened"
+      ]
+    },
+    {
+      "id": "op-fair-to-midland",
+      "type": "opening",
+      "title": "Fair to Midland",
+      "status": "New Permit",
+      "dateLabel": "Permit Filed Dec 18, 2026",
+      "category": "Food & Drink",
+      "neighborhood": "Canyon West",
+      "area": "Canyon West",
+      "address": "6124 50th St, Lubbock, TX",
+      "summary": "New 20,000 sq ft building permit ($2.3M est.) for an outdoor patio and bar; est. work Feb–Dec 2027.",
+      "source": "BondPassed (TDLR Filing)",
+      "sourceUrl": "https://bondpassed.com/texas/lubbock/restaurants/",
+      "updated": "2027-01-01",
+      "vibes": [
+        "Date Night"
+      ]
+    },
+    {
+      "id": "op-laynes-milwaukee",
+      "type": "opening",
+      "title": "Layne's Chicken Fingers (Milwaukee)",
+      "status": "Coming Soon",
+      "dateLabel": "Est. Feb 2027",
+      "category": "Food & Drink",
+      "neighborhood": "Canyon West",
+      "area": "Canyon West",
+      "address": "7411 Milwaukee Ave, Lubbock, TX",
+      "summary": "Renovation underway at the 3,580 sq ft Milwaukee Ave space ($200K permit filed Nov 26, 2026).",
+      "source": "Lubbock in the Loop",
+      "sourceUrl": "https://lubbockintheloop.com/lubbock-coming-soon/",
+      "updated": "2027-01-01",
+      "vibes": [
+        "Just Opened"
+      ]
+    },
+    {
+      "id": "op-heb-19th",
+      "type": "opening",
+      "title": "H-E-B (19th & Frankford)",
+      "status": "Coming Soon",
+      "dateLabel": "Est. Nov 2027",
+      "category": "Shopping",
+      "neighborhood": "Canyon West",
+      "area": "Canyon West",
+      "address": "5805 19th St, Lubbock, TX",
+      "summary": "Second Lubbock H-E-B location; construction began Dec 2026.",
+      "source": "Lubbock in the Loop",
+      "sourceUrl": "https://lubbockintheloop.com/lubbock-coming-soon/",
+      "updated": "2027-01-01",
+      "vibes": [
+        "Shopping"
+      ]
+    },
+    {
+      "id": "op-jb-downtown",
+      "type": "opening",
+      "title": "J&B Coffee (Downtown)",
+      "status": "Coming Soon",
+      "dateLabel": "Opening TBA",
+      "category": "Food & Drink",
+      "neighborhood": "Depot District",
+      "area": "Depot District",
+      "address": "1709 Buddy Holly Ave, Lubbock, TX",
+      "summary": "Upcoming Downtown/Depot District expansion of Lubbock’s longtime coffee house.",
+      "source": "Lubbock in the Loop",
+      "sourceUrl": "https://lubbockintheloop.com/lubbock-coming-soon/",
+      "updated": "2027-01-01",
+      "vibes": [
+        "Depot District",
+        "Hidden Gems"
+      ]
+    },
+    {
+      "id": "op-broadway-market",
+      "type": "opening",
+      "title": "Broadway Market",
+      "status": "Coming Soon",
+      "dateLabel": "Planned Food Hall",
+      "category": "Food & Drink",
+      "neighborhood": "Downtown",
+      "area": "Downtown",
+      "address": "1318 Broadway St, Lubbock, TX",
+      "summary": "Planned food hall with 11 craft kitchens, 2 bars, rooftop bar, coffee shop, and patio across from Civic Park.",
+      "source": "Lubbock in the Loop",
+      "sourceUrl": "https://lubbockintheloop.com/coming-to-lubbock/",
+      "updated": "2027-01-01",
+      "vibes": [
+        "Date Night"
+      ]
+    },
+    {
+      "id": "op-schulmans",
+      "type": "opening",
+      "title": "Schulman's Movie Bowl Grille",
+      "status": "Coming Soon",
+      "dateLabel": "Covenant Park",
+      "category": "Family",
+      "neighborhood": "South Lubbock",
+      "area": "South Lubbock",
+      "address": "82nd & Marsha Sharp Fwy, Lubbock, TX",
+      "summary": "Planned 80,000 sq ft center with movies, bowling, indoor pickleball, arcade, restaurant, and brewery.",
+      "source": "Lubbock in the Loop",
+      "sourceUrl": "https://lubbockintheloop.com/coming-to-lubbock/",
+      "updated": "2027-01-01",
+      "vibes": [
+        "Kid-Friendly"
+      ]
+    },
+    {
+      "id": "op-dovetail",
+      "type": "opening",
+      "title": "The Dovetail Lounge",
+      "status": "Coming Soon",
+      "dateLabel": "Opening 2027",
+      "category": "Nightlife",
+      "neighborhood": "Downtown",
+      "area": "Downtown",
+      "address": "902 Avenue J, Lubbock, TX",
+      "summary": "Upcoming Downtown coffee, simple fare, and live music lounge.",
+      "source": "Lubbock in the Loop",
+      "sourceUrl": "https://lubbockintheloop.com/coming-to-lubbock/",
+      "updated": "2027-01-01",
+      "vibes": [
+        "Date Night",
+        "Live Music",
+        "Hidden Gems"
+      ]
+    },
+    {
+      "id": "op-7brew-south-slide",
+      "type": "opening",
+      "title": "7 Brew Coffee (South Slide)",
+      "status": "Coming Soon",
+      "dateLabel": "Opening TBA",
+      "category": "Food & Drink",
+      "neighborhood": "South Lubbock",
+      "area": "South Lubbock",
+      "address": "11112 Slide Rd, Lubbock, TX",
+      "summary": "Drive-thru coffee stand planned at the former Abbott’s Frozen Custard site.",
+      "source": "Lubbock in the Loop",
+      "sourceUrl": "https://lubbockintheloop.com/lubbock-coming-soon/",
+      "updated": "2027-01-01",
+      "vibes": []
+    },
+    {
+      "id": "op-7brew-19th",
+      "type": "opening",
+      "title": "7 Brew Coffee (19th St)",
+      "status": "New Permit",
+      "dateLabel": "Permit Filed Oct 12, 2026",
+      "category": "Food & Drink",
+      "neighborhood": "Canyon West",
+      "area": "Canyon West",
+      "address": "5713 19th St, Lubbock, TX",
+      "summary": "New 510 sq ft building permit filed; est. work Jun–Nov 2027.",
+      "source": "BondPassed (TDLR Filing)",
+      "sourceUrl": "https://bondpassed.com/texas/lubbock/restaurants/",
+      "updated": "2027-01-01",
+      "vibes": []
+    },
+    {
+      "id": "op-auntie-annes",
+      "type": "opening",
+      "title": "Auntie Anne's / Cinnabon (Canyon West)",
+      "status": "New Permit",
+      "dateLabel": "Permit Filed Nov 5, 2026",
+      "category": "Food & Drink",
+      "neighborhood": "Canyon West",
+      "area": "Canyon West",
+      "address": "6076 Marsha Sharp Fwy W, #350, Lubbock, TX",
+      "summary": "Interior buildout permit ($200K est., 1,852 sq ft); est. work Aug–Nov 2027.",
+      "source": "BondPassed (TDLR Filing)",
+      "sourceUrl": "https://bondpassed.com/texas/lubbock/restaurants/",
+      "updated": "2027-01-01",
+      "vibes": [
+        "Shopping",
+        "Kid-Friendly"
+      ]
+    },
+    {
+      "id": "op-under-armour",
+      "type": "opening",
+      "title": "Under Armour",
+      "status": "Coming Soon",
+      "dateLabel": "Est. Sep 2027",
+      "category": "Shopping",
+      "neighborhood": "Canyon West",
+      "area": "Canyon West",
+      "address": "2430 W Loop 289 Acc Rd, Lubbock, TX",
+      "summary": "Retail store listed for W Loop 289; construction tentatively begins Jul 2027.",
+      "source": "Lubbock in the Loop",
+      "sourceUrl": "https://lubbockintheloop.com/lubbock-coming-soon/",
+      "updated": "2027-01-01",
+      "vibes": [
+        "Shopping"
+      ]
+    },
+    {
+      "id": "op-woodys-reopen",
+      "type": "opening",
+      "title": "Woody's Pizza & Bar (Relocated)",
+      "status": "Now Open",
+      "dateLabel": "Reopened 2026",
+      "category": "Food & Drink",
+      "neighborhood": "Tech Terrace",
+      "area": "Tech Terrace",
+      "address": "2608 Salem Ave, Lubbock, TX",
+      "summary": "Deep dish pizza and wings spot reopened next to Cactus Alley.",
+      "source": "Lubbock in the Loop",
+      "sourceUrl": "https://lubbockintheloop.com/coming-to-lubbock/",
+      "updated": "2027-01-01",
+      "vibes": [
+        "Just Opened",
+        "Hidden Gems"
+      ]
+    },
+    {
+      "id": "op-paris-croisserie",
+      "type": "opening",
+      "title": "Paris Croisserie",
+      "status": "Now Open",
+      "dateLabel": "Now Open",
+      "category": "Food & Drink",
+      "neighborhood": "Canyon West",
+      "area": "Canyon West",
+      "address": "7610 Milwaukee Ave, Ste 300, Lubbock, TX",
+      "summary": "Bakery and pastry shop now open along Milwaukee Avenue.",
+      "source": "Lubbock in the Loop",
+      "sourceUrl": "https://lubbockintheloop.com/coming-to-lubbock/",
+      "updated": "2027-01-01",
+      "vibes": [
+        "Just Opened",
+        "Hidden Gems"
+      ]
+    },
+    {
+      "id": "op-mahj-haus",
+      "type": "opening",
+      "title": "The Mahj Haus",
+      "status": "Now Open",
+      "dateLabel": "Now Open",
+      "category": "Community",
+      "neighborhood": "Canyon West",
+      "area": "Canyon West",
+      "address": "6701 Aberdeen, Ste 10, Lubbock, TX",
+      "summary": "Open Mahjong play and social events venue now open in West Lubbock.",
+      "source": "Lubbock in the Loop",
+      "sourceUrl": "https://lubbockintheloop.com/coming-to-lubbock/",
+      "updated": "2027-01-01",
+      "vibes": [
+        "Just Opened"
+      ]
+    },
+    {
+      "id": "op-landmark",
+      "type": "opening",
+      "title": "Landmark Bar & Kitchen",
+      "status": "Now Open",
+      "dateLabel": "Opened 2026",
+      "category": "Nightlife",
+      "neighborhood": "Canyon West",
+      "area": "Canyon West",
+      "address": "5802 W Loop 289, Lubbock, TX",
+      "summary": "Bar & kitchen concept now open in the former Joe’s Crab Shack building.",
+      "source": "Condor Property Group",
+      "sourceUrl": "https://condor.homes/blog/whats-new-in-lubbock-this-fall-restaurants-reopenings-and-a-stadium-with-a-new-name",
+      "updated": "2027-01-01",
+      "vibes": [
+        "Just Opened",
+        "Date Night"
+      ]
+    },
+    {
+      "id": "op-portillos",
+      "type": "opening",
+      "title": "Portillo's",
+      "status": "Now Open",
+      "dateLabel": "Opened Jan 2026",
+      "category": "Food & Drink",
+      "neighborhood": "Canyon West",
+      "area": "Canyon West",
+      "address": "5031 Milwaukee Ave, Lubbock, TX",
+      "summary": "Chicago-style Italian beef, hot dogs, and chocolate cake shakes on Milwaukee Avenue.",
+      "source": "Waco Tribune-Herald",
+      "sourceUrl": "https://wacotrib.com/sports/college/article_2db6c6bf-bdad-5316-9c21-a7444185d3bb.html",
+      "updated": "2027-01-01",
+      "vibes": [
+        "Just Opened",
+        "Kid-Friendly"
+      ]
+    },
+    {
+      "id": "op-cactus-alley",
+      "type": "opening",
+      "title": "Cactus Alley Courtyard",
+      "status": "Hidden Gem",
+      "dateLabel": "Local Classic",
+      "category": "Shopping",
+      "neighborhood": "Tech Terrace",
+      "area": "Tech Terrace",
+      "address": "2610 Salem Ave, Lubbock, TX",
+      "summary": "Courtyard cluster of 12 small businesses — boutiques, bakery, coffee roaster, Latin dining, and wine tasting.",
+      "source": "Visit Lubbock",
+      "sourceUrl": "https://www.visitlubbock.org/blog/sip-savor-repeat-cactus-alley-food-scene",
+      "updated": "2027-01-01",
+      "vibes": [
+        "Hidden Gems",
+        "Shopping",
+        "Date Night"
+      ]
+    },
+    {
+      "id": "op-la-sirena",
+      "type": "opening",
+      "title": "La Sirena (Cactus Alley)",
+      "status": "Hidden Gem",
+      "dateLabel": "Tue–Sat · Dinner",
+      "category": "Food & Drink",
+      "neighborhood": "Tech Terrace",
+      "area": "Tech Terrace",
+      "address": "2610 Salem Ave, Lubbock, TX",
+      "summary": "Mother-daughter Latin-inspired farm-to-table spot with craft cocktails and an intimate courtyard patio.",
+      "source": "Visit Lubbock",
+      "sourceUrl": "https://www.visitlubbock.org/blog/sip-savor-repeat-cactus-alley-food-scene",
+      "updated": "2027-01-01",
+      "vibes": [
+        "Hidden Gems",
+        "Date Night"
+      ]
+    },
+    {
+      "id": "op-gold-stripe",
+      "type": "opening",
+      "title": "Gold Stripe Coffee Roasters",
+      "status": "Hidden Gem",
+      "dateLabel": "Mon–Sat · 7 AM – 5 PM",
+      "category": "Food & Drink",
+      "neighborhood": "Tech Terrace",
+      "area": "Tech Terrace",
+      "address": "2610 Salem Ave, Ste 5, Lubbock, TX",
+      "summary": "Small-batch local roaster known for Café de Olla and courtyard seating inside Cactus Alley.",
+      "source": "Visit Lubbock",
+      "sourceUrl": "https://www.visitlubbock.org/blog/sip-savor-repeat-cactus-alley-food-scene",
+      "updated": "2027-01-01",
+      "vibes": [
+        "Hidden Gems",
+        "Shopping"
+      ]
+    },
+    {
+      "id": "op-j-hoffmans",
+      "type": "opening",
+      "title": "j. hoffman's",
+      "status": "Local Shopping",
+      "dateLabel": "Mon–Sat · 10 AM – 5 PM",
+      "category": "Shopping",
+      "neighborhood": "South Lubbock",
+      "area": "South Lubbock",
+      "address": "4918 50th St, Lubbock, TX",
+      "summary": "Top-rated Lubbock boutique (4.9★) featuring curated women’s fashion, home decor, and Texas gifts.",
+      "source": "Shop Across Texas",
+      "sourceUrl": "https://shopacrosstexas.com/city/lubbock/all-stores/",
+      "updated": "2027-01-01",
+      "vibes": [
+        "Shopping",
+        "Hidden Gems"
+      ]
+    }
+  ]
+}
