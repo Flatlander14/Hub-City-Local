@@ -60,9 +60,9 @@
     /* Hero & Editorial Gradient Banners */
     .hero-lubbock {
       background:
-        radial-gradient(120% 90% at 88% 12%, rgba(251, 146, 60, 0.55) 0%, rgba(251, 146, 60, 0) 60%),
-        radial-gradient(90% 100% at 10% 95%, rgba(185, 28, 28, 0.85) 0%, rgba(127, 29, 29, 0.92) 55%),
-        linear-gradient(135deg, #271513 0%, #7C1D18 48%, #B45309 100%);
+        radial-gradient(110% 85% at 15% 10%, rgba(251, 146, 60, 0.35) 0%, rgba(251, 146, 60, 0) 58%),
+        radial-gradient(95% 95% at 92% 88%, rgba(59, 29, 96, 0.65) 0%, rgba(59, 29, 96, 0) 60%),
+        linear-gradient(135deg, #EA580C 0%, #A22F57 52%, #3B1D60 100%);
     }
     .banner-opening {
       background: linear-gradient(135deg, #431407 0%, #9A3412 58%, #EA580C 100%);
@@ -213,12 +213,8 @@
       <!-- Top App Bar (iOS/Android Style) -->
       <header class="sticky top-0 z-30 bg-sand/90 backdrop-blur-md border-b border-hairline px-4 pt-3 pb-2.5 flex items-center justify-between flex-shrink-0">
         <div class="flex items-center gap-2.5 min-w-0">
-          <div class="w-8 h-8 rounded-xl bg-raider text-white flex items-center justify-center shadow-sm flex-shrink-0">
-            <svg viewBox="0 0 24 24" class="w-4.5 h-4.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 1 1 13 0c0 5.4-6.5 11-6.5 11Z"/>
-              <circle cx="12" cy="10" r="2.3" fill="currentColor" stroke="none"/>
-            </svg>
-          </div>
+          <img src="./icon-192.png" alt="Hub City Local" class="w-8 h-8 rounded-xl object-cover shadow-sm flex-shrink-0 ring-1 ring-black/5" onerror="this.onerror=null; this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+          <div class="hidden w-8 h-8 rounded-xl text-white font-extrabold text-[11px] flex items-center justify-center shadow-sm flex-shrink-0" style="background: linear-gradient(135deg, #EA580C 0%, #A22F57 55%, #3B1D60 100%);">HL</div>
           <div class="min-w-0">
             <h1 id="headerTitle" class="text-[16px] font-extrabold tracking-tight text-ink leading-none truncate">Hub City Local</h1>
             <p id="headerSubtitle" class="text-[11px] font-medium text-muted mt-0.5 flex items-center gap-1 truncate">
@@ -2729,16 +2725,16 @@
           <!-- Hero: "This Weekend in LBK" Shareable 5-Pick Lineup -->
           <section class="hero-lubbock rounded-3xl p-4 text-white shadow-elevated relative overflow-hidden">
             <div class="absolute -right-8 -top-8 w-36 h-36 rounded-full bg-white/10 blur-xl pointer-events-none"></div>
-            <div class="flex items-center justify-between gap-2 mb-2.5">
-              <span class="inline-flex items-center gap-1.5 text-[10.5px] font-bold uppercase tracking-wider bg-white/15 backdrop-blur-sm px-2.5 py-1 rounded-full">
-                <span class="w-1.5 h-1.5 rounded-full bg-amber-300"></span> This Weekend in LBK
+            <div class="flex items-center justify-between gap-1.5 flex-nowrap mb-2.5">
+              <span class="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider bg-white/15 backdrop-blur-sm px-2.5 py-1 rounded-full whitespace-nowrap flex-shrink-0">
+                <span class="w-1.5 h-1.5 rounded-full bg-amber-300 flex-shrink-0"></span> LBK Picks
               </span>
-              <div class="flex items-center gap-1.5">
-                <button type="button" onclick="openLineupModal()" class="h-7 px-2.5 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-sm text-white text-[10.5px] font-semibold transition-colors inline-flex items-center gap-1">
-                  <i data-lucide="sliders-horizontal" class="w-3 h-3"></i> Customize
+              <div class="flex items-center gap-1.5 flex-nowrap flex-shrink-0">
+                <button type="button" onclick="openLineupModal()" class="h-7 px-2.5 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-sm text-white text-[10.5px] font-semibold transition-colors inline-flex items-center gap-1 whitespace-nowrap">
+                  <i data-lucide="sliders-horizontal" class="w-3 h-3 flex-shrink-0"></i> Customize
                 </button>
-                <button type="button" onclick="shareWeekendLineup()" class="h-7 px-2.5 rounded-full bg-white/20 hover:bg-white/30 backdrop-blur-sm text-white text-[10.5px] font-bold transition-colors inline-flex items-center gap-1">
-                  <i data-lucide="share-2" class="w-3 h-3"></i> Share 5
+                <button type="button" onclick="shareWeekendLineup()" class="h-7 px-2.5 rounded-full bg-white/25 hover:bg-white/35 backdrop-blur-sm text-white text-[10.5px] font-bold transition-colors inline-flex items-center gap-1 whitespace-nowrap">
+                  <i data-lucide="share-2" class="w-3 h-3 flex-shrink-0"></i> Share
                 </button>
               </div>
             </div>
