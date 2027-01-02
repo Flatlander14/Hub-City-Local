@@ -1986,6 +1986,7 @@
       }
 ];
     const COMMUNITY_BADGES = ['All', 'Council', 'Parks', 'Construction', 'Bond / CIP'];
+    const OPENING_STATUSES = ['All', 'Now Open', 'Soft Open', 'Coming Soon', 'New Permit', 'Hidden Gem'];
 
     const VIBES = [
       { id: 'All', label: 'All', emoji: '✨' },
@@ -2032,10 +2033,17 @@
       exploreMode: 'openings', // 'openings' | 'events' | 'community'
       selectedCommunityBadge: 'All',
       selectedVibe: 'All',
+      selectedOpeningStatus: 'All',
+      openingSort: 'recent',
       selectedCategory: 'All',
+      eventPriceFilter: 'All',
+      eventSort: 'soonest',
+      communitySort: 'soonest',
       selectedArea: 'All Areas',
       exploreQuery: '',
       serviceTrade: 'All Trades',
+      serviceArea: 'All Areas',
+      serviceSort: 'featured',
       serviceQuery: '',
       submitType: 'opening',
       savedIds: readStore('hcl_saved_ids', ['op-broadway-market', 'vl-nye-science-night-1231', 'sv-liberty-welding']),
@@ -2691,6 +2699,15 @@
       `;
     }
 
+    function sortByDateKey(a, b) {
+      const da = (a.date && /^\d{4}-\d{2}-\d{2}$/.test(a.date)) ? a.date : '9999-12-31';
+      const db = (b.date && /^\d{4}-\d{2}-\d{2}$/.test(b.date)) ? b.date : '9999-12-31';
+      if (da !== db) return da.localeCompare(db);
+      return (a.title || '').localeCompare(b.title || '');
+    }
+
+    const STATUS_ORDER = { 'Now Open': 1, 'Soft Open': 2, 'Coming Soon': 3, 'New Permit': 4, 'Hidden Gem': 5, 'Local Shopping': 6 };
+
     function renderExploreView() {
       const mode = state.exploreMode; // 'openings' | 'events' | 'community'
       const isOpenings = mode === 'openings';
@@ -2700,22 +2717,71 @@
       const sourceList = isOpenings ? getAllOpenings() : (isEvents ? getAllEvents() : getAllCommunity());
       const q = state.exploreQuery.trim().toLowerCase();
 
-      const filtered = sourceList.filter(item => {
-        const matchCat = isCommunity
-          ? (state.selectedCommunityBadge === 'All' || item.badge === state.selectedCommunityBadge)
-          : (state.selectedCategory === 'All' || item.category === state.selectedCategory);
-        const matchArea = state.selectedArea === 'All Areas' || (item.neighborhood || item.area) === state.selectedArea;
-        const hay = `${item.title} ${item.summary} ${item.neighborhood || item.area} ${item.address || item.location || ''} ${item.venue || ''} ${item.category || item.badge || ''} ${item.source || ''}`.toLowerCase();
+      let filtered = sourceList.filter(item => {
+        const areaVal = item.neighborhood || item.area || '';
+        const matchArea = state.selectedArea === 'All Areas' || areaVal === state.selectedArea;
+        const hay = `${item.title} ${item.summary} ${areaVal} ${item.address || item.location || ''} ${item.venue || ''} ${item.category || item.badge || ''} ${item.status || ''} ${item.source || ''} ${item.price || ''}`.toLowerCase();
         const matchQ = !q || hay.includes(q);
-        return matchCat && matchArea && matchQ;
+        if (!matchArea || !matchQ) return false;
+
+        if (isOpenings) {
+          if (state.selectedOpeningStatus === 'All') return true;
+          if (state.selectedOpeningStatus === 'Hidden Gem') {
+            return item.status === 'Hidden Gem' || item.status === 'Local Shopping' || (Array.isArray(item.vibes) && item.vibes.includes('Hidden Gems'));
+          }
+          return item.status === state.selectedOpeningStatus;
+        }
+        if (isEvents) {
+          const matchCat = state.selectedCategory === 'All' || item.category === state.selectedCategory;
+          const matchPrice = state.eventPriceFilter === 'All' || /free|no cover/i.test(`${item.price || ''} ${item.summary || ''}`);
+          return matchCat && matchPrice;
+        }
+        return state.selectedCommunityBadge === 'All' || item.badge === state.selectedCommunityBadge;
       });
 
-      const hasFilter = isCommunity
-        ? (state.selectedCommunityBadge !== 'All' || state.selectedArea !== 'All Areas' || state.exploreQuery)
-        : (state.selectedCategory !== 'All' || state.selectedArea !== 'All Areas' || state.exploreQuery);
+      filtered = [...filtered];
+      if (isOpenings) {
+        if (state.openingSort === 'az') {
+          filtered.sort((a, b) => (a.title || '').localeCompare(b.title || ''));
+        } else if (state.openingSort === 'status') {
+          filtered.sort((a, b) => (STATUS_ORDER[a.status] || 99) - (STATUS_ORDER[b.status] || 99) || (a.title || '').localeCompare(b.title || ''));
+        } else {
+          filtered.sort((a, b) => (b.updated || '0000-00-00').localeCompare(a.updated || '0000-00-00') || (STATUS_ORDER[a.status] || 99) - (STATUS_ORDER[b.status] || 99));
+        }
+      } else if (isEvents) {
+        if (state.eventSort === 'az') {
+          filtered.sort((a, b) => (a.title || '').localeCompare(b.title || ''));
+        } else if (state.eventSort === 'source') {
+          filtered.sort((a, b) => (a.source || 'zzz').localeCompare(b.source || 'zzz') || sortByDateKey(a, b));
+        } else {
+          filtered.sort(sortByDateKey);
+        }
+      } else {
+        if (state.communitySort === 'az') {
+          filtered.sort((a, b) => (a.title || '').localeCompare(b.title || ''));
+        } else {
+          filtered.sort(sortByDateKey);
+        }
+      }
+
+      const hasFilter = isOpenings
+        ? (state.selectedOpeningStatus !== 'All' || state.selectedArea !== 'All Areas' || state.exploreQuery || state.openingSort !== 'recent')
+        : isEvents
+          ? (state.selectedCategory !== 'All' || state.selectedArea !== 'All Areas' || state.eventPriceFilter !== 'All' || state.exploreQuery || state.eventSort !== 'soonest')
+          : (state.selectedCommunityBadge !== 'All' || state.selectedArea !== 'All Areas' || state.exploreQuery || state.communitySort !== 'soonest');
+
+      const pillList = isOpenings ? OPENING_STATUSES : (isEvents ? CATEGORIES : COMMUNITY_BADGES);
+      const activePill = isOpenings ? state.selectedOpeningStatus : (isEvents ? state.selectedCategory : state.selectedCommunityBadge);
+
+      const sortOptions = isOpenings
+        ? [['recent', 'Recently Updated'], ['az', 'A–Z'], ['status', 'Status']]
+        : isEvents
+          ? [['soonest', 'Soonest first'], ['az', 'A–Z'], ['source', 'Source']]
+          : [['soonest', 'Soonest / Latest'], ['az', 'A–Z']];
+      const activeSort = isOpenings ? state.openingSort : (isEvents ? state.eventSort : state.communitySort);
 
       return `
-        <div class="px-4 pt-3 pb-6 space-y-3.5">
+        <div class="px-4 pt-3 pb-6 space-y-3">
           <!-- 3-Way Segmented Switcher -->
           <div class="grid grid-cols-3 gap-1 p-1 bg-white rounded-2xl border border-hairline shadow-sm">
             <button type="button" onclick="state.exploreMode='openings'; render();" class="py-2 rounded-xl text-[11px] font-bold transition-all ${isOpenings ? 'bg-ink text-white shadow-sm' : 'text-muted hover:text-ink'}">
@@ -2729,35 +2795,53 @@
             </button>
           </div>
 
-          <!-- Search + Area Select -->
-          <div class="flex gap-2">
-            <div class="relative flex-1">
-              <i data-lucide="search" class="w-4 h-4 text-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
-              <input id="exploreSearch" type="search" value="${escapeHtml(state.exploreQuery)}" placeholder="Search ${isOpenings ? 'openings' : (isEvents ? 'events, venues' : 'council, parks, bonds')}..." class="w-full h-10 pl-9 pr-3 rounded-xl bg-white border border-hairline text-sm focus:outline-none focus:ring-2 focus:ring-raider/25 focus:border-raider" />
-            </div>
-            <select id="areaFilter" aria-label="Filter by neighborhood" class="h-10 px-2.5 rounded-xl bg-white border border-hairline text-xs font-semibold text-ink focus:outline-none focus:ring-2 focus:ring-raider/25 max-w-[132px]">
-              ${AREAS.map(a => `<option value="${a}" ${state.selectedArea === a ? 'selected' : ''}>${a}</option>`).join('')}
-            </select>
+          <!-- Compact Search Bar -->
+          <div class="relative">
+            <i data-lucide="search" class="w-4 h-4 text-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <input id="exploreSearch" type="search" value="${escapeHtml(state.exploreQuery)}" placeholder="Search ${isOpenings ? 'openings, status, street' : (isEvents ? 'events, venues, source' : 'council, parks, bonds')}..." class="w-full h-9.5 py-2 pl-9 pr-3 rounded-xl bg-white border border-hairline text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-raider/25 focus:border-raider" />
           </div>
 
-          <!-- Category or Civic Badge Filter Pills -->
+          <!-- Status / Category / Type Filter Pills (+ Free chip on Events) -->
           <div class="-mx-4 px-4 overflow-x-auto no-scrollbar flex items-center gap-1.5">
-            ${(isCommunity ? COMMUNITY_BADGES : CATEGORIES).map(c => {
-              const active = isCommunity ? (state.selectedCommunityBadge === c) : (state.selectedCategory === c);
-              const onclickExpr = isCommunity
-                ? `state.selectedCommunityBadge='${c}'; render();`
-                : `state.selectedCategory='${c}'; render();`;
-              const activeCls = isCommunity ? 'bg-indigo-900 text-white shadow-sm' : 'bg-raider text-white shadow-sm';
-              return `<button type="button" onclick="${onclickExpr}" class="flex-shrink-0 h-8 px-3 rounded-full text-xs font-semibold transition-all ${active ? activeCls : 'bg-white text-muted border border-hairline hover:text-ink'}">${c}</button>`;
+            ${isEvents ? `
+              <button type="button" onclick="state.eventPriceFilter = state.eventPriceFilter === 'Free' ? 'All' : 'Free'; render();" class="flex-shrink-0 h-7 px-2.5 rounded-full text-[11.5px] font-bold transition-all border ${state.eventPriceFilter === 'Free' ? 'bg-emerald-700 text-white border-emerald-700 shadow-sm' : 'bg-emerald-50 text-emerald-800 border-emerald-200 hover:bg-emerald-100'}">
+                Free Only
+              </button>
+            ` : ''}
+            ${pillList.map(c => {
+              const active = activePill === c;
+              const onclickExpr = isOpenings
+                ? `state.selectedOpeningStatus='${c}'; render();`
+                : isEvents
+                  ? `state.selectedCategory='${c}'; render();`
+                  : `state.selectedCommunityBadge='${c}'; render();`;
+              const activeCls = isCommunity ? 'bg-indigo-900 text-white shadow-sm border-indigo-900' : 'bg-raider text-white shadow-sm border-raider';
+              return `<button type="button" onclick="${onclickExpr}" class="flex-shrink-0 h-7 px-2.5 rounded-full text-[11.5px] font-semibold transition-all border ${active ? activeCls : 'bg-white text-muted border-hairline hover:text-ink'}">${c}</button>`;
             }).join('')}
           </div>
 
-          <!-- Results Header -->
+          <!-- Compact Area + Sort Bar -->
+          <div class="grid grid-cols-2 gap-2">
+            <label class="flex items-center gap-1.5 h-9 px-2.5 rounded-xl bg-white border border-hairline text-[11.5px] text-muted min-w-0">
+              <i data-lucide="map-pin" class="w-3.5 h-3.5 text-raider flex-shrink-0"></i>
+              <select id="areaFilter" aria-label="Filter by neighborhood" class="w-full bg-transparent font-semibold text-ink focus:outline-none truncate">
+                ${AREAS.map(a => `<option value="${a}" ${state.selectedArea === a ? 'selected' : ''}>${a}</option>`).join('')}
+              </select>
+            </label>
+            <label class="flex items-center gap-1.5 h-9 px-2.5 rounded-xl bg-white border border-hairline text-[11.5px] text-muted min-w-0">
+              <i data-lucide="arrow-up-down" class="w-3.5 h-3.5 text-muted flex-shrink-0"></i>
+              <select id="exploreSort" aria-label="Sort listings" class="w-full bg-transparent font-semibold text-ink focus:outline-none truncate">
+                ${sortOptions.map(([val, lbl]) => `<option value="${val}" ${activeSort === val ? 'selected' : ''}>${lbl}</option>`).join('')}
+              </select>
+            </label>
+          </div>
+
+          <!-- Live Result Count & Clear Button -->
           <div class="flex items-center justify-between text-[11.5px] text-muted px-0.5">
-            <span>Showing <strong class="text-ink tabular-nums">${filtered.length}</strong> ${isOpenings ? 'openings' : (isEvents ? 'events' : 'civic items')}</span>
+            <span><strong class="text-ink tabular-nums">${filtered.length}</strong> ${isOpenings ? (filtered.length === 1 ? 'opening' : 'openings') : (isEvents ? (filtered.length === 1 ? 'event' : 'events') : (filtered.length === 1 ? 'civic item' : 'civic items'))}</span>
             ${hasFilter
-              ? `<button type="button" onclick="state.selectedCategory='All'; state.selectedCommunityBadge='All'; state.selectedArea='All Areas'; state.exploreQuery=''; render();" class="font-semibold text-raider hover:underline">Reset filters</button>`
-              : `<span class="text-[10.5px] flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>${isCommunity ? `City Watch · Synced ${COMMUNITY_FEED_META.lastSynced}` : `${EVENTS_FEED_META.sources.length} calendars · Synced ${EVENTS_FEED_META.lastSynced}`}</span>`
+              ? `<button type="button" onclick="state.selectedOpeningStatus='All'; state.openingSort='recent'; state.selectedCategory='All'; state.eventPriceFilter='All'; state.eventSort='soonest'; state.selectedCommunityBadge='All'; state.communitySort='soonest'; state.selectedArea='All Areas'; state.exploreQuery=''; render();" class="font-bold text-raider hover:underline">Clear</button>`
+              : `<span class="text-[10.5px] flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>Synced ${isCommunity ? COMMUNITY_FEED_META.lastSynced : (isOpenings ? OPENINGS_FEED_META.lastSynced : EVENTS_FEED_META.lastSynced)}</span>`
             }
           </div>
 
@@ -2769,7 +2853,7 @@
                 <div class="bg-white rounded-2xl border border-hairline p-8 text-center">
                   <i data-lucide="search-x" class="w-8 h-8 text-muted mx-auto mb-2"></i>
                   <p class="text-sm font-bold text-ink">No matching listings</p>
-                  <p class="text-xs text-muted mt-1">Try switching neighborhoods or clearing your filter.</p>
+                  <p class="text-xs text-muted mt-1">Try switching neighborhoods or tapping Clear above.</p>
                 </div>
               `
             }
@@ -2781,15 +2865,26 @@
     function renderServicesView() {
       const services = getAllServices();
       const q = state.serviceQuery.trim().toLowerCase();
-      const filtered = services.filter(s => {
+      let filtered = services.filter(s => {
         const matchTrade = state.serviceTrade === 'All Trades' || s.trade === state.serviceTrade;
+        const matchArea = state.serviceArea === 'All Areas' || s.area === state.serviceArea;
         const hay = `${s.name} ${s.trade} ${s.description} ${s.area} ${s.address} ${(s.badges || []).join(' ')}`.toLowerCase();
         const matchQ = !q || hay.includes(q);
-        return matchTrade && matchQ;
+        return matchTrade && matchArea && matchQ;
       });
 
+      const isEmergency = (s) => /24\/7|emergency|mobile/i.test(`${s.hours || ''} ${(s.badges || []).join(' ')}`);
+      filtered = [...filtered];
+      if (state.serviceSort === 'az') {
+        filtered.sort((a, b) => (a.name || '').localeCompare(b.name || ''));
+      } else if (state.serviceSort === 'emergency') {
+        filtered.sort((a, b) => (isEmergency(b) ? 1 : 0) - (isEmergency(a) ? 1 : 0) || (a.name || '').localeCompare(b.name || ''));
+      }
+
+      const hasServiceFilter = state.serviceTrade !== 'All Trades' || state.serviceArea !== 'All Areas' || state.serviceQuery || state.serviceSort !== 'featured';
+
       return `
-        <div class="px-4 pt-3 pb-6 space-y-3.5">
+        <div class="px-4 pt-3 pb-6 space-y-3">
           <!-- Header Banner -->
           <div class="bg-ink text-white rounded-2xl p-4 shadow-card">
             <div class="flex items-center justify-between gap-2">
@@ -2800,10 +2895,10 @@
             <p class="text-xs text-white/75 mt-1 leading-relaxed">Spotlighting underserved Lubbock specialties — fire compliance, mobile hydraulics, welding, and hood cleaning — plus everyday pros.</p>
           </div>
 
-          <!-- Search -->
+          <!-- Compact Search -->
           <div class="relative">
             <i data-lucide="search" class="w-4 h-4 text-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
-            <input id="serviceSearch" type="search" value="${escapeHtml(state.serviceQuery)}" placeholder="Search fire, welding, hydraulic, hood, HVAC..." class="w-full h-10 pl-9 pr-3 rounded-xl bg-white border border-hairline text-sm focus:outline-none focus:ring-2 focus:ring-raider/25 focus:border-raider" />
+            <input id="serviceSearch" type="search" value="${escapeHtml(state.serviceQuery)}" placeholder="Search fire, welding, hydraulic, hood, HVAC..." class="w-full h-9.5 py-2 pl-9 pr-3 rounded-xl bg-white border border-hairline text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-raider/25 focus:border-raider" />
           </div>
 
           <!-- Trade Chips -->
@@ -2813,8 +2908,35 @@
               const shortLabel = t === 'Fire Extinguisher Inspection' ? 'Fire Extinguisher'
                 : t === 'Mobile Hydraulic Repair' ? 'Hydraulic Repair'
                 : t === 'Commercial Hood Cleaning' ? 'Hood Cleaning' : t;
-              return `<button type="button" onclick="state.serviceTrade='${t}'; render();" class="flex-shrink-0 h-8 px-3 rounded-full text-xs font-semibold transition-all ${active ? 'bg-raider text-white shadow-sm' : 'bg-white text-muted border border-hairline hover:text-ink'}">${shortLabel}</button>`;
+              return `<button type="button" onclick="state.serviceTrade='${t}'; render();" class="flex-shrink-0 h-7 px-2.5 rounded-full text-[11.5px] font-semibold transition-all border ${active ? 'bg-raider text-white border-raider shadow-sm' : 'bg-white text-muted border-hairline hover:text-ink'}">${shortLabel}</button>`;
             }).join('')}
+          </div>
+
+          <!-- Compact Area + Sort Bar -->
+          <div class="grid grid-cols-2 gap-2">
+            <label class="flex items-center gap-1.5 h-9 px-2.5 rounded-xl bg-white border border-hairline text-[11.5px] text-muted min-w-0">
+              <i data-lucide="map-pin" class="w-3.5 h-3.5 text-raider flex-shrink-0"></i>
+              <select id="serviceAreaFilter" aria-label="Filter by area or coverage" class="w-full bg-transparent font-semibold text-ink focus:outline-none truncate">
+                ${AREAS.map(a => `<option value="${a}" ${state.serviceArea === a ? 'selected' : ''}>${a}</option>`).join('')}
+              </select>
+            </label>
+            <label class="flex items-center gap-1.5 h-9 px-2.5 rounded-xl bg-white border border-hairline text-[11.5px] text-muted min-w-0">
+              <i data-lucide="arrow-up-down" class="w-3.5 h-3.5 text-muted flex-shrink-0"></i>
+              <select id="serviceSort" aria-label="Sort services" class="w-full bg-transparent font-semibold text-ink focus:outline-none truncate">
+                <option value="featured" ${state.serviceSort === 'featured' ? 'selected' : ''}>Featured</option>
+                <option value="az" ${state.serviceSort === 'az' ? 'selected' : ''}>A–Z</option>
+                <option value="emergency" ${state.serviceSort === 'emergency' ? 'selected' : ''}>24/7 / Emergency first</option>
+              </select>
+            </label>
+          </div>
+
+          <!-- Live Result Count & Clear -->
+          <div class="flex items-center justify-between text-[11.5px] text-muted px-0.5">
+            <span><strong class="text-ink tabular-nums">${filtered.length}</strong> ${filtered.length === 1 ? 'provider' : 'providers'}</span>
+            ${hasServiceFilter
+              ? `<button type="button" onclick="state.serviceTrade='All Trades'; state.serviceArea='All Areas'; state.serviceSort='featured'; state.serviceQuery=''; render();" class="font-bold text-raider hover:underline">Clear</button>`
+              : `<span class="text-[10.5px]">Tap any card for hours &amp; quick quote</span>`
+            }
           </div>
 
           <!-- Service Cards -->
@@ -2825,7 +2947,7 @@
                 <div class="bg-white rounded-2xl border border-hairline p-8 text-center">
                   <i data-lucide="wrench" class="w-8 h-8 text-muted mx-auto mb-2"></i>
                   <p class="text-sm font-bold text-ink">No service providers found</p>
-                  <p class="text-xs text-muted mt-1">Clear your search or add a business with the Submit button.</p>
+                  <p class="text-xs text-muted mt-1">Tap Clear above or add a business with Submit.</p>
                 </div>
               `
             }
@@ -3035,10 +3157,33 @@
           render();
         });
       }
+      const exploreSort = document.getElementById('exploreSort');
+      if (exploreSort) {
+        exploreSort.addEventListener('change', (e) => {
+          if (state.exploreMode === 'openings') state.openingSort = e.target.value;
+          else if (state.exploreMode === 'events') state.eventSort = e.target.value;
+          else state.communitySort = e.target.value;
+          render();
+        });
+      }
       const serviceSearch = document.getElementById('serviceSearch');
       if (serviceSearch) {
         serviceSearch.addEventListener('input', (e) => {
           state.serviceQuery = e.target.value;
+          render();
+        });
+      }
+      const serviceAreaFilter = document.getElementById('serviceAreaFilter');
+      if (serviceAreaFilter) {
+        serviceAreaFilter.addEventListener('change', (e) => {
+          state.serviceArea = e.target.value;
+          render();
+        });
+      }
+      const serviceSort = document.getElementById('serviceSort');
+      if (serviceSort) {
+        serviceSort.addEventListener('change', (e) => {
+          state.serviceSort = e.target.value;
           render();
         });
       }
