@@ -308,7 +308,7 @@
           <div class="w-10 h-1 rounded-full bg-hairline mx-auto mb-4"></div>
           <div class="flex items-start justify-between gap-3 mb-3">
             <div>
-              <span class="inline-flex items-center gap-1 text-[10.5px] font-bold uppercase tracking-wider text-raider bg-red-50 px-2 py-0.5 rounded-full">Simulated Local Request</span>
+              <span class="inline-flex items-center gap-1 text-[10.5px] font-bold uppercase tracking-wider text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded-full">Direct Quote Request</span>
               <h2 class="text-lg font-extrabold text-ink mt-1 leading-tight">Request a Quote</h2>
               <p id="quoteProviderName" class="text-xs text-muted mt-0.5"></p>
             </div>
@@ -340,12 +340,13 @@
               <label class="block text-[11px] font-semibold text-ink mb-1">Job Details / Location in Lubbock</label>
               <textarea id="quoteDetails" rows="3" required placeholder="Describe your site, equipment, or inspection need (e.g., commercial kitchen hood near 82nd & Quaker)..." class="w-full p-3 rounded-xl border border-hairline bg-sand/60 text-sm focus:outline-none focus:ring-2 focus:ring-raider/30 focus:border-raider resize-none"></textarea>
             </div>
+            <div id="quoteError" class="hidden text-xs font-medium text-red-800 bg-red-50 border border-red-200 rounded-xl px-3 py-2.5"></div>
             <p class="text-[11px] text-muted bg-sand rounded-xl px-3 py-2 flex items-start gap-2">
-              <i data-lucide="info" class="w-3.5 h-3.5 mt-0.5 flex-shrink-0 text-amber-600"></i>
-              <span>Demo only — submitting saves this quote locally in your browser without sending external messages.</span>
+              <i data-lucide="info" class="w-3.5 h-3.5 mt-0.5 flex-shrink-0 text-raider"></i>
+              <span>Requests go directly to the Hub City Local inbox so we can help connect you with the right Lubbock pro.</span>
             </p>
-            <button type="submit" class="w-full h-11 rounded-xl bg-raider hover:bg-raiderDark text-white font-semibold text-sm shadow-sm transition-colors flex items-center justify-center gap-2">
-              <i data-lucide="send" class="w-4 h-4"></i> Send Simulated Quote Request
+            <button id="btnSubmitQuote" type="submit" class="w-full h-11 rounded-xl bg-raider hover:bg-raiderDark disabled:opacity-60 disabled:cursor-not-allowed text-white font-semibold text-sm shadow-sm transition-colors flex items-center justify-center gap-2">
+              <i data-lucide="send" class="w-4 h-4"></i> <span>Send Quote Request</span>
             </button>
           </form>
         </div>
@@ -416,8 +417,9 @@
               <label class="block text-[11px] font-semibold text-ink mb-1">Short Description</label>
               <textarea id="submitDesc" rows="2" required placeholder="Share what makes this worth checking out in Lubbock..." class="w-full p-3 rounded-xl border border-hairline bg-sand/60 text-sm focus:outline-none focus:ring-2 focus:ring-raider/30 focus:border-raider resize-none"></textarea>
             </div>
-            <button type="submit" class="w-full h-11 rounded-xl bg-ink hover:bg-raider text-white font-semibold text-sm shadow-sm transition-colors flex items-center justify-center gap-2">
-              <i data-lucide="plus-circle" class="w-4 h-4"></i> Publish to Local Prototype Feed
+            <div id="submitError" class="hidden text-xs font-medium text-red-800 bg-red-50 border border-red-200 rounded-xl px-3 py-2.5"></div>
+            <button id="btnSubmitListing" type="submit" class="w-full h-11 rounded-xl bg-ink hover:bg-raider disabled:opacity-60 disabled:cursor-not-allowed text-white font-semibold text-sm shadow-sm transition-colors flex items-center justify-center gap-2">
+              <i data-lucide="send" class="w-4 h-4"></i> <span>Submit Tip / Listing</span>
             </button>
           </form>
         </div>
@@ -2193,6 +2195,7 @@
       if (!p) return;
       document.getElementById('quoteProviderId').value = p.id;
       document.getElementById('quoteProviderName').textContent = `${p.name} · ${p.trade}`;
+      const qe = document.getElementById('quoteError'); if (qe) { qe.classList.add('hidden'); qe.textContent = ''; }
       document.getElementById('quoteModal').classList.remove('hidden');
       document.getElementById('quoteName').focus();
     }
@@ -2203,6 +2206,7 @@
 
     function openSubmitModal(defaultType = 'opening') {
       setSubmitType(defaultType);
+      const se = document.getElementById('submitError'); if (se) { se.classList.add('hidden'); se.textContent = ''; }
       document.getElementById('submitModal').classList.remove('hidden');
       document.getElementById('submitTitle').focus();
     }
@@ -3456,108 +3460,212 @@
       btnMobile.className = 'px-3 py-1.5 rounded-full text-xs font-semibold transition-all bg-white text-muted hover:text-ink border border-hairline flex items-center gap-1.5';
     });
 
-    // Quote Form Submission
-    document.getElementById('quoteForm').addEventListener('submit', (e) => {
+    const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xzegqbnq';
+
+    // Quote Form Submission (Formspree JSON AJAX POST)
+    document.getElementById('quoteForm').addEventListener('submit', async (e) => {
       e.preventDefault();
+      const btn = document.getElementById('btnSubmitQuote');
+      const errBox = document.getElementById('quoteError');
       const pid = document.getElementById('quoteProviderId').value;
       const p = getItemById(pid);
-      const record = {
-        id: 'qt-' + Date.now(),
-        providerId: pid,
-        providerName: p ? p.name : 'Local Service Provider',
-        name: document.getElementById('quoteName').value.trim(),
-        contact: document.getElementById('quoteContact').value.trim(),
-        urgency: document.getElementById('quoteUrgency').value,
-        details: document.getElementById('quoteDetails').value.trim(),
-        createdAt: new Date().toLocaleDateString(),
-      };
-      state.quotes.unshift(record);
-      writeStore('hcl_quotes', state.quotes);
-      closeQuoteModal();
-      showToast('Quote request logged locally!');
-      render();
+      const serviceName = p ? p.name : 'Local Service Provider';
+      const serviceCategory = p ? (p.trade || 'Local Services') : 'Local Services';
+      const requesterName = document.getElementById('quoteName').value.trim();
+      const contact = document.getElementById('quoteContact').value.trim();
+      const urgency = document.getElementById('quoteUrgency').value;
+      const details = document.getElementById('quoteDetails').value.trim();
+      const submittedAt = new Date().toISOString();
+
+      errBox.classList.add('hidden');
+      errBox.textContent = '';
+      btn.disabled = true;
+      const origHtml = btn.innerHTML;
+      btn.innerHTML = '<span>Sending...</span>';
+
+      try {
+        const res = await fetch(FORMSPREE_ENDPOINT, {
+          method: 'POST',
+          headers: {
+            'Accept': 'application/json',
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            form_type: 'Hub City Local Quote Request',
+            _subject: `Quote Request: ${serviceName}`,
+            service_name: serviceName,
+            service_category: serviceCategory,
+            requester_name: requesterName,
+            contact,
+            urgency,
+            details,
+            submitted_at: submittedAt,
+          }),
+        });
+        if (!res.ok) {
+          let msg = 'Could not send your quote request right now. Please try again.';
+          try {
+            const errData = await res.json();
+            if (errData && Array.isArray(errData.errors) && errData.errors[0]?.message) {
+              msg = errData.errors[0].message;
+            }
+          } catch (_) {}
+          throw new Error(msg);
+        }
+        const record = {
+          id: 'qt-' + Date.now(),
+          providerId: pid,
+          providerName: serviceName,
+          name: requesterName,
+          contact,
+          urgency,
+          details,
+          createdAt: new Date().toLocaleDateString(),
+        };
+        state.quotes.unshift(record);
+        writeStore('hcl_quotes', state.quotes);
+        closeQuoteModal();
+        showToast('Sent! Quote request received');
+        render();
+      } catch (err) {
+        errBox.textContent = (err && err.message) ? err.message : 'Network error — could not send quote request. Please check your connection and retry.';
+        errBox.classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = origHtml;
+        lucide.createIcons();
+      }
     });
 
-    // Listing Submit Form
-    document.getElementById('submitForm').addEventListener('submit', (e) => {
+    // Listing Submit / Tip Form (Formspree JSON AJAX POST)
+    document.getElementById('submitForm').addEventListener('submit', async (e) => {
       e.preventDefault();
+      const btn = document.getElementById('btnSubmitListing');
+      const errBox = document.getElementById('submitError');
       const title = document.getElementById('submitTitle').value.trim();
       const category = document.getElementById('submitCategory').value;
       const area = document.getElementById('submitArea').value;
       const dateLabel = document.getElementById('submitDate').value.trim();
       const location = document.getElementById('submitLocation').value.trim();
       const desc = document.getElementById('submitDesc').value.trim();
-      const id = 'user-' + Date.now();
+      const submittedAt = new Date().toISOString();
 
-      let newItem;
-      if (state.submitType === 'service') {
-        newItem = {
-          id,
-          type: 'service',
-          name: title,
-          trade: category === 'Food & Drink' ? 'Local Business' : 'Home & Auto',
-          phone: location,
-          address: area + ', Lubbock, TX',
-          area,
-          rating: 'New',
-          reviews: 'Local',
-          hours: dateLabel,
-          badges: ['Community Submitted', 'Local'],
-          description: desc,
-          userSubmitted: true,
-        };
-      } else if (state.submitType === 'event') {
-        newItem = {
-          id,
-          type: 'event',
-          title,
-          date: dateLabel,
-          time: dateLabel,
-          dateLabel,
-          price: 'Community Event',
-          category,
-          neighborhood: area,
-          area,
-          venue: location,
-          address: location,
-          source: 'Community Submission',
-          sourceUrl: '',
-          summary: desc,
-          banner: 'banner-event',
-          userSubmitted: true,
-        };
-      } else {
-        newItem = {
-          id,
-          type: 'opening',
-          title,
-          status: 'Just Submitted',
-          dateLabel,
-          category,
-          area,
-          address: location,
-          summary: desc,
-          banner: 'banner-opening',
-          badgeColor: 'bg-blue-50 text-blue-800 border-blue-200',
-          userSubmitted: true,
-        };
+      errBox.classList.add('hidden');
+      errBox.textContent = '';
+      btn.disabled = true;
+      const origHtml = btn.innerHTML;
+      btn.innerHTML = '<span>Sending...</span>';
+
+      try {
+        const res = await fetch(FORMSPREE_ENDPOINT, {
+          method: 'POST',
+          headers: {
+            'Accept': 'application/json',
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            form_type: 'Hub City Local Submission / Tip',
+            _subject: `New Hub City Local Tip: ${title}`,
+            listing_type: state.submitType,
+            title,
+            category,
+            neighborhood: area,
+            date_or_status: dateLabel,
+            summary: desc,
+            contact_or_url: location,
+            submitted_at: submittedAt,
+          }),
+        });
+        if (!res.ok) {
+          let msg = 'Could not send your submission right now. Please try again.';
+          try {
+            const errData = await res.json();
+            if (errData && Array.isArray(errData.errors) && errData.errors[0]?.message) {
+              msg = errData.errors[0].message;
+            }
+          } catch (_) {}
+          throw new Error(msg);
+        }
+
+        const id = 'user-' + Date.now();
+        let newItem;
+        if (state.submitType === 'service') {
+          newItem = {
+            id,
+            type: 'service',
+            name: title,
+            trade: category === 'Food & Drink' ? 'Local Business' : 'Home & Auto',
+            phone: location,
+            address: area + ', Lubbock, TX',
+            area,
+            rating: 'New',
+            reviews: 'Local',
+            hours: dateLabel,
+            badges: ['Community Submitted', 'Local'],
+            description: desc,
+            userSubmitted: true,
+          };
+        } else if (state.submitType === 'event') {
+          newItem = {
+            id,
+            type: 'event',
+            title,
+            date: dateLabel,
+            time: dateLabel,
+            dateLabel,
+            price: 'Community Event',
+            category,
+            neighborhood: area,
+            area,
+            venue: location,
+            address: location,
+            source: 'Community Submission',
+            sourceUrl: '',
+            summary: desc,
+            banner: 'banner-event',
+            userSubmitted: true,
+          };
+        } else {
+          newItem = {
+            id,
+            type: 'opening',
+            title,
+            status: 'Just Submitted',
+            dateLabel,
+            category,
+            neighborhood: area,
+            area,
+            address: location,
+            summary: desc,
+            banner: 'banner-opening',
+            badgeColor: 'bg-blue-50 text-blue-800 border-blue-200',
+            userSubmitted: true,
+          };
+        }
+
+        state.customItems.unshift(newItem);
+        writeStore('hcl_custom_items', state.customItems);
+        closeSubmitModal();
+        showToast('Sent! Thanks for the tip');
+
+        if (state.submitType === 'service') {
+          state.activeTab = 'services';
+          state.serviceTrade = 'All Trades';
+        } else {
+          state.activeTab = 'explore';
+          state.exploreMode = state.submitType === 'event' ? 'events' : 'openings';
+          state.selectedCategory = 'All';
+          state.selectedArea = 'All Areas';
+        }
+        render();
+      } catch (err) {
+        errBox.textContent = (err && err.message) ? err.message : 'Network error — could not send tip. Please check your connection and retry.';
+        errBox.classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = origHtml;
+        lucide.createIcons();
       }
-
-      state.customItems.unshift(newItem);
-      writeStore('hcl_custom_items', state.customItems);
-      closeSubmitModal();
-      showToast('Published to Hub City Local!');
-
-      if (state.submitType === 'service') {
-        state.activeTab = 'services';
-        state.serviceTrade = 'All Trades';
-      } else {
-        state.activeTab = 'explore';
-        state.exploreMode = state.submitType === 'event' ? 'events' : 'openings';
-        state.selectedCategory = 'All';
-        state.selectedArea = 'All Areas';
-      }
-      render();
     });
 
     // Initial render (instant using embedded fallback data)
